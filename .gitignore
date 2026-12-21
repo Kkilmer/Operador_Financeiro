@@ -12,3 +12,6 @@ prisma/dev-backup-*.db
 prisma/dev-backup-*.db-*
 src/generated/
 test-results/
+backups/
+reports/
+*.dump
