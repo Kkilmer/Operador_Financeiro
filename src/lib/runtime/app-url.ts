@@ -1,4 +1,4 @@
-const LOCAL_FALLBACK_URL = "http://127.0.0.1:3000";
+const LOCAL_FALLBACK_URL = "http://127.0.0.1:3010";
 
 function normalizeBaseUrl(value?: string | null) {
   if (!value) {

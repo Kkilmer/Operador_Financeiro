@@ -114,6 +114,7 @@ describe("updateFinancialEntryUseCase for installments", () => {
       isInstallment: false,
       installmentCount: 0,
       isInstallmentEntry: false,
+      adjustInstallmentPurchase: false,
     });
 
     expect(financialEntryUpdate).toHaveBeenCalledWith(
@@ -161,6 +162,7 @@ describe("updateFinancialEntryUseCase for installments", () => {
       isInstallment: false,
       installmentCount: 0,
       isInstallmentEntry: false,
+      adjustInstallmentPurchase: false,
     });
 
     expect(financialEntryUpdate).toHaveBeenCalledWith(
@@ -195,6 +197,7 @@ describe("updateFinancialEntryUseCase for installments", () => {
       isInstallment: false,
       installmentCount: 0,
       isInstallmentEntry: true,
+      adjustInstallmentPurchase: false,
     });
 
     expect(txEntryUpdate).toHaveBeenCalledWith(
@@ -283,6 +286,7 @@ describe("updateFinancialEntryUseCase for installments", () => {
       installmentCount: 0,
       isInstallmentEntry: true,
       installmentNumber: 5,
+      adjustInstallmentPurchase: false,
     });
 
     const finalNumberUpdates = txInstallmentUpdate.mock.calls
@@ -354,6 +358,7 @@ describe("updateFinancialEntryUseCase for installments", () => {
         installmentCount: 0,
         isInstallmentEntry: true,
         installmentNumber: 5,
+        adjustInstallmentPurchase: false,
       }),
     ).rejects.toBeInstanceOf(InstallmentPurchaseAdjustmentRequiredError);
   });

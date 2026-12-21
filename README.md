@@ -113,7 +113,7 @@ npm run dev
 Depois, abra no navegador:
 
 ```bash
-http://localhost:3000
+http://localhost:3010
 ```
 
 ---
