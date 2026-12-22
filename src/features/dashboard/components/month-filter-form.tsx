@@ -1,3 +1,5 @@
+import { EncryptButton } from "@/components/ui/encrypt-button";
+
 type MonthFilterFormProps = {
   selectedMonth: string;
   dark?: boolean;
@@ -21,16 +23,12 @@ export function MonthFilterForm({ selectedMonth, dark = false }: MonthFilterForm
           }
         />
       </label>
-      <button
+      <EncryptButton
         type="submit"
-        className={
-          dark
-            ? "rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-900"
-            : "rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-        }
-      >
-        Aplicar filtro
-      </button>
+        label="Aplicar filtro"
+        variant={dark ? "dark" : "light"}
+        className="px-4 py-2 text-xs"
+      />
     </form>
   );
 }

@@ -2,6 +2,8 @@
 
 import { useState, useTransition } from "react";
 
+import { EncryptButton } from "@/components/ui/encrypt-button";
+
 type ExportStatus = {
   tone: "success" | "error";
   message: string;
@@ -98,14 +100,14 @@ export function ReportExportButtons({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={exportCsv}
+        <EncryptButton
+          label="Exportar CSV"
+          pendingLabel="Gerando CSV..."
+          pending={isExporting}
           disabled={disabled}
-          className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {isExporting ? "Gerando CSV..." : "Exportar CSV"}
-        </button>
+          variant="light"
+          onClick={exportCsv}
+        />
       </div>
 
       {status ? (

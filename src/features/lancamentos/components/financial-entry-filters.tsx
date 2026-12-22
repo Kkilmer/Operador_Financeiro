@@ -6,6 +6,7 @@ import {
 } from "@prisma/client";
 import Link from "next/link";
 
+import { EncryptButton } from "@/components/ui/encrypt-button";
 import { FinancialEntryListFilters } from "@/features/lancamentos/services/list-financial-entries";
 import { getPaymentMethodLabel } from "@/features/lancamentos/utils/financial-entry-presentations";
 
@@ -158,12 +159,7 @@ export function FinancialEntryFilters({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            className="min-h-11 rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-500"
-          >
-            Aplicar filtros
-          </button>
+          <EncryptButton type="submit" label="Aplicar filtros" />
           <Link
             href={`/lancamentos?month=${selectedMonth}`}
             className="inline-flex min-h-11 items-center rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"

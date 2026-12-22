@@ -2,6 +2,8 @@
 
 import { useFormStatus } from "react-dom";
 
+import { EncryptButton } from "@/components/ui/encrypt-button";
+
 type SubmitButtonProps = {
   className?: string;
   label?: string;
@@ -16,12 +18,13 @@ export function SubmitButton({
   const { pending } = useFormStatus();
 
   return (
-    <button
+    <EncryptButton
       type="submit"
-      disabled={pending}
-      className={`inline-flex min-h-12 items-center justify-center rounded-full bg-brand-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
-    >
-      {pending ? pendingLabel : label}
-    </button>
+      label={label}
+      pendingLabel={pendingLabel}
+      pending={pending}
+      variant="brand"
+      className={className}
+    />
   );
 }

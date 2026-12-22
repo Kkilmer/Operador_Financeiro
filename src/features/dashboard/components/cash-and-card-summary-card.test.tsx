@@ -122,7 +122,7 @@ describe("CashAndCardSummaryCard", () => {
     expect(screen.getByText("Cartões da próxima fatura")).toBeInTheDocument();
     expect(screen.getByText("Detalhes das faturas")).toBeInTheDocument();
     expect(screen.getAllByText("Santander Isabelle").length).toBeGreaterThan(0);
-    expect(screen.getByText("Mercado")).toBeInTheDocument();
+    expect(screen.getAllByText("Mercado").length).toBeGreaterThan(0);
 
     await user.click(screen.getByRole("button", { name: /Próxima fatura a pagar/i }));
 

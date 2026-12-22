@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { StatementShuffleCards } from "@/features/dashboard/components/statement-shuffle-cards";
 import {
   DashboardAvailableCashBreakdownGroup,
   DashboardCashAndCardSummary,
@@ -134,6 +135,18 @@ export function CashAndCardSummaryCard({ summary }: CashAndCardSummaryCardProps)
   const projectedTone = summary.projectedAfterNextInvoice >= 0 ? "positive" : "warning";
   const hasFutureInvoices = summary.futureInvoiceMonthGroups.length > 0;
   const hasAvailableCashDetails = summary.availableCashBreakdown.people.length > 0;
+  const invoiceItemsById = new Map(
+    summary.futureInvoiceMonthGroups
+      .flatMap((group) => group.invoices)
+      .map((invoice) => [invoice.id, invoice.items]),
+  );
+  const nextInvoiceShuffleCards = summary.nextInvoiceCards.map((card) => ({
+    id: card.id,
+    cardName: card.cardName,
+    dueDateLabel: card.dueDateLabel,
+    amount: card.amount,
+    items: invoiceItemsById.get(card.id) ?? [],
+  }));
 
   return (
     <section className="rounded-2xl bg-white p-5 shadow-panel">
@@ -261,19 +274,8 @@ export function CashAndCardSummaryCard({ summary }: CashAndCardSummaryCardProps)
                 <p className="text-sm font-semibold text-amber-950">{formatCurrency(summary.nextInvoiceTotal)}</p>
               </div>
 
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {summary.nextInvoiceCards.map((card) => (
-                  <div
-                    key={card.id}
-                    className="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-3 py-2"
-                  >
-                    <div>
-                      <p className="text-sm font-medium text-slate-900">{card.cardName}</p>
-                      <p className="text-xs text-slate-500">Vence: {card.dueDateLabel}</p>
-                    </div>
-                    <p className="text-sm font-semibold text-slate-950">{formatCurrency(card.amount)}</p>
-                  </div>
-                ))}
+              <div className="mt-3">
+                <StatementShuffleCards cards={nextInvoiceShuffleCards} />
               </div>
             </div>
           ) : null}

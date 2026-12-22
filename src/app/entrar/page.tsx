@@ -2,9 +2,9 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import { loginAction } from "@/features/auth/actions/login";
-import { AuthFormShell } from "@/features/auth/components/auth-form-shell";
 import { AuthTextField } from "@/features/auth/components/auth-text-field";
 import { PasswordField } from "@/features/auth/components/password-field";
+import { SlideInAuthShell } from "@/features/auth/components/slide-in-auth-shell";
 import { AuthFormState } from "@/features/auth/types/auth-form-state";
 import { getCurrentUser } from "@/lib/auth/session";
 
@@ -20,7 +20,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <AuthFormShell
+    <SlideInAuthShell
       title="Entrar"
       description="Acesse seu ambiente financeiro com privacidade."
       footerText="Ainda não tem conta?"
