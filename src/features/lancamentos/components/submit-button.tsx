@@ -2,28 +2,30 @@
 
 import { useFormStatus } from "react-dom";
 
-import { EncryptButton } from "@/components/ui/encrypt-button";
+import { LoadButton } from "@/components/ui/load-button";
 
 type SubmitButtonProps = {
   className?: string;
   label?: string;
   pendingLabel?: string;
+  variant?: "brand" | "light" | "dark";
 };
 
 export function SubmitButton({
   className = "",
   label = "Salvar lançamento",
   pendingLabel = "Salvando...",
+  variant = "brand",
 }: SubmitButtonProps) {
   const { pending } = useFormStatus();
 
   return (
-    <EncryptButton
+    <LoadButton
       type="submit"
       label={label}
       pendingLabel={pendingLabel}
-      pending={pending}
-      variant="brand"
+      loading={pending}
+      variant={variant}
       className={className}
     />
   );

@@ -74,11 +74,7 @@ function MetricCard({
     );
   }
 
-  return (
-    <div data-outline-card className={className}>
-      {content}
-    </div>
-  );
+  return <div className={className}>{content}</div>;
 }
 
 function formatOutflow(value: number) {
@@ -156,7 +152,7 @@ export function CashAndCardSummaryCard({ summary }: CashAndCardSummaryCardProps)
   }));
 
   return (
-    <section data-outline-card className="rounded-2xl bg-white p-5 shadow-panel">
+    <section className="rounded-2xl bg-white p-5 shadow-panel">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-lg font-semibold text-slate-950">Resumo de caixa e cartão</p>

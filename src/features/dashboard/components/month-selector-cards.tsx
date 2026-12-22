@@ -179,6 +179,7 @@ export function MonthSelectorCards({
                   includeYearParam,
                 })}
                 aria-current={active ? "date" : undefined}
+                data-outline-card
                 className={cn(
                   "inline-flex min-h-12 min-w-16 items-center justify-center rounded-2xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 lg:min-w-0 lg:px-2",
                   isDark ? "focus-visible:ring-white/60" : "focus-visible:ring-brand-200",

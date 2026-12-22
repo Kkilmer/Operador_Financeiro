@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { EncryptButton } from "@/components/ui/encrypt-button";
+import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 import {
   ReportQueryParams,
   ReportScope,
@@ -233,7 +233,7 @@ export function ReportFilters({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <EncryptButton type="submit" label="Gerar relatório" />
+          <SubmitButton label="Gerar relatório" pendingLabel="Gerando relatório..." />
           <a
             href="/relatorios"
             className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"

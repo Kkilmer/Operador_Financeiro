@@ -38,7 +38,7 @@ export function RecentTransactions({ items }: RecentTransactionsProps) {
   }
 
   return (
-    <section data-outline-card className="rounded-2xl bg-white p-4 shadow-panel">
+    <section className="rounded-2xl bg-white p-4 shadow-panel">
       <div className="mb-4">
         <p className="text-lg font-semibold text-slate-950">Últimos lançamentos</p>
         <p className="mt-1 text-sm text-slate-500">Um resumo rápido do que entrou, saiu ou foi guardado.</p>

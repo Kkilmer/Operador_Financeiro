@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useActionState } from "react";
 
+import { PingIcon } from "@/components/ui/ping-icon";
 import { AuthFormProvider } from "@/features/auth/components/auth-form-context";
 import { AuthFormState } from "@/features/auth/types/auth-form-state";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -40,23 +41,6 @@ const slideIn = {
   },
 };
 
-function BrandMark() {
-  return (
-    <svg
-      width="50"
-      height="39"
-      viewBox="0 0 50 39"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="absolute left-[50%] top-4 -translate-x-[50%] fill-slate-950 md:left-4 md:-translate-x-0"
-    >
-      <path d="M16.4992 2H37.5808L22.0816 24.9729H1L16.4992 2Z" />
-      <path d="M17.4224 27.102L11.4192 36H33.5008L49 13.0271H32.7024L23.2064 27.102H17.4224Z" />
-    </svg>
-  );
-}
-
 export function SlideInAuthShell({
   title,
   description,
@@ -78,10 +62,11 @@ export function SlideInAuthShell({
       animate="visible"
       className="grid min-h-screen grid-cols-1 bg-slate-50 md:grid-cols-[1fr_400px] lg:grid-cols-[1fr_600px]"
     >
-      <BrandMark />
-
-      <div className="flex items-center justify-center px-4 pb-4 pt-20 md:py-20">
+      <div className="flex flex-col items-center justify-center overflow-hidden px-4 pb-4 md:py-12">
         <div className="mx-auto my-auto w-full max-w-lg px-2 md:pr-4">
+          <div className="relative flex h-44 items-center justify-center overflow-hidden md:h-52">
+            <PingIcon />
+          </div>
           <motion.h1
             variants={slideIn}
             className="mb-2 text-center text-4xl font-semibold tracking-tight text-slate-950"

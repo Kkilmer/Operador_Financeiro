@@ -1,4 +1,4 @@
-import { EncryptButton } from "@/components/ui/encrypt-button";
+import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 
 type MonthFilterFormProps = {
   selectedMonth: string;
@@ -23,9 +23,9 @@ export function MonthFilterForm({ selectedMonth, dark = false }: MonthFilterForm
           }
         />
       </label>
-      <EncryptButton
-        type="submit"
+      <SubmitButton
         label="Aplicar filtro"
+        pendingLabel="Aplicando filtro..."
         variant={dark ? "dark" : "light"}
         className="px-4 py-2 text-xs"
       />

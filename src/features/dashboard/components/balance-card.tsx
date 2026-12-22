@@ -12,7 +12,6 @@ export function BalanceCard({ previousBalance, currentMonthBalance, value }: Bal
 
   return (
     <section
-      data-outline-card
       className={cn(
         "rounded-2xl border px-6 py-6 shadow-sm",
         positive ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50",

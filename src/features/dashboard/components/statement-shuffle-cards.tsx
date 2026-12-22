@@ -3,7 +3,7 @@
 import { motion, type PanInfo } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { EncryptButton } from "@/components/ui/encrypt-button";
+import { DotExpandButton } from "@/components/ui/dot-expand-button";
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils/cn";
 
@@ -103,10 +103,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
 
   return (
     <div className="flex flex-col items-center">
-      <div
-        data-outline-card
-        className="flex w-full justify-center overflow-hidden rounded-2xl bg-slate-900 px-4 py-8 text-slate-50"
-      >
+      <div className="flex w-full justify-center overflow-hidden rounded-2xl bg-slate-900 px-4 py-8 text-slate-50">
         <div className="relative -ml-20 h-[410px] w-[320px] sm:-ml-28 sm:h-[440px] sm:w-[350px]">
           {visibleCards.map(({ card, index }) => {
             const position: ShufflePosition = index === 0 ? "front" : index === 1 ? "middle" : "back";
@@ -116,6 +113,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
             return (
               <motion.div
                 key={card.id}
+                data-outline-card={isFront ? "true" : undefined}
                 animate={{ rotate: style.rotate, x: style.x }}
                 transition={{ duration: 0.35 }}
                 style={{ zIndex: style.zIndex }}
@@ -202,9 +200,9 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
 
       {cards.length > 1 ? (
         <div className="mt-4 flex items-center gap-3">
-          <EncryptButton
+          <DotExpandButton
             label="Trocar cartão"
-            variant="dark"
+            variant="subtle"
             className="px-4 py-2 text-xs"
             onClick={handleShuffle}
           />

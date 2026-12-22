@@ -16,7 +16,6 @@ export function SummaryCard({
 }: SummaryCardProps) {
   return (
     <div
-      data-outline-card
       className={cn(
         "rounded-2xl border",
         compact ? "p-4" : "p-5",
