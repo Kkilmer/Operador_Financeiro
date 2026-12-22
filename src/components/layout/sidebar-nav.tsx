@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import type { Route } from "next";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { DotExpandButton } from "@/components/ui/dot-expand-button";
 import { cn } from "@/lib/utils/cn";
 
 type SidebarItem = {
@@ -31,7 +31,7 @@ type SidebarNavProps = {
   isAdmin?: boolean;
 };
 
-export function SidebarNav({ className, mobile = false, onNavigate, onClose, isAdmin = false }: SidebarNavProps) {
+export function SidebarNav({ className, mobile = false, onNavigate, isAdmin = false }: SidebarNavProps) {
   const pathname = usePathname();
   const previousPathnameRef = useRef(pathname);
   const visibleItems: SidebarItem[] = isAdmin
@@ -46,58 +46,31 @@ export function SidebarNav({ className, mobile = false, onNavigate, onClose, isA
   }, [onNavigate, pathname]);
 
   return (
-    <aside
+    <nav
+      aria-label="Navegação principal"
       className={cn(
-        "w-64 shrink-0 rounded-3xl bg-ink-950 p-5 text-white shadow-panel",
-        mobile ? "block" : "hidden lg:block",
+        "flex flex-wrap items-center gap-2",
+        mobile && "flex-col items-stretch",
         className,
       )}
     >
-      <div className="mb-8">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Operador</p>
-            <h1 className="mt-2 text-2xl font-semibold">Financeiro</h1>
-            <p className="mt-2 text-sm text-slate-400">
-              Controle simples para o seu dia a dia financeiro.
-            </p>
-          </div>
+      {visibleItems.map((item) => {
+        const active =
+          item.match === "exact"
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-          {mobile ? (
-            <button
-              type="button"
-              aria-label="Fechar menu"
-              onClick={onClose}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-slate-800 text-slate-300 transition hover:bg-slate-900 hover:text-white"
-            >
-              ✕
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      <nav className="space-y-2">
-        {visibleItems.map((item) => {
-          const active =
-            item.match === "exact"
-              ? pathname === item.href
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => onNavigate?.()}
-              className={cn(
-                "block rounded-2xl px-4 py-3 text-sm font-medium transition",
-                active ? "bg-white text-slate-900" : "text-slate-300 hover:bg-slate-900 hover:text-white",
-              )}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
-    </aside>
+        return (
+          <DotExpandButton
+            key={item.href}
+            href={item.href}
+            label={item.label}
+            active={active}
+            variant="subtle"
+            className={cn("h-9 text-xs", mobile && "w-full justify-start text-sm")}
+          />
+        );
+      })}
+    </nav>
   );
 }

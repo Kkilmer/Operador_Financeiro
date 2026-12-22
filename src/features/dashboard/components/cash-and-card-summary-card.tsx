@@ -61,14 +61,21 @@ function MetricCard({
 
   if (onToggle) {
     return (
-      <button type="button" aria-expanded={isExpanded} aria-controls={controls} onClick={onToggle} className={className}>
+      <button
+        type="button"
+        data-outline-card
+        aria-expanded={isExpanded}
+        aria-controls={controls}
+        onClick={onToggle}
+        className={className}
+      >
         {content}
       </button>
     );
   }
 
   return (
-    <div className={className}>
+    <div data-outline-card className={className}>
       {content}
     </div>
   );
@@ -149,7 +156,7 @@ export function CashAndCardSummaryCard({ summary }: CashAndCardSummaryCardProps)
   }));
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-panel">
+    <section data-outline-card className="rounded-2xl bg-white p-5 shadow-panel">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-lg font-semibold text-slate-950">Resumo de caixa e cartão</p>

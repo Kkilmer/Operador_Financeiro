@@ -13,7 +13,7 @@ export function InstallmentsCard({
   items,
 }: InstallmentsCardProps) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-panel">
+    <section data-outline-card className="rounded-2xl bg-white p-4 shadow-panel">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-lg font-semibold text-slate-950">Parcelas do mês</p>

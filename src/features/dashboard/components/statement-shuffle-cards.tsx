@@ -103,7 +103,10 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="flex w-full justify-center overflow-hidden rounded-2xl bg-slate-900 px-4 py-8 text-slate-50">
+      <div
+        data-outline-card
+        className="flex w-full justify-center overflow-hidden rounded-2xl bg-slate-900 px-4 py-8 text-slate-50"
+      >
         <div className="relative -ml-20 h-[410px] w-[320px] sm:-ml-28 sm:h-[440px] sm:w-[350px]">
           {visibleCards.map(({ card, index }) => {
             const position: ShufflePosition = index === 0 ? "front" : index === 1 ? "middle" : "back";
