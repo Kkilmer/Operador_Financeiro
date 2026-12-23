@@ -1,5 +1,6 @@
 import { ReportSummary } from "@/features/relatorios/types/report.types";
 import { formatCurrency } from "@/lib/utils/currency";
+import { cn } from "@/lib/utils/cn";
 
 type SummaryCard = {
   label: string;
@@ -8,16 +9,36 @@ type SummaryCard = {
   tone?: "default" | "green" | "red" | "blue";
 };
 
-function getToneClassName(tone: SummaryCard["tone"]) {
+function getToneClasses(tone: SummaryCard["tone"]) {
   switch (tone) {
     case "green":
-      return "border-emerald-200 bg-emerald-50 text-emerald-900";
+      return {
+        border: "border-emerald-500/25",
+        glow: "from-emerald-500/30",
+        label: "text-emerald-300",
+        value: "text-emerald-300",
+      };
     case "red":
-      return "border-rose-200 bg-rose-50 text-rose-900";
+      return {
+        border: "border-rose-500/25",
+        glow: "from-rose-500/30",
+        label: "text-rose-300",
+        value: "text-rose-300",
+      };
     case "blue":
-      return "border-sky-200 bg-sky-50 text-sky-900";
+      return {
+        border: "border-sky-500/25",
+        glow: "from-sky-500/30",
+        label: "text-sky-300",
+        value: "text-sky-300",
+      };
     default:
-      return "border-slate-200 bg-white text-slate-900";
+      return {
+        border: "border-zinc-800",
+        glow: "from-indigo-500/25",
+        label: "text-zinc-400",
+        value: "text-zinc-100",
+      };
   }
 }
 
@@ -81,17 +102,32 @@ export function ReportSummaryCards({ summary }: { summary: ReportSummary }) {
   ];
 
   return (
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-      {cards.map((card) => (
-        <article
-          key={card.label}
-          className={`rounded-3xl border p-5 shadow-sm ${getToneClassName(card.tone)}`}
-        >
-          <p className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">{card.label}</p>
-          <p className="mt-3 text-2xl font-semibold">{card.value}</p>
-          <p className="mt-2 text-sm opacity-75">{card.description}</p>
-        </article>
-      ))}
+    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {cards.map((card) => {
+        const tone = getToneClasses(card.tone);
+
+        return (
+          <article
+            key={card.label}
+            className={cn(
+              "relative overflow-hidden rounded-2xl border bg-zinc-900/70 p-5 shadow-panel transition-colors hover:border-indigo-400/35",
+              tone.border,
+            )}
+          >
+            <div
+              aria-hidden="true"
+              className={cn("pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent", tone.glow)}
+            />
+            <p className={cn("text-[11px] font-semibold uppercase tracking-[0.16em]", tone.label)}>
+              {card.label}
+            </p>
+            <p className={cn("mt-3 truncate text-2xl font-semibold tracking-tight tabular-nums", tone.value)}>
+              {card.value}
+            </p>
+            <p className="mt-2 text-xs leading-5 text-zinc-400">{card.description}</p>
+          </article>
+        );
+      })}
     </section>
   );
 }

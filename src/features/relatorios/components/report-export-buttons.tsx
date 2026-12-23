@@ -114,8 +114,8 @@ export function ReportExportButtons({
         <div
           className={
             status.tone === "success"
-              ? "rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
-              : "rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+              ? "rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
+              : "rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
           }
           role="status"
         >

@@ -26,6 +26,7 @@ type MonthSelectorCardsProps = {
   includeYearParam?: boolean;
   helperText?: string;
   tone?: "dark" | "light";
+  compact?: boolean;
 };
 
 function parseSelectedMonth(selectedMonth: string) {
@@ -84,86 +85,97 @@ export function MonthSelectorCards({
   queryParams = {},
   includeYearParam = true,
   helperText = "Toque em um mês para atualizar o resumo.",
-  tone = "dark",
+  compact = false,
 }: MonthSelectorCardsProps) {
   const parsed = parseSelectedMonth(selectedMonth);
   const year = selectedYear && /^\d{4}$/.test(selectedYear) ? selectedYear : parsed.year;
   const previousYear = String(Number(year) - 1);
   const nextYear = String(Number(year) + 1);
-  const isDark = tone === "dark";
 
   return (
-    <div className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p
-            className={cn(
-              "text-xs font-medium uppercase tracking-[0.22em]",
-              isDark ? "text-slate-400" : "text-slate-500",
-            )}
-          >
-            Mês de referência
-          </p>
-          <p className={cn("mt-1 text-sm", isDark ? "text-slate-300" : "text-slate-500")}>
-            {helperText}
-          </p>
-        </div>
+    <div className={cn("min-w-0", compact ? "space-y-2" : "space-y-4")}>
+      {compact ? null : (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+              Mês de referência
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">{helperText}</p>
+          </div>
 
-        <div
-          className={cn(
-            "flex items-center gap-2 rounded-full border p-1",
-            isDark ? "border-slate-700 bg-slate-950/70" : "border-slate-200 bg-slate-50",
-          )}
-        >
-          <Link
-            href={buildMonthHref({
-              basePath,
-              month: `${previousYear}-${parsed.month}`,
-              year: previousYear,
-              queryParams,
-              includeYearParam,
-            })}
-            aria-label={`Ver meses de ${previousYear}`}
-            className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold transition",
-              isDark
-                ? "text-slate-300 hover:bg-slate-900 hover:text-white"
-                : "text-slate-600 hover:bg-white hover:text-slate-900",
-            )}
-          >
-            ‹
-          </Link>
-          <span
-            className={cn(
-              "min-w-14 text-center text-sm font-semibold",
-              isDark ? "text-white" : "text-slate-900",
-            )}
-          >
-            {year}
-          </span>
-          <Link
-            href={buildMonthHref({
-              basePath,
-              month: `${nextYear}-${parsed.month}`,
-              year: nextYear,
-              queryParams,
-              includeYearParam,
-            })}
-            aria-label={`Ver meses de ${nextYear}`}
-            className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full text-sm font-semibold transition",
-              isDark
-                ? "text-slate-300 hover:bg-slate-900 hover:text-white"
-                : "text-slate-600 hover:bg-white hover:text-slate-900",
-            )}
-          >
-            ›
-          </Link>
+          <div className="flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-950/60 p-1">
+            <Link
+              href={buildMonthHref({
+                basePath,
+                month: `${previousYear}-${parsed.month}`,
+                year: previousYear,
+                queryParams,
+                includeYearParam,
+              })}
+              aria-label={`Ver meses de ${previousYear}`}
+              className="inline-flex size-9 items-center justify-center rounded-full text-base font-medium text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            >
+              ‹
+            </Link>
+            <span className="min-w-14 text-center text-sm font-semibold tabular-nums text-zinc-100">
+              {year}
+            </span>
+            <Link
+              href={buildMonthHref({
+                basePath,
+                month: `${nextYear}-${parsed.month}`,
+                year: nextYear,
+                queryParams,
+                includeYearParam,
+              })}
+              aria-label={`Ver meses de ${nextYear}`}
+              className="inline-flex size-9 items-center justify-center rounded-full text-base font-medium text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            >
+              ›
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
-        <div className="flex min-w-max gap-2 lg:min-w-0 lg:grid lg:grid-cols-12">
+        <div
+          className={cn(
+            "flex min-w-max gap-2",
+            compact ? "items-center" : "lg:min-w-0 lg:grid lg:grid-cols-12",
+          )}
+        >
+          {compact ? (
+            <div className="flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-950/60 p-1">
+              <Link
+                href={buildMonthHref({
+                  basePath,
+                  month: `${previousYear}-${parsed.month}`,
+                  year: previousYear,
+                  queryParams,
+                  includeYearParam,
+                })}
+                aria-label={`Ver meses de ${previousYear}`}
+                className="inline-flex size-8 items-center justify-center rounded-full text-base text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+              >
+                ‹
+              </Link>
+              <span className="px-1.5 text-xs font-semibold tabular-nums text-zinc-400">{year}</span>
+              <Link
+                href={buildMonthHref({
+                  basePath,
+                  month: `${nextYear}-${parsed.month}`,
+                  year: nextYear,
+                  queryParams,
+                  includeYearParam,
+                })}
+                aria-label={`Ver meses de ${nextYear}`}
+                className="inline-flex size-8 items-center justify-center rounded-full text-base text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+              >
+                ›
+              </Link>
+            </div>
+          ) : null}
+
           {months.map((month) => {
             const monthValue = `${year}-${month.value}`;
             const active = month.value === parsed.month && year === parsed.year;
@@ -179,17 +191,14 @@ export function MonthSelectorCards({
                   includeYearParam,
                 })}
                 aria-current={active ? "date" : undefined}
-                data-outline-card
                 className={cn(
-                  "inline-flex min-h-12 min-w-16 items-center justify-center rounded-2xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 lg:min-w-0 lg:px-2",
-                  isDark ? "focus-visible:ring-white/60" : "focus-visible:ring-brand-200",
+                  "inline-flex items-center justify-center border font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                  compact
+                    ? "min-h-9 min-w-12 rounded-full px-3 text-xs"
+                    : "min-h-12 min-w-16 rounded-2xl text-sm lg:min-w-0 lg:px-2",
                   active
-                    ? isDark
-                      ? "border-white bg-white text-slate-950 shadow-sm"
-                      : "border-brand-600 bg-brand-600 text-white shadow-sm"
-                    : isDark
-                      ? "border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500 hover:bg-slate-900 hover:text-white"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-800",
+                    ? "border-indigo-400/40 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-indigo-950/40"
+                    : "border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:border-indigo-400/40 hover:bg-zinc-800/70 hover:text-zinc-100",
                 )}
               >
                 {month.label}

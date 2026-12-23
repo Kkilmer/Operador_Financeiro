@@ -6,19 +6,19 @@ export function getEntryTypePresentation(type: EntryType) {
       return {
         label: "Entrada",
         tone: "emerald" as const,
-        amountClassName: "text-emerald-700",
+        amountClassName: "text-emerald-300",
       };
     case EntryType.SAVED:
       return {
         label: "Guardado",
         tone: "sky" as const,
-        amountClassName: "text-sky-700",
+        amountClassName: "text-sky-300",
       };
     default:
       return {
         label: "Saída",
         tone: "slate" as const,
-        amountClassName: "text-slate-900",
+        amountClassName: "text-zinc-100",
       };
   }
 }

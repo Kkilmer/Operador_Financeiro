@@ -28,31 +28,45 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
 
   return (
     <main className="space-y-6">
-      <section className="flex flex-col gap-4 rounded-3xl bg-ink-950 p-6 text-white shadow-panel md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-sm uppercase tracking-[0.28em] text-slate-400">Relatórios</p>
-          <h1 className="mt-3 text-3xl font-semibold">Relatório financeiro</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">
-            Analise entradas, saídas, parcelas, rankings e evolução financeira com segurança por usuário.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-300">
-            <span className="rounded-full border border-slate-700 px-3 py-1">
-              Período: {report.period.label}
-            </span>
-            <span className="rounded-full border border-slate-700 px-3 py-1">
-              Escopo: {report.scope.label}
-            </span>
-            <span className="rounded-full border border-slate-700 px-3 py-1">
-              Gerado em {formatReportDateTime(report.generatedAt)}
-            </span>
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 p-6 shadow-panel sm:p-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent"
+        />
+        <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-indigo-300">
+              Relatórios
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-50">
+              Relatório financeiro
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+              Analise entradas, saídas, parcelas, rankings e evolução financeira com segurança por usuário.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs text-zinc-300">
+              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+                Período: {report.period.label}
+              </span>
+              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+                Escopo: {report.scope.label}
+              </span>
+              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+                Gerado em {formatReportDateTime(report.generatedAt)}
+              </span>
+            </div>
           </div>
-        </div>
 
-        <ReportExportButtons csvHref={csvHref} />
+          <ReportExportButtons csvHref={csvHref} />
+        </div>
       </section>
 
       {report.period.warning || report.scope.warning ? (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
           {report.period.warning ?? report.scope.warning}
         </div>
       ) : null}

@@ -33,21 +33,33 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   return (
     <main className="space-y-6">
       {successMessage ? (
-        <section className="rounded-3xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-700">
+        <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm font-medium text-emerald-300">
           {successMessage}
         </section>
       ) : null}
 
-      <section className="space-y-6 rounded-3xl bg-ink-950 px-5 py-6 text-white sm:px-6">
-        <div>
-          <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Home</p>
-          <h1 className="mt-2 text-3xl font-semibold">Resumo do mês</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300">
-            Veja rapidamente saldo disponível, entradas, saídas, dinheiro guardado, parcelas do mês e os últimos lançamentos.
-          </p>
-        </div>
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 px-5 py-6 shadow-panel sm:px-7 sm:py-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent"
+        />
+        <div className="relative space-y-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">Home</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+              Resumo do mês
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+              Veja rapidamente saldo disponível, entradas, saídas, dinheiro guardado, parcelas do mês e os últimos lançamentos.
+            </p>
+          </div>
 
-        <MonthSelectorCards selectedMonth={summary.referenceMonth} selectedYear={params?.year} />
+          <MonthSelectorCards selectedMonth={summary.referenceMonth} selectedYear={params?.year} />
+        </div>
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.05fr,1fr]">
@@ -89,21 +101,21 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       </section>
 
       <section>
-        <SectionCard
-          title="Últimos lançamentos"
-          description="Os registros mais recentes do mês filtrado."
-        >
-          {summary.recentEntries.length === 0 ? (
+        {summary.recentEntries.length === 0 ? (
+          <SectionCard
+            title="Últimos lançamentos"
+            description="Os registros mais recentes do mês filtrado."
+          >
             <EmptyState
               title="Nenhum lançamento neste mês"
               description="Crie o primeiro lançamento para começar a acompanhar seu resumo financeiro."
               ctaHref="/lancamentos/novo"
               ctaLabel="Criar lançamento"
             />
-          ) : (
-            <RecentTransactions items={summary.recentEntries} />
-          )}
-        </SectionCard>
+          </SectionCard>
+        ) : (
+          <RecentTransactions items={summary.recentEntries} />
+        )}
       </section>
     </main>
   );

@@ -23,25 +23,31 @@ export function CategoryExpensesChart({ items }: CategoryExpensesChartProps) {
       description="Veja quais categorias tiveram maior peso nas saídas do mês."
     >
       {items.length === 0 ? (
-        <div className="rounded-2xl bg-slate-50 px-4 py-6 text-sm text-slate-500">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950/40 px-4 py-6 text-sm text-zinc-400">
           Nenhum gasto registrado neste mês.
         </div>
       ) : (
-        <div className="space-y-4">
-          <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-5">
+          <div className="grid gap-3 sm:grid-cols-2">
             {topCategory ? (
-              <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-emerald-700">Maior gasto</p>
-                <p className="mt-2 truncate text-base font-semibold text-emerald-950">{topCategory.label}</p>
-                <p className="mt-1 text-sm text-emerald-700">
+              <div className="relative overflow-hidden rounded-2xl border border-rose-500/25 bg-rose-500/10 px-4 py-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-300">
+                  Maior gasto
+                </p>
+                <p className="mt-2 truncate text-base font-semibold text-zinc-100">{topCategory.label}</p>
+                <p className="mt-1 text-sm font-medium tabular-nums text-rose-300">
                   {formatCurrency(topCategory.total)} ({formatPercentage(topCategory.percentage)}%)
                 </p>
               </div>
             ) : null}
 
-            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">Total das saídas</p>
-              <p className="mt-2 text-base font-semibold text-slate-900">{formatCurrency(totalExpense)}</p>
+            <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/50 px-4 py-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                Total das saídas
+              </p>
+              <p className="mt-2 text-base font-semibold tabular-nums text-zinc-100">
+                {formatCurrency(totalExpense)}
+              </p>
             </div>
           </div>
 
@@ -49,22 +55,35 @@ export function CategoryExpensesChart({ items }: CategoryExpensesChartProps) {
             {items.map((item) => (
               <div
                 key={item.label}
-                className="flex items-start justify-between gap-4 rounded-2xl border border-slate-200 px-4 py-3"
+                className="rounded-2xl border border-zinc-800/80 bg-zinc-950/40 px-4 py-3 transition-colors hover:border-zinc-700"
                 title={`${item.label} — ${formatCurrency(item.total)} — ${formatPercentage(item.percentage)}%`}
               >
-                <div className="flex min-w-0 items-start gap-3">
-                  <span
-                    className="mt-1 inline-block h-3 w-3 shrink-0 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-900">{item.label}</p>
-                    <p className="truncate text-sm text-slate-500">{formatCurrency(item.total)}</p>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="inline-block size-3 shrink-0 rounded-full ring-2 ring-zinc-900"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-zinc-100">{item.label}</p>
+                      <p className="text-sm tabular-nums text-zinc-400">{formatCurrency(item.total)}</p>
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-sm font-semibold tabular-nums text-zinc-200">
+                      {formatPercentage(item.percentage)}%
+                    </p>
+                    <p className="text-[11px] text-zinc-500">do total</p>
                   </div>
                 </div>
-                <div className="shrink-0 text-right">
-                  <p className="text-sm font-semibold text-slate-700">{formatPercentage(item.percentage)}%</p>
-                  <p className="text-xs text-slate-400">do total</p>
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-800">
+                  <div
+                    className="h-full rounded-full transition-all"
+                    style={{
+                      width: `${Math.min(Math.max(item.percentage, 0), 100)}%`,
+                      backgroundColor: item.color,
+                    }}
+                  />
                 </div>
               </div>
             ))}

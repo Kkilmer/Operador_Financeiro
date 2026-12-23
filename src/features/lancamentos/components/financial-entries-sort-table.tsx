@@ -35,7 +35,7 @@ function ChevronUp() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-4"
+      className="size-3.5"
     >
       <polyline points="18 15 12 9 6 15" />
     </svg>
@@ -52,7 +52,7 @@ function ChevronDown() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-4"
+      className="size-3.5"
     >
       <polyline points="6 9 12 15 18 9" />
     </svg>
@@ -84,7 +84,7 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
         <span>Use as setas para reorganizar a ordem das movimentações.</span>
         {isReordered ? (
           <button
@@ -97,11 +97,11 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
         ) : null}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200">
-        <table className="min-w-full divide-y divide-slate-200 text-sm">
-          <thead className="bg-slate-50">
-            <tr className="text-left text-[11px] uppercase tracking-[0.12em] text-slate-400">
-              <th className="w-12 py-3 pl-3 pr-1 font-medium" aria-label="Ordenar linhas" />
+      <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-zinc-950/40">
+        <table className="min-w-full divide-y divide-zinc-800 text-sm">
+          <thead className="bg-zinc-950/80">
+            <tr className="text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+              <th className="w-10 py-3 pl-3 pr-1 font-medium" aria-label="Ordenar linhas" />
               <th className="py-3 pr-4 font-medium">Descrição</th>
               <th className="py-3 pr-4 font-medium">Data/Hora</th>
               <th className="py-3 pr-4 font-medium">Pessoa</th>
@@ -110,16 +110,16 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
               <th className="py-3 pr-4 font-medium">Tipo</th>
               <th className="py-3 pr-4 font-medium">Status</th>
               <th className="py-3 pr-4 font-medium">Ações</th>
-              <th className="py-3 pr-4 font-medium">Valor</th>
+              <th className="py-3 pl-4 pr-4 text-right font-medium">Valor</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-zinc-800/70">
             {orderedRows.map((row, index) => (
               <motion.tr
                 key={row.id}
                 layoutId={`entry-row-${row.id}`}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className={cn("align-top", index % 2 === 0 ? "bg-white" : "bg-slate-100")}
+                className="align-top transition-colors hover:bg-zinc-800/30"
               >
                 <td className="py-4 pl-3 pr-1">
                   <div className="flex flex-col">
@@ -128,7 +128,7 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
                       aria-label={`Mover ${row.label} para cima`}
                       disabled={index === 0}
                       onClick={() => shiftRow(row.id, "up")}
-                      className="rounded p-0.5 text-slate-400 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-30"
+                      className="rounded p-0.5 text-zinc-500 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       <ChevronUp />
                     </button>
@@ -137,24 +137,24 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
                       aria-label={`Mover ${row.label} para baixo`}
                       disabled={index === orderedRows.length - 1}
                       onClick={() => shiftRow(row.id, "down")}
-                      className="rounded p-0.5 text-slate-400 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-30"
+                      className="rounded p-0.5 text-zinc-500 transition-colors hover:text-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       <ChevronDown />
                     </button>
                   </div>
                 </td>
                 <td className="py-4 pr-4">{row.description}</td>
-                <td className="whitespace-nowrap py-4 pr-4 text-slate-700">
-                  <p className="font-medium text-slate-900">{row.date}</p>
-                  <p className="text-xs text-slate-500">{row.time}</p>
+                <td className="whitespace-nowrap py-4 pr-4 text-zinc-400">
+                  <p className="font-medium text-zinc-200">{row.date}</p>
+                  <p className="text-xs text-zinc-500">{row.time}</p>
                 </td>
-                <td className="py-4 pr-4 text-slate-700">{row.person}</td>
-                <td className="py-4 pr-4 text-slate-700">{row.account}</td>
-                <td className="py-4 pr-4 text-slate-700">{row.category}</td>
+                <td className="py-4 pr-4 text-zinc-300">{row.person}</td>
+                <td className="py-4 pr-4 text-zinc-300">{row.account}</td>
+                <td className="py-4 pr-4 text-zinc-300">{row.category}</td>
                 <td className="py-4 pr-4">{row.type}</td>
                 <td className="py-4 pr-4">{row.status}</td>
                 <td className="py-4 pr-4">{row.actions}</td>
-                <td className={cn("py-4 pr-0 font-semibold", row.amountClassName)}>
+                <td className={cn("whitespace-nowrap py-4 pl-4 pr-4 text-right font-semibold tabular-nums", row.amountClassName)}>
                   {row.amount}
                 </td>
               </motion.tr>

@@ -1,5 +1,15 @@
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
+import {
+  reportCell,
+  reportLabel,
+  reportRow,
+  reportTable,
+  reportTableBody,
+  reportTableContainer,
+  reportTableHead,
+  reportValue,
+} from "@/features/relatorios/components/table-styles";
 import { ReportAccountRow } from "@/features/relatorios/types/report.types";
 import { formatCurrency } from "@/lib/utils/currency";
 
@@ -15,23 +25,27 @@ export function ReportAccounts({ rows }: { rows: ReportAccountRow[] }) {
           description="Quando houver movimentações no período, elas aparecerão agrupadas por conta ou cartão."
         />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
+        <div className={reportTableContainer}>
+          <table className={reportTable}>
             <thead>
-              <tr className="text-left text-slate-500">
-                <th className="py-3 pr-4 font-medium">Conta/Cartão</th>
-                <th className="py-3 pr-4 font-medium">Valor movimentado</th>
-                <th className="py-3 pr-4 font-medium">Qtd.</th>
-                <th className="py-3 pr-4 font-medium">Total em parcelas</th>
+              <tr className={reportTableHead}>
+                <th className={reportCell}>Conta/Cartão</th>
+                <th className={`${reportCell} text-right`}>Valor movimentado</th>
+                <th className={`${reportCell} text-right`}>Qtd.</th>
+                <th className="py-3.5 pl-4 text-right">Total em parcelas</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className={reportTableBody}>
               {rows.map((row) => (
-                <tr key={row.id}>
-                  <td className="py-3 pr-4 font-medium text-slate-900">{row.label}</td>
-                  <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.total)}</td>
-                  <td className="py-3 pr-4 text-slate-700">{row.count}</td>
-                  <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.installmentTotal)}</td>
+                <tr key={row.id} className={reportRow}>
+                  <td className={`${reportCell} ${reportLabel}`}>{row.label}</td>
+                  <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                    {formatCurrency(row.total)}
+                  </td>
+                  <td className={`${reportCell} text-right ${reportValue}`}>{row.count}</td>
+                  <td className="py-3.5 pl-4 text-right text-zinc-400 tabular-nums">
+                    {formatCurrency(row.installmentTotal)}
+                  </td>
                 </tr>
               ))}
             </tbody>

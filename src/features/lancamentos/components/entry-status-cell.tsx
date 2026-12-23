@@ -71,14 +71,14 @@ export function EntryStatusCell({
               }
             })
           }
-          className="inline-flex min-h-11 items-center rounded-full border border-emerald-200 px-3 py-2 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-9 items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Salvando..." : "Marcar como pago"}
         </button>
       ) : null}
 
       {feedback ? (
-        <p className="max-w-[220px] text-xs text-slate-500">{feedback}</p>
+        <p className="max-w-[220px] text-xs text-zinc-400">{feedback}</p>
       ) : null}
     </div>
   );

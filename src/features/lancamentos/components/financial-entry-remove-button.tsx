@@ -22,7 +22,7 @@ function RemoveButtonLabel() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-full border border-rose-200 px-3 py-1.5 text-sm font-medium text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
+      className="rounded-full border border-zinc-700 bg-zinc-950/60 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Removendo..." : "Remover"}
     </button>
@@ -53,7 +53,7 @@ export function FinancialEntryRemoveButton({
     >
       <input type="hidden" name="id" value={entryId} />
       <RemoveButtonLabel />
-      {state.message ? <p className="w-full text-xs text-rose-600">{state.message}</p> : null}
+      {state.message ? <p className="w-full text-xs text-rose-300">{state.message}</p> : null}
     </form>
   );
 }

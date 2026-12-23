@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { ChipTabs } from "@/components/ui/chip-tabs";
 import {
   createSupportTicketAction,
   SupportTicketFormState,
@@ -14,66 +15,91 @@ const initialState: SupportTicketFormState = {
   success: false,
 };
 
+type TicketType = (typeof supportTicketTypeOptions)[number]["value"];
+
 export function SupportTicketForm() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction] = useActionState(createSupportTicketAction, initialState);
+  const [type, setType] = useState<TicketType>(supportTicketTypeOptions[0].value);
 
   useEffect(() => {
     if (state.success) {
       formRef.current?.reset();
+      setType(supportTicketTypeOptions[0].value);
       router.refresh();
     }
   }, [router, state.success]);
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-panel">
-      <div className="space-y-2">
-        <h2 className="text-xl font-semibold text-slate-900">Nova solicitação</h2>
-        <p className="text-sm text-slate-600">
+    <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-zinc-900/70 p-5 shadow-panel sm:p-7">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-indigo-500/10 blur-3xl"
+      />
+
+      <div className="relative space-y-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-indigo-300">
+          Atendimento
+        </p>
+        <h2 className="text-xl font-semibold tracking-tight text-zinc-100">Nova solicitação</h2>
+        <p className="text-sm text-zinc-400">
           Envie uma melhoria, um bug ou uma mensagem direta para o administrador.
         </p>
       </div>
 
-      <form ref={formRef} action={formAction} className="mt-6 space-y-4">
-        <label className="block space-y-2">
-          <span className="text-sm font-medium text-slate-700">Tipo</span>
-          <select
-            name="type"
-            defaultValue={supportTicketTypeOptions[0].value}
-            className="w-full rounded-2xl border border-slate-300 px-4 py-3"
-          >
-            {supportTicketTypeOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
+      <form ref={formRef} action={formAction} className="relative mt-6 space-y-5">
+        <div className="space-y-2">
+          <span className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">Tipo</span>
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-1.5">
+            <ChipTabs
+              name="type"
+              aria-label="Tipo de solicitação"
+              options={supportTicketTypeOptions}
+              value={type}
+              onChange={setType}
+              className="gap-1"
+            />
+          </div>
+        </div>
 
         <label className="block space-y-2">
-          <span className="text-sm font-medium text-slate-700">Descrição</span>
+          <span className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">
+            Descrição
+          </span>
           <textarea
             name="description"
             rows={5}
-            className="w-full rounded-2xl border border-slate-300 px-4 py-3"
+            required
+            className="w-full resize-y rounded-2xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-sm leading-6 text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
             placeholder="Conte o que aconteceu ou o que você gostaria de melhorar."
           />
         </label>
 
         {state.message ? (
           <div
+            role="status"
             className={`rounded-2xl px-4 py-3 text-sm ${
               state.success
-                ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border border-rose-200 bg-rose-50 text-rose-700"
+                ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                : "border border-rose-500/30 bg-rose-500/10 text-rose-300"
             }`}
           >
             {state.message}
           </div>
         ) : null}
 
-        <SubmitButton label="Enviar solicitação" pendingLabel="Enviando..." className="w-full justify-center md:w-auto" />
+        <div className="flex justify-end pt-1">
+          <SubmitButton
+            label="Enviar solicitação"
+            pendingLabel="Enviando..."
+            className="w-full justify-center md:w-auto"
+          />
+        </div>
       </form>
     </section>
   );

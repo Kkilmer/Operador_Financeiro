@@ -42,7 +42,9 @@ function isPeriodType(value?: string): value is ReportPeriodType {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex min-w-0 flex-col gap-2 text-sm">
-      <span className="font-medium text-slate-600">{label}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+        {label}
+      </span>
       {children}
     </label>
   );
@@ -67,7 +69,7 @@ function Select({
       value={value}
       defaultValue={defaultValue}
       onChange={onChange}
-      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-700 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+      className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 text-sm text-zinc-200 outline-none transition hover:border-zinc-700 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
     >
       {children}
     </select>
@@ -88,7 +90,7 @@ function TextInput({
       name={name}
       type={type}
       defaultValue={defaultValue}
-      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-700 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+      className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 text-sm text-zinc-200 outline-none transition hover:border-zinc-700 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
     />
   );
 }
@@ -113,10 +115,14 @@ export function ReportFilters({
   const years = Array.from({ length: 9 }, (_, index) => now.getFullYear() - 5 + index);
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-zinc-900/70 p-5 shadow-panel sm:p-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent"
+      />
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-slate-900">Filtros do relatório</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="text-lg font-semibold tracking-tight text-zinc-100">Filtros do relatório</h2>
+        <p className="mt-1 text-sm text-zinc-400">
           Escolha o período e gere uma visão consolidada sem misturar dados entre usuários.
         </p>
       </div>
@@ -236,7 +242,7 @@ export function ReportFilters({
           <SubmitButton label="Gerar relatório" pendingLabel="Gerando relatório..." />
           <a
             href="/relatorios"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/60 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:bg-zinc-800 hover:text-zinc-100"
           >
             Limpar filtros
           </a>

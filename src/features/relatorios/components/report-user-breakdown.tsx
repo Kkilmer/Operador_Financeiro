@@ -1,4 +1,14 @@
 import { SectionCard } from "@/components/ui/section-card";
+import {
+  reportCell,
+  reportLabel,
+  reportRow,
+  reportTable,
+  reportTableBody,
+  reportTableContainer,
+  reportTableHead,
+  reportValue,
+} from "@/features/relatorios/components/table-styles";
 import { ReportUserBreakdownRow } from "@/features/relatorios/types/report.types";
 import { formatCurrency } from "@/lib/utils/currency";
 
@@ -12,30 +22,40 @@ export function ReportUserBreakdown({ rows }: { rows: ReportUserBreakdownRow[] }
       title="Consolidado por usuário"
       description="Visão administrativa agregada, sem expor dados financeiros privados além do necessário para o relatório."
     >
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200 text-sm">
+      <div className={reportTableContainer}>
+        <table className={reportTable}>
           <thead>
-            <tr className="text-left text-slate-500">
-              <th className="py-3 pr-4 font-medium">Usuário</th>
-              <th className="py-3 pr-4 font-medium">Entradas</th>
-              <th className="py-3 pr-4 font-medium">Saídas</th>
-              <th className="py-3 pr-4 font-medium">Guardado</th>
-              <th className="py-3 pr-4 font-medium">Resultado</th>
-              <th className="py-3 pr-4 font-medium">Qtd.</th>
+            <tr className={reportTableHead}>
+              <th className={reportCell}>Usuário</th>
+              <th className={`${reportCell} text-right`}>Entradas</th>
+              <th className={`${reportCell} text-right`}>Saídas</th>
+              <th className={`${reportCell} text-right`}>Guardado</th>
+              <th className={`${reportCell} text-right`}>Resultado</th>
+              <th className="py-3.5 pl-4 text-right">Qtd.</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className={reportTableBody}>
             {rows.map((row) => (
-              <tr key={row.userId}>
-                <td className="py-3 pr-4">
-                  <p className="font-medium text-slate-900">{row.userName}</p>
-                  <p className="text-xs text-slate-500">{row.userEmail}</p>
+              <tr key={row.userId} className={reportRow}>
+                <td className={reportCell}>
+                  <p className={reportLabel}>{row.userName}</p>
+                  <p className="text-xs text-zinc-500">{row.userEmail}</p>
                 </td>
-                <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.income)}</td>
-                <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.expense)}</td>
-                <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.saved)}</td>
-                <td className="py-3 pr-4 text-slate-700">{formatCurrency(row.netResult)}</td>
-                <td className="py-3 pr-4 text-slate-700">{row.entryCount}</td>
+                <td className={`${reportCell} text-right text-emerald-300 tabular-nums`}>
+                  {formatCurrency(row.income)}
+                </td>
+                <td className={`${reportCell} text-right text-rose-300 tabular-nums`}>
+                  {formatCurrency(row.expense)}
+                </td>
+                <td className={`${reportCell} text-right text-sky-300 tabular-nums`}>
+                  {formatCurrency(row.saved)}
+                </td>
+                <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                  {formatCurrency(row.netResult)}
+                </td>
+                <td className="py-3.5 pl-4 text-right text-zinc-400 tabular-nums">
+                  {row.entryCount}
+                </td>
               </tr>
             ))}
           </tbody>

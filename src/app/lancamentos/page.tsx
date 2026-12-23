@@ -8,7 +8,6 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { SectionCard } from "@/components/ui/section-card";
 import { MonthSelectorCards } from "@/features/dashboard/components/month-selector-cards";
 import { FinancialEntriesSortTable } from "@/features/lancamentos/components/financial-entries-sort-table";
 import { FinancialEntryFilters } from "@/features/lancamentos/components/financial-entry-filters";
@@ -145,6 +144,16 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
     categoryId: filters.categoryId,
     personId: filters.personId,
   };
+  const tableTotals = entries.reduce(
+    (totals, entry) => {
+      const amount = Number(entry.amount);
+      if (entry.type === EntryType.INCOME) totals.income += amount;
+      else if (entry.type === EntryType.EXPENSE) totals.expense += amount;
+      else totals.saved += amount;
+      return totals;
+    },
+    { income: 0, expense: 0, saved: 0 },
+  );
   const tableRows = entries.map((entry) => {
     const presentation = getEntryTypePresentation(entry.type);
 
@@ -152,8 +161,8 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
       id: entry.id,
       label: entry.description,
       description: (
-        <div className="space-y-1">
-          <p className="font-medium text-slate-900">{entry.description}</p>
+        <div className="space-y-1.5">
+          <p className="font-medium text-zinc-100">{entry.description}</p>
           <div className="flex flex-wrap gap-2">
             {entry.isInstallment ? (
               <Badge tone="amber">
@@ -188,7 +197,7 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/lancamentos/${entry.id}/editar`}
-            className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            className="rounded-full border border-zinc-700 bg-zinc-950/60 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-indigo-400/50 hover:bg-zinc-800 hover:text-white"
           >
             Editar
           </Link>
@@ -205,46 +214,58 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
 
   return (
     <main className="space-y-6">
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Lançamentos</p>
-          <h1 className="mt-2 text-3xl font-semibold text-slate-900">{formatMonthYear(referenceDate)}</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Veja entradas, saídas, valores guardados e parcelas do mês selecionado.
-          </p>
-        </div>
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 px-5 py-6 shadow-panel sm:px-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-indigo-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent"
+        />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-300">
+              Lançamentos
+            </p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50">
+              {formatMonthYear(referenceDate)}
+            </h1>
+            <p className="mt-2 text-sm text-zinc-400">
+              Veja entradas, saídas, valores guardados e parcelas do mês selecionado.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/lancamentos/novo"
-            className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-500"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2 text-sm font-medium text-white shadow-lg shadow-indigo-950/40 transition hover:from-violet-500 hover:to-indigo-500"
           >
             Novo lançamento
           </Link>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-zinc-800/90 bg-zinc-900/50 px-4 py-3">
         <MonthSelectorCards
           selectedMonth={selectedMonth}
           basePath="/lancamentos"
           queryParams={preservedMonthFilters}
           includeYearParam={false}
           helperText="Escolha o mês para atualizar a listagem sem perder os filtros aplicados."
-          tone="light"
+          compact
         />
-      </section>
+      </div>
 
       {status === "created" ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
           Pronto! Seu lançamento foi salvo e já entrou nas movimentações do mês.
         </div>
       ) : status === "updated" ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
           Pronto! O lançamento foi atualizado.
         </div>
       ) : status === "removed" ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
           Pronto! O lançamento foi removido com segurança da sua visualização.
         </div>
       ) : null}
@@ -271,10 +292,39 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
         }))}
       />
 
-      <SectionCard
-        title="Movimentações do mês"
-        description="A listagem respeita o mês escolhido para você consultar qualquer período com movimentação."
-      >
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-zinc-900/70 p-5 shadow-panel sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent"
+        />
+        <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-300">
+              Extrato do período
+            </p>
+            <h2 className="mt-1 text-lg font-semibold tracking-tight text-zinc-100">
+              Movimentações do mês
+            </h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              A listagem respeita o mês escolhido para você consultar qualquer período com movimentação.
+            </p>
+          </div>
+
+          {entries.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-950/60 px-3 py-1.5 font-medium tabular-nums text-zinc-300">
+                {entries.length} {entries.length === 1 ? "lançamento" : "lançamentos"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-medium tabular-nums text-emerald-300">
+                Entradas {formatCurrency(tableTotals.income)}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1.5 font-medium tabular-nums text-rose-300">
+                Saídas {formatCurrency(tableTotals.expense)}
+              </span>
+            </div>
+          ) : null}
+        </div>
+
         {entries.length === 0 ? (
           <EmptyState
             title={hasFilters ? "Nenhuma movimentação encontrada" : "Nenhuma movimentação neste mês"}
@@ -289,7 +339,7 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
         ) : (
           <FinancialEntriesSortTable rows={tableRows} />
         )}
-      </SectionCard>
+      </section>
     </main>
   );
 }

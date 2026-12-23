@@ -101,11 +101,11 @@ export function MonthlyFlowChart({
         <form method="get" className="flex flex-wrap items-end gap-3">
           <input type="hidden" name="month" value={selectedMonth} />
           <label className="flex flex-col gap-2 text-sm">
-            <span className="font-medium text-slate-600">Ano</span>
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">Ano</span>
             <select
               name="year"
               defaultValue={String(chartYear)}
-              className="min-h-11 rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700"
+              className="min-h-11 rounded-full border border-zinc-800 bg-zinc-950/60 px-4 py-2 text-sm text-zinc-200 outline-none transition focus:border-indigo-400/50 focus:ring-2 focus:ring-indigo-500/20"
             >
               {availableYears.map((year) => (
                 <option key={year} value={year}>
@@ -116,20 +116,20 @@ export function MonthlyFlowChart({
           </label>
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/60 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-indigo-400/50 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
           >
             Aplicar ano
           </button>
         </form>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <div className="mb-4 flex flex-wrap gap-4 text-sm text-slate-600">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-4">
+          <div className="mb-4 flex flex-wrap gap-4 text-sm text-zinc-400">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-full bg-emerald-500" />
+              <span className="inline-block h-3 w-3 rounded-full bg-emerald-400" />
               Entradas
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-full bg-rose-500" />
+              <span className="inline-block h-3 w-3 rounded-full bg-rose-400" />
               Saídas
             </div>
           </div>
@@ -154,14 +154,14 @@ export function MonthlyFlowChart({
                     y1={grid.y}
                     x2={SVG_WIDTH - PADDING_RIGHT}
                     y2={grid.y}
-                    stroke="#e2e8f0"
+                    stroke="#3f3f46"
                     strokeDasharray="4 4"
                   />
                   <text
                     x={PADDING_LEFT - 8}
                     y={grid.y + 4}
                     textAnchor="end"
-                    className="fill-slate-400 text-[10px]"
+                    className="fill-zinc-500 text-[10px]"
                   >
                     {formatCompactCurrency(grid.value)}
                   </text>
@@ -223,7 +223,7 @@ export function MonthlyFlowChart({
                       y1={PADDING_TOP}
                       x2={incomePoint.x}
                       y2={PADDING_TOP + chart.innerHeight}
-                      stroke={isHovered ? "#cbd5e1" : "transparent"}
+                      stroke={isHovered ? "#52525b" : "transparent"}
                     />
 
                     <motion.circle
@@ -261,7 +261,7 @@ export function MonthlyFlowChart({
                       x={incomePoint.x}
                       y={SVG_HEIGHT - 10}
                       textAnchor="middle"
-                      className="fill-slate-500 text-[11px]"
+                      className="fill-zinc-400 text-[11px]"
                     >
                       {item.monthLabel}
                     </text>
@@ -277,25 +277,25 @@ export function MonthlyFlowChart({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ duration: 0.18 }}
-                  className="pointer-events-none absolute right-4 top-4 w-56 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg"
+                  className="pointer-events-none absolute right-4 top-4 w-56 rounded-2xl border border-zinc-700 bg-zinc-900/95 p-4 shadow-xl backdrop-blur"
                 >
-                  <p className="text-sm font-semibold text-slate-900">{hoveredItem.monthLabel}</p>
-                  <div className="mt-3 space-y-2 text-sm text-slate-600">
+                  <p className="text-sm font-semibold text-zinc-100">{hoveredItem.monthLabel}</p>
+                  <div className="mt-3 space-y-2 text-sm text-zinc-400">
                     <p>
                       Entradas:{" "}
-                      <span className="font-medium text-emerald-700">
+                      <span className="font-medium text-emerald-300">
                         {formatCurrency(hoveredItem.income)}
                       </span>
                     </p>
                     <p>
                       Saídas:{" "}
-                      <span className="font-medium text-rose-700">
+                      <span className="font-medium text-rose-300">
                         {formatCurrency(hoveredItem.expense)}
                       </span>
                     </p>
                     <p>
                       Saldo:{" "}
-                      <span className="font-medium text-slate-900">
+                      <span className="font-medium text-zinc-100">
                         {formatCurrency(hoveredItem.balance)}
                       </span>
                     </p>

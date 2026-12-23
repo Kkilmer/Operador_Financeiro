@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { getSupportTicketStatusLabel, getSupportTicketTypeLabel } from "@/features/support/constants";
 
 type SupportTicketListItem = {
@@ -15,23 +16,23 @@ type SupportTicketsListProps = {
   emptyMessage: string;
 };
 
-function statusBadgeClass(status: string) {
+function statusTone(status: string): "emerald" | "amber" | "sky" | "slate" {
   switch (status) {
     case "OPEN":
-      return "bg-amber-50 text-amber-700";
+      return "amber";
     case "IN_REVIEW":
-      return "bg-sky-50 text-sky-700";
+      return "sky";
     case "RESOLVED":
-      return "bg-emerald-50 text-emerald-700";
+      return "emerald";
     default:
-      return "bg-slate-100 text-slate-700";
+      return "slate";
   }
 }
 
 export function SupportTicketsList({ tickets, emptyMessage }: SupportTicketsListProps) {
   if (tickets.length === 0) {
     return (
-      <section className="rounded-3xl border border-dashed border-slate-200 bg-white p-8 text-sm text-slate-500">
+      <section className="rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
         {emptyMessage}
       </section>
     );
@@ -39,31 +40,42 @@ export function SupportTicketsList({ tickets, emptyMessage }: SupportTicketsList
 
   return (
     <section className="space-y-4">
+      <div className="flex items-center gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
+          Histórico de solicitações
+        </h2>
+        <span className="h-px flex-1 bg-zinc-800" />
+        <span className="text-xs text-zinc-500">{tickets.length}</span>
+      </div>
+
       {tickets.map((ticket) => (
-        <article key={ticket.id} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-panel">
+        <article
+          key={ticket.id}
+          className="rounded-3xl border border-zinc-800/90 bg-zinc-900/70 p-5 shadow-panel sm:p-6"
+        >
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                  {getSupportTicketTypeLabel(ticket.type)}
-                </span>
-                <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusBadgeClass(ticket.status)}`}>
+                <Badge tone="slate">{getSupportTicketTypeLabel(ticket.type)}</Badge>
+                <Badge tone={statusTone(ticket.status)}>
                   {getSupportTicketStatusLabel(ticket.status)}
-                </span>
+                </Badge>
               </div>
-              <p className="text-sm leading-6 text-slate-700">{ticket.description}</p>
+              <p className="max-w-2xl text-sm leading-6 text-zinc-200">{ticket.description}</p>
             </div>
 
-            <div className="text-right text-xs text-slate-500">
+            <div className="text-right text-xs text-zinc-500">
               <p>Criado em {ticket.createdAtLabel}</p>
               <p>Atualizado em {ticket.updatedAtLabel}</p>
             </div>
           </div>
 
           {ticket.adminResponse ? (
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Resposta do administrador</p>
-              <p className="mt-2 text-sm leading-6 text-slate-700">{ticket.adminResponse}</p>
+            <div className="mt-4 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-300">
+                Resposta do administrador
+              </p>
+              <p className="mt-2 text-sm leading-6 text-zinc-200">{ticket.adminResponse}</p>
             </div>
           ) : null}
         </article>
