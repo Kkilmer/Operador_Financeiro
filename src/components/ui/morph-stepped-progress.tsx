@@ -13,6 +13,7 @@ type MorphSteppedProgressProps = {
   steps: readonly Step[];
   currentStep: number;
   className?: string;
+  tone?: "dark" | "light";
 };
 
 function CheckIcon() {
@@ -36,8 +37,10 @@ export function MorphSteppedProgress({
   steps,
   currentStep,
   className,
+  tone = "dark",
 }: MorphSteppedProgressProps) {
   const safeCurrent = Math.min(Math.max(currentStep, 0), Math.max(steps.length - 1, 0));
+  const isDark = tone === "dark";
 
   return (
     <div className={cn("w-full", className)} aria-label="Progresso do preenchimento">
@@ -53,13 +56,34 @@ export function MorphSteppedProgress({
                 <motion.div
                   initial={false}
                   animate={{
-                    backgroundColor: isComplete || isCurrent ? "rgb(79 70 229)" : "rgb(255 255 255)",
-                    borderColor: isComplete || isCurrent ? "rgb(79 70 229)" : "rgb(203 213 225)",
-                    color: isComplete || isCurrent ? "rgb(255 255 255)" : "rgb(148 163 184)",
-                    scale: isCurrent ? 1.06 : 1,
+                    backgroundColor:
+                      isComplete || isCurrent
+                        ? "rgb(99 102 241)"
+                        : isDark
+                          ? "rgb(24 24 27)"
+                          : "rgb(255 255 255)",
+                    borderColor:
+                      isComplete || isCurrent
+                        ? "rgb(129 140 248)"
+                        : isDark
+                          ? "rgb(63 63 70)"
+                          : "rgb(203 213 225)",
+                    color:
+                      isComplete || isCurrent
+                        ? "rgb(255 255 255)"
+                        : isDark
+                          ? "rgb(161 161 170)"
+                          : "rgb(148 163 184)",
+                    scale: isCurrent ? 1.08 : 1,
+                    boxShadow: isCurrent
+                      ? "0 0 0 4px rgba(99,102,241,0.18), 0 0 18px rgba(99,102,241,0.28)"
+                      : "0 0 0 0px rgba(99,102,241,0)",
                   }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  className="relative z-10 flex size-9 items-center justify-center rounded-full border-2 text-sm font-semibold shadow-sm"
+                  transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                  className={cn(
+                    "relative z-10 flex size-9 items-center justify-center rounded-full border-2 text-sm font-semibold",
+                    isDark ? "shadow-none" : "shadow-sm",
+                  )}
                   aria-current={isCurrent ? "step" : undefined}
                 >
                   <AnimatePresence mode="wait" initial={false}>
@@ -89,7 +113,17 @@ export function MorphSteppedProgress({
                 <span
                   className={cn(
                     "mt-2 hidden text-center text-[11px] font-medium sm:block",
-                    isCurrent ? "text-indigo-700" : isComplete ? "text-slate-700" : "text-slate-400",
+                    isCurrent
+                      ? isDark
+                        ? "text-indigo-300"
+                        : "text-indigo-700"
+                      : isComplete
+                        ? isDark
+                          ? "text-zinc-200"
+                          : "text-slate-700"
+                        : isDark
+                          ? "text-zinc-500"
+                          : "text-slate-400",
                   )}
                 >
                   {step.label}
@@ -97,12 +131,22 @@ export function MorphSteppedProgress({
               </div>
 
               {!isLast ? (
-                <div className="mx-2 mt-[-1.25rem] h-1 flex-1 rounded-full bg-slate-200 sm:mt-[-1.5rem]">
+                <div
+                  className={cn(
+                    "mx-2 mt-[-1.25rem] h-1 flex-1 overflow-hidden rounded-full sm:mt-[-1.5rem]",
+                    isDark ? "bg-zinc-800" : "bg-slate-200",
+                  )}
+                >
                   <motion.div
                     initial={false}
                     animate={{ width: isComplete ? "100%" : "0%" }}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className="h-full rounded-full bg-indigo-600"
+                    transition={{ type: "spring", stiffness: 260, damping: 30 }}
+                    className={cn(
+                      "h-full rounded-full",
+                      isDark
+                        ? "bg-gradient-to-r from-violet-500 via-indigo-500 to-indigo-400"
+                        : "bg-indigo-600",
+                    )}
                   />
                 </div>
               ) : null}
@@ -110,8 +154,10 @@ export function MorphSteppedProgress({
           );
         })}
       </div>
-      <p className="mt-2 text-center text-xs font-medium text-slate-500 sm:hidden">
-        {steps[safeCurrent]?.label} ({safeCurrent + 1}/{steps.length})
+      <p className={cn("mt-3 text-center text-xs font-medium sm:hidden", isDark ? "text-zinc-400" : "text-slate-500")}>
+        <span className={isDark ? "text-indigo-300" : "text-indigo-700"}>{steps[safeCurrent]?.label}</span>
+        <span className={isDark ? "text-zinc-600" : "text-slate-400"}> · </span>
+        {safeCurrent + 1}/{steps.length}
       </p>
     </div>
   );

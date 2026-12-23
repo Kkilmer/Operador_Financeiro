@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
 import { SummaryCard } from "@/components/ui/summary-card";
@@ -40,29 +39,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       ) : null}
 
       <section className="space-y-6 rounded-3xl bg-ink-950 px-5 py-6 text-white sm:px-6">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Home</p>
-            <h1 className="mt-2 text-3xl font-semibold">Resumo do mês</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
-              Veja rapidamente saldo disponível, entradas, saídas, dinheiro guardado, parcelas do mês e os últimos lançamentos.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/lancamentos/novo"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-indigo-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-            >
-              Novo lançamento
-            </Link>
-            <Link
-              href={`/lancamentos?month=${summary.referenceMonth}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-100 transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-            >
-              Ver lançamentos
-            </Link>
-          </div>
+        <div>
+          <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Home</p>
+          <h1 className="mt-2 text-3xl font-semibold">Resumo do mês</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-300">
+            Veja rapidamente saldo disponível, entradas, saídas, dinheiro guardado, parcelas do mês e os últimos lançamentos.
+          </p>
         </div>
 
         <MonthSelectorCards selectedMonth={summary.referenceMonth} selectedYear={params?.year} />

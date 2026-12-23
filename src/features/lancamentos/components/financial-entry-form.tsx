@@ -218,11 +218,16 @@ export function FinancialEntryForm({
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-4">
-        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
-          Progresso do lançamento
-        </p>
-        <MorphSteppedProgress steps={STEPS} currentStep={currentStep} />
+      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-4 sm:px-5">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-400">
+            Progresso do lançamento
+          </p>
+          <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-medium text-indigo-300">
+            Etapa {currentStep + 1} de {STEPS.length}
+          </span>
+        </div>
+        <MorphSteppedProgress steps={STEPS} currentStep={currentStep} tone="dark" />
       </div>
 
       {state.message ? (

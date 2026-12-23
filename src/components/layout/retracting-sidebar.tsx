@@ -11,6 +11,7 @@ import {
   NAV_ITEMS,
   type NavItemConfig,
 } from "@/components/layout/nav-items";
+import { logoutAction } from "@/features/auth/actions/logout";
 import { cn } from "@/lib/utils/cn";
 
 type IconName = NavItemConfig["icon"];
@@ -256,7 +257,7 @@ export function RetractingSidebar({ userName, userRole }: RetractingSidebarProps
     >
       <TitleSection open={open} userName={userName} />
 
-      <div className="space-y-1 pb-16">
+      <div className="space-y-1 pb-28">
         {items.map((item) => (
           <Option
             key={item.href}
@@ -265,6 +266,36 @@ export function RetractingSidebar({ userName, userRole }: RetractingSidebarProps
             open={open}
           />
         ))}
+      </div>
+
+      <div className="absolute bottom-12 left-0 right-0 border-t border-zinc-800 px-2 py-2">
+        <form action={logoutAction}>
+          <motion.button
+            layout
+            type="submit"
+            title={open ? undefined : "Sair"}
+            className="flex h-10 w-full items-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          >
+            <motion.div layout className="grid h-full w-10 shrink-0 place-content-center text-lg">
+              <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </motion.div>
+            {open ? (
+              <motion.span
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.125 }}
+                className="text-xs font-medium"
+              >
+                Sair
+              </motion.span>
+            ) : null}
+          </motion.button>
+        </form>
       </div>
 
       <ToggleClose open={open} setOpen={setOpen} />

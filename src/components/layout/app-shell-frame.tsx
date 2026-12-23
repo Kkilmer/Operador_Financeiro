@@ -4,7 +4,7 @@ import { PropsWithChildren, useEffect, useState } from "react";
 
 import { RetractingSidebar } from "@/components/layout/retracting-sidebar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
-import { Topbar } from "@/components/layout/topbar";
+import { logoutAction } from "@/features/auth/actions/logout";
 import { FlipCalendar } from "@/components/ui/flip-calendar";
 import { OutlineCards } from "@/components/ui/outline-cards";
 
@@ -105,13 +105,19 @@ export function AppShellFrame({ children, userName, userRole }: AppShellFramePro
                 isAdmin={userRole === "ADMIN"}
                 onNavigate={() => setIsMobileMenuOpen(false)}
               />
+              <form action={logoutAction} className="mt-6 border-t border-zinc-800 pt-4">
+                <button
+                  type="submit"
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-md border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800 hover:text-zinc-100"
+                >
+                  Sair
+                </button>
+              </form>
             </div>
           </div>
         ) : null}
 
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-4 md:px-8">
-          <Topbar userName={userName} onOpenMenu={() => setIsMobileMenuOpen(true)} />
-
           <OutlineCards>
             <div className="min-h-[calc(100vh-13rem)] min-w-0 rounded-3xl border border-zinc-800/80 bg-zinc-900/40 p-4 sm:p-6">
               {children}
