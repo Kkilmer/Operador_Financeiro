@@ -10,6 +10,7 @@ import {
 import { useActionState, useEffect, useMemo, useState } from "react";
 
 import { ChipTabs } from "@/components/ui/chip-tabs";
+import { SliderToggle } from "@/components/ui/slider-toggle";
 import { cn } from "@/lib/utils/cn";
 import { updateFinancialEntryAction } from "@/features/lancamentos/actions/update-financial-entry";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -519,11 +520,11 @@ export function FinancialEntryEditForm({
             <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto já foi pago?</span>
               <div className="rounded-2xl border border-slate-300 px-3 py-3">
-                <ChipTabs
+                <SliderToggle
                   aria-label="Status do pagamento"
-                  tone="light"
+                  tone="dark"
                   value={selectedSettlementStatus}
-                  onChange={(value) => setSelectedSettlementStatus(value as SettlementStatus)}
+                  onChange={(value) => setSelectedSettlementStatus(value)}
                   options={[
                     { value: SettlementStatus.PENDING, label: "Pendente" },
                     { value: SettlementStatus.SETTLED, label: "Pago" },
@@ -538,11 +539,11 @@ export function FinancialEntryEditForm({
             <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto é fixo?</span>
               <div className={cn("rounded-2xl border border-slate-300 px-3 py-3", isInstallmentEntry && "bg-slate-50 opacity-70") }>
-                <ChipTabs
+                <SliderToggle
                   aria-label="Recorrência do gasto"
-                  tone="light"
+                  tone="dark"
                   value={selectedFrequencyProfile}
-                  onChange={(value) => setSelectedFrequencyProfile(value as EntryFrequencyProfile)}
+                  onChange={(value) => setSelectedFrequencyProfile(value)}
                   disabled={isInstallmentEntry}
                   options={[
                     { value: EntryFrequencyProfile.FIXED, label: "Fixo" },

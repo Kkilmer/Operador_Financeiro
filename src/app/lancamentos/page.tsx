@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
 import { MonthSelectorCards } from "@/features/dashboard/components/month-selector-cards";
+import { FinancialEntriesSortTable } from "@/features/lancamentos/components/financial-entries-sort-table";
 import { FinancialEntryFilters } from "@/features/lancamentos/components/financial-entry-filters";
 import { FinancialEntryRemoveButton } from "@/features/lancamentos/components/financial-entry-remove-button";
 import { EntryStatusCell } from "@/features/lancamentos/components/entry-status-cell";
@@ -144,6 +145,63 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
     categoryId: filters.categoryId,
     personId: filters.personId,
   };
+  const tableRows = entries.map((entry) => {
+    const presentation = getEntryTypePresentation(entry.type);
+
+    return {
+      id: entry.id,
+      label: entry.description,
+      description: (
+        <div className="space-y-1">
+          <p className="font-medium text-slate-900">{entry.description}</p>
+          <div className="flex flex-wrap gap-2">
+            {entry.isInstallment ? (
+              <Badge tone="amber">
+                {entry.installment
+                  ? `${entry.installment.number}/${entry.installment.installmentPurchase.installmentCount}`
+                  : "Compra parcelada"}
+              </Badge>
+            ) : null}
+            {entry.type === EntryType.EXPENSE && entry.frequencyProfile === "FIXED" ? (
+              <Badge tone="emerald">Fixo</Badge>
+            ) : null}
+            {entry.type === EntryType.EXPENSE ? (
+              <Badge tone="slate">{getPaymentMethodLabel(entry.paymentMethod)}</Badge>
+            ) : null}
+          </div>
+        </div>
+      ),
+      date: formatEntryDate(entry.eventDate),
+      time: formatEntryTime(entry.createdAt),
+      person: entry.person.name,
+      account: entry.account.name,
+      category: entry.category?.name ?? "Sem categoria",
+      type: <Badge tone={presentation.tone}>{presentation.label}</Badge>,
+      status: (
+        <EntryStatusCell
+          entryId={entry.id}
+          type={entry.type}
+          settlementStatus={entry.settlementStatus}
+        />
+      ),
+      actions: (
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={`/lancamentos/${entry.id}/editar`}
+            className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+          >
+            Editar
+          </Link>
+          <FinancialEntryRemoveButton
+            entryId={entry.id}
+            isInstallment={entry.isInstallment}
+          />
+        </div>
+      ),
+      amount: formatCurrency(Number(entry.amount)),
+      amountClassName: presentation.amountClassName,
+    };
+  });
 
   return (
     <main className="space-y-6">
@@ -229,87 +287,7 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
             ctaLabel={hasFilters ? "Limpar filtros" : "Criar lançamento"}
           />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead>
-                <tr className="text-left text-slate-500">
-                  <th className="py-3 pr-4 font-medium">Descrição</th>
-                  <th className="py-3 pr-4 font-medium">Data/Hora</th>
-                  <th className="py-3 pr-4 font-medium">Pessoa</th>
-                  <th className="py-3 pr-4 font-medium">Conta</th>
-                  <th className="py-3 pr-4 font-medium">Categoria</th>
-                  <th className="py-3 pr-4 font-medium">Tipo</th>
-                  <th className="py-3 pr-4 font-medium">Status</th>
-                  <th className="py-3 pr-4 font-medium">Ações</th>
-                  <th className="py-3 pr-4 font-medium">Valor</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {entries.map((entry) => {
-                  const presentation = getEntryTypePresentation(entry.type);
-
-                  return (
-                    <tr key={entry.id} className="align-top">
-                      <td className="py-4 pr-4">
-                        <div className="space-y-1">
-                          <p className="font-medium text-slate-900">{entry.description}</p>
-                          <div className="flex flex-wrap gap-2">
-                            {entry.isInstallment ? (
-                              <Badge tone="amber">
-                                {entry.installment
-                                  ? `${entry.installment.number}/${entry.installment.installmentPurchase.installmentCount}`
-                                  : "Compra parcelada"}
-                              </Badge>
-                            ) : null}
-                            {entry.type === EntryType.EXPENSE && entry.frequencyProfile === "FIXED" ? (
-                              <Badge tone="emerald">Fixo</Badge>
-                            ) : null}
-                            {entry.type === EntryType.EXPENSE ? (
-                              <Badge tone="slate">{getPaymentMethodLabel(entry.paymentMethod)}</Badge>
-                            ) : null}
-                          </div>
-                        </div>
-                      </td>
-                      <td className="whitespace-nowrap py-4 pr-4 text-slate-700">
-                        <p className="font-medium text-slate-900">{formatEntryDate(entry.eventDate)}</p>
-                        <p className="text-xs text-slate-500">{formatEntryTime(entry.createdAt)}</p>
-                      </td>
-                      <td className="py-4 pr-4 text-slate-700">{entry.person.name}</td>
-                      <td className="py-4 pr-4 text-slate-700">{entry.account.name}</td>
-                      <td className="py-4 pr-4 text-slate-700">{entry.category?.name ?? "Sem categoria"}</td>
-                      <td className="py-4 pr-4">
-                        <Badge tone={presentation.tone}>{presentation.label}</Badge>
-                      </td>
-                      <td className="py-4 pr-4">
-                        <EntryStatusCell
-                          entryId={entry.id}
-                          type={entry.type}
-                          settlementStatus={entry.settlementStatus}
-                        />
-                      </td>
-                      <td className="py-4 pr-4">
-                        <div className="flex flex-wrap gap-2">
-                          <Link
-                            href={`/lancamentos/${entry.id}/editar`}
-                            className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-                          >
-                            Editar
-                          </Link>
-                          <FinancialEntryRemoveButton
-                            entryId={entry.id}
-                            isInstallment={entry.isInstallment}
-                          />
-                        </div>
-                      </td>
-                      <td className={`py-4 pr-0 font-semibold ${presentation.amountClassName}`}>
-                        {formatCurrency(Number(entry.amount))}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <FinancialEntriesSortTable rows={tableRows} />
         )}
       </SectionCard>
     </main>

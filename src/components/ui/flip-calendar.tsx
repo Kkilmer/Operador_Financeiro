@@ -30,7 +30,7 @@ type FlipState = {
 };
 
 function formatOrdinal(day: number) {
-  return `${day}º`;
+  return String(day);
 }
 
 function ArrowLeft() {

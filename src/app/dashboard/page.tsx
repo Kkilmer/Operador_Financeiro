@@ -50,13 +50,13 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <MonthSelectorCards selectedMonth={summary.referenceMonth} selectedYear={params?.year} />
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-[1.35fr,0.65fr]">
+      <section className="grid gap-4 xl:grid-cols-[1.05fr,1fr]">
         <BalanceCard
           value={summary.balance}
           previousBalance={summary.previousBalance}
           currentMonthBalance={summary.currentMonthBalance}
         />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+        <div className="grid gap-4 sm:grid-cols-2">
           <SummaryCard label="Saldo anterior" value={summary.previousBalance} />
           <SummaryCard label="Entradas do mês" value={summary.totalIncome} tone="positive" />
           <SummaryCard label="Saídas do mês" value={summary.totalExpense} tone="negative" />

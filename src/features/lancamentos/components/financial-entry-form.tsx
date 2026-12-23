@@ -5,6 +5,7 @@ import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChipTabs } from "@/components/ui/chip-tabs";
 import { MorphSteppedProgress } from "@/components/ui/morph-stepped-progress";
+import { SliderToggle } from "@/components/ui/slider-toggle";
 import { createFinancialEntryAction } from "@/features/lancamentos/actions/create-financial-entry";
 import { CreateFinancialEntryActionState } from "@/features/lancamentos/types/financial-entry-form.types";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -160,10 +161,6 @@ export function FinancialEntryForm({
       setSelectedPaymentMethod(defaultExpensePaymentMethod);
     }
 
-    if (selectedSettlementStatus === SettlementStatus.SETTLED) {
-      setSelectedSettlementStatus(SettlementStatus.PENDING);
-    }
-
     const selectedCategory = categories.find((category) => category.id === selectedCategoryId);
     if (
       selectedCategory &&
@@ -177,7 +174,6 @@ export function FinancialEntryForm({
     defaultExpensePaymentMethod,
     selectedCategoryId,
     selectedPaymentMethod,
-    selectedSettlementStatus,
     selectedType,
   ]);
 
@@ -388,7 +384,17 @@ export function FinancialEntryForm({
               <span className="text-sm font-medium text-slate-700">Como você pagou?</span>
               <select
                 value={selectedPaymentMethod}
-                onChange={(event) => setSelectedPaymentMethod(event.target.value as PaymentMethod)}
+                onChange={(event) => {
+                  const method = event.target.value as PaymentMethod;
+                  setSelectedPaymentMethod(method);
+                  if (
+                    method === PaymentMethod.PIX ||
+                    method === PaymentMethod.DEBIT ||
+                    method === PaymentMethod.CASH
+                  ) {
+                    setSelectedSettlementStatus(SettlementStatus.SETTLED);
+                  }
+                }}
                 className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
               >
                 {paymentMethods.map((paymentMethodOption) => (
@@ -405,11 +411,11 @@ export function FinancialEntryForm({
             <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto já foi pago?</span>
               <div className="rounded-2xl border border-slate-300 px-3 py-3">
-                <ChipTabs
+                <SliderToggle
                   aria-label="Status do pagamento"
-                  tone="light"
+                  tone="dark"
                   value={selectedSettlementStatus}
-                  onChange={(value) => setSelectedSettlementStatus(value as SettlementStatus)}
+                  onChange={(value) => setSelectedSettlementStatus(value)}
                   options={[
                     { value: SettlementStatus.PENDING, label: "Pendente" },
                     { value: SettlementStatus.SETTLED, label: "Pago" },
@@ -426,11 +432,11 @@ export function FinancialEntryForm({
             <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto é fixo?</span>
               <div className="rounded-2xl border border-slate-300 px-3 py-3">
-                <ChipTabs
+                <SliderToggle
                   aria-label="Recorrência do gasto"
-                  tone="light"
+                  tone="dark"
                   value={selectedFrequencyProfile}
-                  onChange={(value) => setSelectedFrequencyProfile(value as EntryFrequencyProfile)}
+                  onChange={(value) => setSelectedFrequencyProfile(value)}
                   options={[
                     { value: EntryFrequencyProfile.FIXED, label: "Fixo" },
                     { value: EntryFrequencyProfile.VARIABLE, label: "Pontual" },
