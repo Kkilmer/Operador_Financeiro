@@ -3,6 +3,8 @@
 import { CategoryType, EntryFrequencyProfile, EntryType, PaymentMethod, SettlementStatus } from "@prisma/client";
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 
+import { ChipTabs } from "@/components/ui/chip-tabs";
+import { MorphSteppedProgress } from "@/components/ui/morph-stepped-progress";
 import { createFinancialEntryAction } from "@/features/lancamentos/actions/create-financial-entry";
 import { CreateFinancialEntryActionState } from "@/features/lancamentos/types/financial-entry-form.types";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -69,6 +71,19 @@ export function FinancialEntryForm({
   );
   const [isInstallment, setIsInstallment] = useState(false);
   const [installmentCount, setInstallmentCount] = useState("0");
+  const [progress, setProgress] = useState({
+    description: false,
+    amount: false,
+    person: false,
+    account: false,
+  });
+
+  const STEPS = [
+    { id: "basics", label: "O que foi" },
+    { id: "who", label: "Quem e onde" },
+    { id: "details", label: "Detalhes" },
+    { id: "review", label: "Confirmar" },
+  ] as const;
 
   const incomeCategories = useMemo(
     () =>
@@ -98,6 +113,14 @@ export function FinancialEntryForm({
   const isExpense = selectedType === EntryType.EXPENSE;
   const isIncome = selectedType === EntryType.INCOME;
   const isSaved = selectedType === EntryType.SAVED;
+
+  const currentStep = useMemo(() => {
+    const basicsDone = progress.description && progress.amount;
+    const whoDone = progress.person && progress.account && Boolean(selectedCategoryId);
+    if (!basicsDone) return 0;
+    if (!whoDone) return 1;
+    return 3;
+  }, [progress, selectedCategoryId]);
 
   useEffect(() => {
     if (mode === "sheet") {
@@ -195,6 +218,13 @@ export function FinancialEntryForm({
         </p>
       </div>
 
+      <div className="rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-4">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+          Progresso do lançamento
+        </p>
+        <MorphSteppedProgress steps={STEPS} currentStep={currentStep} />
+      </div>
+
       {state.message ? (
         <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {state.message}
@@ -209,6 +239,7 @@ export function FinancialEntryForm({
             name="description"
             className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
             placeholder="Ex.: Mercado do mês"
+            onChange={(e) => setProgress((p) => ({ ...p, description: e.target.value.trim().length > 0 }))}
           />
           <ErrorText message={state.fieldErrors?.description?.[0]} />
         </label>
@@ -224,6 +255,7 @@ export function FinancialEntryForm({
             inputMode="decimal"
             className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 text-lg"
             placeholder="0,00"
+            onChange={(e) => setProgress((p) => ({ ...p, amount: e.target.value.trim().length > 0 }))}
           />
           <ErrorText message={state.fieldErrors?.amount?.[0]} />
         </label>
@@ -243,26 +275,34 @@ export function FinancialEntryForm({
         </Field>
 
         <Field>
-        <label className="block min-w-0 space-y-2">
-          <span className="text-sm font-medium text-slate-700">Que tipo de lançamento é esse?</span>
-          <select
-            name="type"
-            value={selectedType}
-            onChange={(event) => setSelectedType(event.target.value as EntryType)}
-            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-          >
-            <option value={EntryType.EXPENSE}>Saída</option>
-            <option value={EntryType.INCOME}>Entrada</option>
-            <option value={EntryType.SAVED}>Guardado / Poupança</option>
-          </select>
-          <ErrorText message={state.fieldErrors?.type?.[0]} />
-        </label>
+          <div className="block min-w-0 space-y-2">
+            <span className="text-sm font-medium text-slate-700">Que tipo de lançamento é esse?</span>
+            <div className="rounded-2xl border border-slate-300 px-3 py-3">
+              <ChipTabs
+                name="type"
+                aria-label="Tipo de lançamento"
+                tone="light"
+                value={selectedType}
+                onChange={(value) => setSelectedType(value as EntryType)}
+                options={[
+                  { value: EntryType.EXPENSE, label: "Saída" },
+                  { value: EntryType.INCOME, label: "Entrada" },
+                  { value: EntryType.SAVED, label: "Guardado" },
+                ]}
+              />
+            </div>
+            <ErrorText message={state.fieldErrors?.type?.[0]} />
+          </div>
         </Field>
 
         <Field>
         <label className="block min-w-0 space-y-2">
           <span className="text-sm font-medium text-slate-700">Quem fez?</span>
-          <select name="personId" className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3">
+          <select
+            name="personId"
+            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
+            onChange={(e) => setProgress((p) => ({ ...p, person: e.target.value.length > 0 }))}
+          >
             <option value="">Selecione</option>
             {people.map((person) => (
               <option key={person.id} value={person.id}>
@@ -279,7 +319,11 @@ export function FinancialEntryForm({
           <span className="text-sm font-medium text-slate-700">
             {isSaved ? "De onde saiu esse dinheiro?" : "De onde saiu ou entrou o dinheiro?"}
           </span>
-          <select name="accountId" className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3">
+          <select
+            name="accountId"
+            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
+            onChange={(e) => setProgress((p) => ({ ...p, account: e.target.value.length > 0 }))}
+          >
             <option value="">Selecione</option>
             {accounts.map((account) => (
               <option key={account.id} value={account.id}>
@@ -353,37 +397,43 @@ export function FinancialEntryForm({
           </Field>
 
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto já foi pago?</span>
-              <select
-                value={selectedSettlementStatus}
-                onChange={(event) => setSelectedSettlementStatus(event.target.value as SettlementStatus)}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-              >
-                <option value={SettlementStatus.PENDING}>Pendente</option>
-                <option value={SettlementStatus.SETTLED}>Pago</option>
-              </select>
+              <div className="rounded-2xl border border-slate-300 px-3 py-3">
+                <ChipTabs
+                  aria-label="Status do pagamento"
+                  tone="light"
+                  value={selectedSettlementStatus}
+                  onChange={(value) => setSelectedSettlementStatus(value as SettlementStatus)}
+                  options={[
+                    { value: SettlementStatus.PENDING, label: "Pendente" },
+                    { value: SettlementStatus.SETTLED, label: "Pago" },
+                  ]}
+                />
+              </div>
               <p className="text-xs text-slate-500">
                 Pix, débito e dinheiro normalmente já entram como pagos.
               </p>
-            </label>
+            </div>
           </Field>
 
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto é fixo?</span>
-              <select
-                value={selectedFrequencyProfile}
-                onChange={(event) =>
-                  setSelectedFrequencyProfile(event.target.value as EntryFrequencyProfile)
-                }
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-              >
-                <option value={EntryFrequencyProfile.FIXED}>Sim, acontece com frequência</option>
-                <option value={EntryFrequencyProfile.VARIABLE}>Não, foi pontual</option>
-              </select>
+              <div className="rounded-2xl border border-slate-300 px-3 py-3">
+                <ChipTabs
+                  aria-label="Recorrência do gasto"
+                  tone="light"
+                  value={selectedFrequencyProfile}
+                  onChange={(value) => setSelectedFrequencyProfile(value as EntryFrequencyProfile)}
+                  options={[
+                    { value: EntryFrequencyProfile.FIXED, label: "Fixo" },
+                    { value: EntryFrequencyProfile.VARIABLE, label: "Pontual" },
+                  ]}
+                />
+              </div>
               <ErrorText message={state.fieldErrors?.frequencyProfile?.[0]} />
-            </label>
+            </div>
           </Field>
         </div>
       ) : null}

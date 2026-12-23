@@ -1,6 +1,5 @@
 import type { Route } from "next";
-
-import { DotExpandButton } from "@/components/ui/dot-expand-button";
+import Link from "next/link";
 
 type EmptyStateProps = {
   title: string;
@@ -21,7 +20,12 @@ export function EmptyState({
       <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">{description}</p>
       {ctaHref && ctaLabel ? (
         <div className="mt-5 flex justify-center">
-          <DotExpandButton href={ctaHref} label={ctaLabel} variant="brand" />
+          <Link
+            href={ctaHref}
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-indigo-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
+          >
+            {ctaLabel}
+          </Link>
         </div>
       ) : null}
     </div>

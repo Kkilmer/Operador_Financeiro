@@ -1,8 +1,8 @@
 "use client";
 
-import { logoutAction } from "@/features/auth/actions/logout";
+import Link from "next/link";
 
-import { DotExpandButton } from "@/components/ui/dot-expand-button";
+import { logoutAction } from "@/features/auth/actions/logout";
 
 type TopbarProps = {
   userName: string;
@@ -36,10 +36,25 @@ export function Topbar({ userName, onOpenMenu }: TopbarProps) {
         <span className="hidden rounded-full border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-300 sm:inline-flex">
           {userName}
         </span>
-        <DotExpandButton href="/lancamentos" label="Ver lançamentos" />
-        <DotExpandButton href="/lancamentos/novo" label="Novo lançamento" variant="brand" />
+        <Link
+          href="/lancamentos"
+          className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-100 transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+        >
+          Ver lançamentos
+        </Link>
+        <Link
+          href="/lancamentos/novo"
+          className="inline-flex min-h-10 items-center justify-center rounded-full bg-indigo-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+        >
+          Novo lançamento
+        </Link>
         <form action={logoutAction}>
-          <DotExpandButton type="submit" label="Sair" />
+          <button
+            type="submit"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-700 bg-transparent px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+          >
+            Sair
+          </button>
         </form>
       </div>
     </div>

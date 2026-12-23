@@ -1,4 +1,4 @@
-import { DotExpandButton } from "@/components/ui/dot-expand-button";
+import Link from "next/link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
 import { SummaryCard } from "@/components/ui/summary-card";
@@ -50,15 +50,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <DotExpandButton
+            <Link
               href="/lancamentos/novo"
-              label="Novo lançamento"
-              variant="brand"
-            />
-            <DotExpandButton
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-indigo-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            >
+              Novo lançamento
+            </Link>
+            <Link
               href={`/lancamentos?month=${summary.referenceMonth}`}
-              label="Ver lançamentos"
-            />
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-100 transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            >
+              Ver lançamentos
+            </Link>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 
 import { SectionCard } from "@/components/ui/section-card";
@@ -36,6 +37,14 @@ function buildLinePath(points: Array<{ x: number; y: number }>) {
   return points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
 }
 
+function buildAreaPath(points: Array<{ x: number; y: number }>, baselineY: number) {
+  if (points.length === 0) return "";
+  const line = buildLinePath(points);
+  const last = points[points.length - 1];
+  const first = points[0];
+  return `${line} L ${last.x} ${baselineY} L ${first.x} ${baselineY} Z`;
+}
+
 export function MonthlyFlowChart({
   items,
   chartYear,
@@ -50,6 +59,7 @@ export function MonthlyFlowChart({
     const innerWidth = SVG_WIDTH - PADDING_LEFT - PADDING_RIGHT;
     const innerHeight = SVG_HEIGHT - PADDING_TOP - PADDING_BOTTOM;
     const stepX = items.length > 1 ? innerWidth / (items.length - 1) : 0;
+    const baselineY = PADDING_TOP + innerHeight;
 
     const incomePoints = items.map((item, index) => ({
       x: PADDING_LEFT + stepX * index,
@@ -68,15 +78,19 @@ export function MonthlyFlowChart({
 
     return {
       innerHeight,
+      baselineY,
       incomePoints,
       expensePoints,
       gridValues,
       incomePath: buildLinePath(incomePoints),
       expensePath: buildLinePath(expensePoints),
+      incomeArea: buildAreaPath(incomePoints, baselineY),
+      expenseArea: buildAreaPath(expensePoints, baselineY),
     };
   }, [items]);
 
   const hoveredItem = hoveredIndex != null ? items[hoveredIndex] : null;
+  const chartKey = `${chartYear}-${items.length}-${items.map((i) => i.income + i.expense).join(",")}`;
 
   return (
     <SectionCard
@@ -102,7 +116,7 @@ export function MonthlyFlowChart({
           </label>
           <button
             type="submit"
-            className="min-h-11 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2"
           >
             Aplicar ano
           </button>
@@ -121,7 +135,18 @@ export function MonthlyFlowChart({
           </div>
 
           <div className="relative">
-            <svg viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`} className="h-[280px] w-full">
+            <svg viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`} className="h-[280px] w-full overflow-visible">
+              <defs>
+                <linearGradient id={`income-fill-${chartYear}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity="0.02" />
+                </linearGradient>
+                <linearGradient id={`expense-fill-${chartYear}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.02" />
+                </linearGradient>
+              </defs>
+
               {chart.gridValues.map((grid) => (
                 <g key={grid.y}>
                   <line
@@ -143,13 +168,53 @@ export function MonthlyFlowChart({
                 </g>
               ))}
 
-              <path d={chart.incomePath} fill="none" stroke="#10b981" strokeWidth="3" />
-              <path d={chart.expensePath} fill="none" stroke="#f43f5e" strokeWidth="3" />
+              <motion.path
+                key={`income-area-${chartKey}`}
+                d={chart.incomeArea}
+                fill={`url(#income-fill-${chartYear})`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.25 }}
+              />
+              <motion.path
+                key={`expense-area-${chartKey}`}
+                d={chart.expenseArea}
+                fill={`url(#expense-fill-${chartYear})`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.35 }}
+              />
+
+              <motion.path
+                key={`income-line-${chartKey}`}
+                d={chart.incomePath}
+                fill="none"
+                stroke="#10b981"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.4 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.1, ease: "easeOut" }}
+              />
+              <motion.path
+                key={`expense-line-${chartKey}`}
+                d={chart.expensePath}
+                fill="none"
+                stroke="#f43f5e"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.4 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.1, ease: "easeOut", delay: 0.12 }}
+              />
 
               {items.map((item, index) => {
                 const incomePoint = chart.incomePoints[index];
                 const expensePoint = chart.expensePoints[index];
                 const isHovered = hoveredIndex === index;
+                const delay = 0.15 + index * 0.04;
 
                 return (
                   <g key={item.monthKey}>
@@ -161,8 +226,26 @@ export function MonthlyFlowChart({
                       stroke={isHovered ? "#cbd5e1" : "transparent"}
                     />
 
-                    <circle cx={incomePoint.x} cy={incomePoint.y} r="5" fill="#10b981" />
-                    <circle cx={expensePoint.x} cy={expensePoint.y} r="5" fill="#f43f5e" />
+                    <motion.circle
+                      cx={incomePoint.x}
+                      cy={incomePoint.y}
+                      r={isHovered ? 6 : 4.5}
+                      fill="#10b981"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20, delay }}
+                      style={{ transformOrigin: `${incomePoint.x}px ${incomePoint.y}px` }}
+                    />
+                    <motion.circle
+                      cx={expensePoint.x}
+                      cy={expensePoint.y}
+                      r={isHovered ? 6 : 4.5}
+                      fill="#f43f5e"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 20, delay: delay + 0.05 }}
+                      style={{ transformOrigin: `${expensePoint.x}px ${expensePoint.y}px` }}
+                    />
 
                     <rect
                       x={incomePoint.x - 18}
@@ -187,16 +270,39 @@ export function MonthlyFlowChart({
               })}
             </svg>
 
-            {hoveredItem ? (
-              <div className="pointer-events-none absolute right-4 top-4 w-56 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg">
-                <p className="text-sm font-semibold text-slate-900">{hoveredItem.monthLabel}</p>
-                <div className="mt-3 space-y-2 text-sm text-slate-600">
-                  <p>Entradas: <span className="font-medium text-emerald-700">{formatCurrency(hoveredItem.income)}</span></p>
-                  <p>Saídas: <span className="font-medium text-rose-700">{formatCurrency(hoveredItem.expense)}</span></p>
-                  <p>Saldo: <span className="font-medium text-slate-900">{formatCurrency(hoveredItem.balance)}</span></p>
-                </div>
-              </div>
-            ) : null}
+            <AnimatePresence>
+              {hoveredItem ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                  transition={{ duration: 0.18 }}
+                  className="pointer-events-none absolute right-4 top-4 w-56 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg"
+                >
+                  <p className="text-sm font-semibold text-slate-900">{hoveredItem.monthLabel}</p>
+                  <div className="mt-3 space-y-2 text-sm text-slate-600">
+                    <p>
+                      Entradas:{" "}
+                      <span className="font-medium text-emerald-700">
+                        {formatCurrency(hoveredItem.income)}
+                      </span>
+                    </p>
+                    <p>
+                      Saídas:{" "}
+                      <span className="font-medium text-rose-700">
+                        {formatCurrency(hoveredItem.expense)}
+                      </span>
+                    </p>
+                    <p>
+                      Saldo:{" "}
+                      <span className="font-medium text-slate-900">
+                        {formatCurrency(hoveredItem.balance)}
+                      </span>
+                    </p>
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
         </div>
       </div>

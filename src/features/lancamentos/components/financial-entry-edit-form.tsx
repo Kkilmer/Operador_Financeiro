@@ -9,6 +9,8 @@ import {
 } from "@prisma/client";
 import { useActionState, useEffect, useMemo, useState } from "react";
 
+import { ChipTabs } from "@/components/ui/chip-tabs";
+import { cn } from "@/lib/utils/cn";
 import { updateFinancialEntryAction } from "@/features/lancamentos/actions/update-financial-entry";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 import { CreateFinancialEntryActionState } from "@/features/lancamentos/types/financial-entry-form.types";
@@ -395,7 +397,7 @@ export function FinancialEntryEditForm({
         </Field>
 
         <Field>
-          <label className="block min-w-0 space-y-2">
+          <div className="block min-w-0 space-y-2">
             <span className="text-sm font-medium text-slate-700">Tipo</span>
             {isInstallmentEntry ? (
               <input
@@ -404,17 +406,21 @@ export function FinancialEntryEditForm({
                 className="w-full min-w-0 rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3"
               />
             ) : (
-              <select
-                value={selectedType}
-                onChange={(event) => setSelectedType(event.target.value as EntryType)}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-              >
-                <option value={EntryType.EXPENSE}>Saída</option>
-                <option value={EntryType.INCOME}>Entrada</option>
-                <option value={EntryType.SAVED}>Guardado / Poupança</option>
-              </select>
+              <div className="rounded-2xl border border-slate-300 px-3 py-3">
+                <ChipTabs
+                  aria-label="Tipo de lançamento"
+                  tone="light"
+                  value={selectedType}
+                  onChange={(value) => setSelectedType(value as EntryType)}
+                  options={[
+                    { value: EntryType.EXPENSE, label: "Saída" },
+                    { value: EntryType.INCOME, label: "Entrada" },
+                    { value: EntryType.SAVED, label: "Guardado" },
+                  ]}
+                />
+              </div>
             )}
-          </label>
+          </div>
         </Field>
 
         <Field>
@@ -510,36 +516,42 @@ export function FinancialEntryEditForm({
       {isExpense ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto já foi pago?</span>
-              <select
-                value={selectedSettlementStatus}
-                onChange={(event) => setSelectedSettlementStatus(event.target.value as SettlementStatus)}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-              >
-                <option value={SettlementStatus.PENDING}>Pendente</option>
-                <option value={SettlementStatus.SETTLED}>Pago</option>
-              </select>
+              <div className="rounded-2xl border border-slate-300 px-3 py-3">
+                <ChipTabs
+                  aria-label="Status do pagamento"
+                  tone="light"
+                  value={selectedSettlementStatus}
+                  onChange={(value) => setSelectedSettlementStatus(value as SettlementStatus)}
+                  options={[
+                    { value: SettlementStatus.PENDING, label: "Pendente" },
+                    { value: SettlementStatus.SETTLED, label: "Pago" },
+                  ]}
+                />
+              </div>
               <ErrorText message={state.fieldErrors?.settlementStatus?.[0]} />
-            </label>
+            </div>
           </Field>
 
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Esse gasto é fixo?</span>
-              <select
-                value={selectedFrequencyProfile}
-                onChange={(event) =>
-                  setSelectedFrequencyProfile(event.target.value as EntryFrequencyProfile)
-                }
-                disabled={isInstallmentEntry}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 disabled:bg-slate-50"
-              >
-                <option value={EntryFrequencyProfile.FIXED}>Sim, acontece com frequência</option>
-                <option value={EntryFrequencyProfile.VARIABLE}>Não, foi pontual</option>
-              </select>
+              <div className={cn("rounded-2xl border border-slate-300 px-3 py-3", isInstallmentEntry && "bg-slate-50 opacity-70") }>
+                <ChipTabs
+                  aria-label="Recorrência do gasto"
+                  tone="light"
+                  value={selectedFrequencyProfile}
+                  onChange={(value) => setSelectedFrequencyProfile(value as EntryFrequencyProfile)}
+                  disabled={isInstallmentEntry}
+                  options={[
+                    { value: EntryFrequencyProfile.FIXED, label: "Fixo" },
+                    { value: EntryFrequencyProfile.VARIABLE, label: "Pontual" },
+                  ]}
+                />
+              </div>
               <ErrorText message={state.fieldErrors?.frequencyProfile?.[0]} />
-            </label>
+            </div>
           </Field>
         </div>
       ) : null}

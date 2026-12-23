@@ -3,7 +3,7 @@
 import { motion, type PanInfo } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { DotExpandButton } from "@/components/ui/dot-expand-button";
+/* no dot-expand button */
 import { formatCurrency } from "@/lib/utils/currency";
 import { cn } from "@/lib/utils/cn";
 
@@ -200,12 +200,13 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
 
       {cards.length > 1 ? (
         <div className="mt-4 flex items-center gap-3">
-          <DotExpandButton
-            label="Trocar cartão"
-            variant="subtle"
-            className="px-4 py-2 text-xs"
+          <button
+            type="button"
             onClick={handleShuffle}
-          />
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2 text-xs font-medium text-zinc-100 transition hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+          >
+            Trocar cartão
+          </button>
         </div>
       ) : null}
     </div>
