@@ -141,7 +141,20 @@ export async function updateFinancialEntryUseCase(input: UpdateFinancialEntryInp
   const dueDate = creditBilling?.dueDate ?? eventDate;
 
   if (isInstallmentEntry) {
+    const accountChanged =
+      existingEntry.accountId != null && existingEntry.accountId !== input.accountId;
+    const personChanged =
+      existingEntry.personId != null && existingEntry.personId !== input.personId;
+    const purchaseDateChanged =
+      existingEntry.eventDate instanceof Date &&
+      (existingEntry.eventDate.getFullYear() !== eventDate.getFullYear() ||
+        existingEntry.eventDate.getMonth() !== eventDate.getMonth() ||
+        existingEntry.eventDate.getDate() !== eventDate.getDate());
+    const shouldPropagateToSiblings =
+      accountChanged || personChanged || purchaseDateChanged;
+
     await prisma.$transaction(async (tx) => {
+      const finalNumberById = new Map<string, number>();
       await tx.financialEntry.update({
         where: { id: input.id },
         data: {
@@ -254,9 +267,77 @@ export async function updateFinancialEntryUseCase(input: UpdateFinancialEntryInp
         }
 
         for (const update of reorderPlan.finalUpdates) {
+          finalNumberById.set(update.id, update.number);
           await tx.installment.update({
             where: { id: update.id },
             data: { number: update.number },
+          });
+        }
+      }
+
+      if (shouldPropagateToSiblings && creditBillingConfig && existingEntry.installment) {
+        await tx.installmentPurchase.update({
+          where: { id: existingEntry.installment.installmentPurchaseId },
+          data: {
+            accountId: input.accountId,
+            personId: input.personId,
+            purchaseDate: eventDate,
+          },
+        });
+
+        const siblingInstallments = await tx.installment.findMany({
+          where: {
+            userId,
+            installmentPurchaseId: existingEntry.installment.installmentPurchaseId,
+            id: { not: existingEntry.installment.id },
+          },
+          select: {
+            id: true,
+            financialEntryId: true,
+            number: true,
+            status: true,
+            financialEntry: {
+              select: {
+                settlementStatus: true,
+                deletedAt: true,
+              },
+            },
+          },
+        });
+
+        for (const sibling of siblingInstallments) {
+          const isSettled =
+            sibling.status === InstallmentStatus.SETTLED ||
+            sibling.financialEntry.settlementStatus === SettlementStatus.SETTLED;
+          const isDeleted = Boolean(sibling.financialEntry.deletedAt);
+
+          if (isSettled || isDeleted) {
+            continue;
+          }
+
+          const effectiveNumber = finalNumberById.get(sibling.id) ?? sibling.number;
+          const siblingBilling = calculateCreditCardBillingDate({
+            purchaseDate: eventDate,
+            ...creditBillingConfig,
+            installmentOffset: effectiveNumber - 1,
+          });
+
+          await tx.financialEntry.update({
+            where: { id: sibling.financialEntryId },
+            data: {
+              eventDate,
+              competenceDate: siblingBilling.competenceDate,
+              personId: input.personId,
+              accountId: input.accountId,
+            },
+          });
+
+          await tx.installment.update({
+            where: { id: sibling.id },
+            data: {
+              competenceDate: siblingBilling.competenceDate,
+              dueDate: siblingBilling.dueDate,
+            },
           });
         }
       }

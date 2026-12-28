@@ -492,4 +492,103 @@ describe("updateFinancialEntryUseCase for installments", () => {
       }),
     );
   });
+
+  it("propaga troca de cartão/titular/data para parcelas irmãs em aberto preservando pagas e removidas", async () => {
+    findEntry.mockResolvedValueOnce({
+      id: "entry-2",
+      userId: "user-1",
+      accountId: "card-bradesco",
+      personId: "person-1",
+      eventDate: new Date(2026, 4, 29),
+      origin: EntryOrigin.INSTALLMENT_GENERATED,
+      installment: {
+        id: "installment-2",
+        installmentPurchaseId: "purchase-4x",
+        number: 2,
+        installmentPurchase: {
+          totalAmount: 400,
+          installmentCount: 4,
+        },
+      },
+    });
+    findAccount.mockResolvedValueOnce({
+      id: "card-mlivre",
+      isActive: true,
+      type: AccountType.CREDIT_CARD,
+      closingDay: 30,
+      dueDay: 2,
+    });
+    txInstallmentFindMany.mockResolvedValueOnce([
+      {
+        id: "installment-1",
+        financialEntryId: "entry-1",
+        number: 1,
+        status: InstallmentStatus.SETTLED,
+        financialEntry: { settlementStatus: SettlementStatus.SETTLED, deletedAt: null },
+      },
+      {
+        id: "installment-3",
+        financialEntryId: "entry-3",
+        number: 3,
+        status: InstallmentStatus.OPEN,
+        financialEntry: { settlementStatus: SettlementStatus.PENDING, deletedAt: null },
+      },
+      {
+        id: "installment-4",
+        financialEntryId: "entry-4",
+        number: 4,
+        status: InstallmentStatus.CANCELED,
+        financialEntry: { settlementStatus: SettlementStatus.PENDING, deletedAt: new Date(2026, 5, 1) },
+      },
+    ]);
+    const { updateFinancialEntryUseCase } = await import(
+      "@/lib/application/financial-entry/update-financial-entry.use-case"
+    );
+
+    await updateFinancialEntryUseCase({
+      id: "entry-2",
+      description: "Compra movida",
+      amount: 100,
+      eventDate: "2026-05-31",
+      type: EntryType.EXPENSE,
+      personId: "person-2",
+      accountId: "card-mlivre",
+      categoryId: "category-1",
+      paymentMethod: PaymentMethod.CREDIT_INSTALLMENT,
+      notes: "",
+      settlementStatus: SettlementStatus.PENDING,
+      frequencyProfile: EntryFrequencyProfile.VARIABLE,
+      isInstallment: false,
+      installmentCount: 0,
+      isInstallmentEntry: true,
+      adjustInstallmentPurchase: false,
+    });
+
+    expect(txInstallmentPurchaseUpdate).toHaveBeenCalledWith({
+      where: { id: "purchase-4x" },
+      data: {
+        accountId: "card-mlivre",
+        personId: "person-2",
+        purchaseDate: new Date(2026, 4, 31),
+      },
+    });
+    expect(txEntryUpdate).toHaveBeenCalledWith({
+      where: { id: "entry-3" },
+      data: {
+        eventDate: new Date(2026, 4, 31),
+        competenceDate: new Date(2026, 8, 1),
+        personId: "person-2",
+        accountId: "card-mlivre",
+      },
+    });
+    expect(txInstallmentUpdate).toHaveBeenCalledWith({
+      where: { id: "installment-3" },
+      data: {
+        competenceDate: new Date(2026, 8, 1),
+        dueDate: new Date(2026, 8, 2),
+      },
+    });
+    const updatedEntryIds = txEntryUpdate.mock.calls.map((c) => c[0].where.id);
+    expect(updatedEntryIds).toEqual(["entry-2", "entry-3"]);
+  });
 });
