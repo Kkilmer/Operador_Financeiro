@@ -1,68 +1,68 @@
 "use client";
 
-import {
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { useMemo } from "react";
 
-import { SectionCard } from "@/components/ui/section-card";
+import {
+  KonnixTimeSeriesChart,
+  TimeSeriesPoint,
+  TimeSeriesSeries,
+  TimeSeriesStat,
+} from "@/components/ui/time-series-chart";
 import { ReportEvolutionPoint } from "@/features/relatorios/types/report.types";
 import { formatCurrency } from "@/lib/utils/currency";
 
-const names: Record<string, string> = {
-  income: "Entradas",
-  expense: "Saídas",
-  balance: "Saldo",
+const series: TimeSeriesSeries[] = [
+  { key: "income", label: "Entradas", color: "#34d399" },
+  { key: "expense", label: "Saídas", color: "#fb7185" },
+  { key: "balance", label: "Saldo", color: "#818cf8" },
+];
+
+type ReportEvolutionChartProps = {
+  data: ReportEvolutionPoint[];
+  granularity?: "day" | "month";
 };
 
-export function ReportEvolutionChart({ data }: { data: ReportEvolutionPoint[] }) {
+export function ReportEvolutionChart({
+  data,
+  granularity = "month",
+}: ReportEvolutionChartProps) {
+  const { points, stats } = useMemo(() => {
+    const chartPoints: TimeSeriesPoint[] = data.map((point) => ({
+      key: point.key,
+      label: point.label,
+      values: {
+        income: point.income,
+        expense: point.expense,
+        balance: point.balance,
+      },
+    }));
+
+    const totalIncome = data.reduce((sum, point) => sum + point.income, 0);
+    const totalExpense = data.reduce((sum, point) => sum + point.expense, 0);
+    const finalBalance = data[data.length - 1]?.balance ?? 0;
+    const buckets = Math.max(1, data.length);
+    const unit = granularity === "day" ? "dia" : "mês";
+
+    const chartStats: TimeSeriesStat[] = [
+      { label: "Total entradas", value: formatCurrency(totalIncome) },
+      { label: "Total saídas", value: formatCurrency(totalExpense) },
+      { label: "Saldo final", value: formatCurrency(finalBalance) },
+      {
+        label: `Média por ${unit}`,
+        value: formatCurrency((totalIncome + totalExpense) / buckets),
+      },
+    ];
+
+    return { points: chartPoints, stats: chartStats };
+  }, [data, granularity]);
+
   return (
-    <SectionCard
+    <KonnixTimeSeriesChart
       title="Evolução financeira"
       description="Acompanhe entradas, saídas e saldo acumulado dentro do período."
-    >
-      <div className="h-80 w-full rounded-2xl border border-zinc-800 bg-zinc-950/50 p-3">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ left: 0, right: 16, top: 12, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="4 4" stroke="#3f3f46" />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: "#a1a1aa", fontSize: 12 }} />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: "#a1a1aa", fontSize: 12 }}
-              tickFormatter={(value) => formatCurrency(Number(value)).replace("R$", "").trim()}
-              width={72}
-            />
-            <Tooltip
-              formatter={(value, name) => [
-                formatCurrency(Number(value)),
-                names[String(name)] ?? String(name),
-              ]}
-              labelClassName="font-medium text-zinc-100"
-              contentStyle={{
-                borderRadius: "16px",
-                border: "1px solid #3f3f46",
-                backgroundColor: "#18181b",
-                color: "#f4f4f5",
-                boxShadow: "0 16px 40px rgba(0, 0, 0, 0.45)",
-              }}
-            />
-            <Legend
-              formatter={(value) => names[String(value)] ?? String(value)}
-              wrapperStyle={{ color: "#d4d4d8", fontSize: "12px" }}
-            />
-            <Line type="monotone" dataKey="income" stroke="#34d399" strokeWidth={3} dot={false} activeDot={{ r: 5 }} />
-            <Line type="monotone" dataKey="expense" stroke="#fb7185" strokeWidth={3} dot={false} activeDot={{ r: 5 }} />
-            <Line type="monotone" dataKey="balance" stroke="#818cf8" strokeWidth={3} dot={false} activeDot={{ r: 5 }} />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-    </SectionCard>
+      points={points}
+      series={series}
+      stats={stats}
+    />
   );
 }

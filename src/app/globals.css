@@ -209,3 +209,145 @@ select option {
 .outline-card-image:hover {
   background-size: 110%;
 }
+
+/* Séries temporais no padrão do painel de monitoramento */
+.timeseries-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .timeseries-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.timeseries-stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: rgb(129 140 248 / 0.05);
+}
+
+.timeseries-stat-chip span {
+  font-size: 0.65rem;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.timeseries-stat-chip strong {
+  font-size: 0.95rem;
+  color: #fafafa;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeseries-svg-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.timeseries-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.timeseries-line {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.timeseries-area {
+  opacity: 0.85;
+}
+
+.timeseries-dot {
+  transition: r 0.15s ease, stroke-width 0.15s ease;
+  cursor: pointer;
+}
+
+.timeseries-dot:hover {
+  r: 6;
+}
+
+.timeseries-axis-label {
+  font-size: 10px;
+  fill: #a1a1aa;
+  user-select: none;
+}
+
+.timeseries-value-label {
+  font-size: 9px;
+  font-weight: 600;
+  user-select: none;
+  text-shadow: 0 1px 2px #18181b;
+}
+
+.timeseries-tooltip-box {
+  fill: #18181b;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+}
+
+.timeseries-tooltip-title {
+  font-size: 10px;
+  font-weight: 500;
+  fill: #a1a1aa;
+}
+
+.timeseries-tooltip-val {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.timeseries-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+  color: #a1a1aa;
+  font-size: 0.72rem;
+}
+
+.timeseries-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.timeseries-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.timeseries-period-select {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #3f3f46;
+  border-radius: 7px;
+  background: rgb(129 140 248 / 0.08);
+  color: #c7d2fe;
+  font-size: 0.75rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.timeseries-period-select:hover,
+.timeseries-period-select:focus {
+  border-color: #818cf8;
+}

@@ -80,7 +80,7 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
 
       <ReportSummaryCards summary={report.summary} />
 
-      <ReportEvolutionChart data={report.evolution} />
+      <ReportEvolutionChart data={report.evolution} granularity={report.period.granularity} />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <ReportRankingTable
