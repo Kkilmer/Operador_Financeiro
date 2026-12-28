@@ -5,7 +5,7 @@ import { PropsWithChildren, useEffect, useState } from "react";
 import { RetractingSidebar } from "@/components/layout/retracting-sidebar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { logoutAction } from "@/features/auth/actions/logout";
-import { BrandLogoMark } from "@/components/ui/brand-logo";
+import { BrandLogo, BrandLogoMark } from "@/components/ui/brand-logo";
 import { FlipCalendar } from "@/components/ui/flip-calendar";
 import { OutlineCards } from "@/components/ui/outline-cards";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -16,7 +16,7 @@ type AppShellFrameProps = PropsWithChildren<{
 }>;
 
 function BrandMark() {
-  return <BrandLogoMark className="size-8 shrink-0 text-indigo-300" />;
+  return <BrandLogoMark className="size-8 shrink-0" />;
 }
 
 export function AppShellFrame({ children, userName, userRole }: AppShellFrameProps) {
@@ -78,12 +78,9 @@ export function AppShellFrame({ children, userName, userRole }: AppShellFramePro
               className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             />
             <div className="relative h-full w-80 max-w-[88vw] overflow-y-auto border-r border-zinc-800 bg-zinc-950 p-5">
-              <div className="mb-6 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <BrandMark />
-                  <span className="text-sm font-semibold text-zinc-100">Operador Financeiro</span>
-                </div>
-                <div className="flex items-center gap-2">
+              <div className="mb-6 flex items-center justify-between gap-2">
+                <BrandLogo className="min-w-0 max-w-[164px]" />
+                <div className="flex shrink-0 items-center gap-2">
                   <ThemeToggle />
                   <button
                     type="button"

@@ -451,6 +451,23 @@ textarea {
   --tw-gradient-to: #ffffff var(--tw-gradient-to-position);
 }
 
+/* Logos adaptativas ao tema (evita flash na hidratação) */
+.brand-logo-light {
+  display: none;
+}
+
+.brand-logo-dark {
+  display: block;
+}
+
+[data-theme="light"] .brand-logo-light {
+  display: block;
+}
+
+[data-theme="light"] .brand-logo-dark {
+  display: none;
+}
+
 /* Superfícies escuras fixas (bg-ink-950) preservam texto claro no tema claro */
 [data-theme="light"] .bg-ink-950 .text-indigo-200,
 [data-theme="light"] .bg-ink-950 .text-indigo-300,

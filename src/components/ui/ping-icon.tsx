@@ -18,7 +18,7 @@ function PingRing({ delay }: { delay: number }) {
         ease: "linear",
         delay,
       }}
-      className="pointer-events-none absolute left-1/2 top-1/2 z-0 size-56 rounded-full border border-indigo-500 bg-gradient-to-br from-indigo-500/50 to-indigo-800/20 shadow-xl shadow-indigo-500/40"
+      className="pointer-events-none absolute left-1/2 top-1/2 z-0 size-56 rounded-full border border-blue-500/70 bg-gradient-to-br from-blue-500/35 to-emerald-500/15 shadow-xl shadow-blue-900/20"
     />
   );
 }
@@ -40,7 +40,7 @@ export function PingIcon() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
-        <BrandLogoMark className="size-24 text-indigo-200" />
+        <BrandLogoMark className="size-24 drop-shadow-xl" />
       </motion.div>
     </div>
   );

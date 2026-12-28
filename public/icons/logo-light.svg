@@ -1,0 +1,45 @@
+<svg width="280" height="64" viewBox="0 0 280 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Operador Financeiro">
+  <defs>
+    <linearGradient id="of-bg-light" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="of-wallet-light" x1="12" y1="22" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="of-green-light" x1="20" y1="30" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <clipPath id="of-wclip-light">
+      <rect x="13" y="23" width="35" height="27" rx="6.5"/>
+    </clipPath>
+  </defs>
+
+  <!-- Emblem -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#of-bg-light)"/>
+  <!-- Layered cards tucked seamlessly behind wallet -->
+  <path d="M17 28L40.5 14.5C42.5 13.8 44.7 15 45.2 17L46.8 28H17Z" fill="url(#of-green-light)"/>
+  <path d="M15 28L43 18.2C45 17.8 47 19.2 47.2 21.2L47.8 28H15Z" fill="#2563EB"/>
+  <!-- Wallet body clipped cleanly -->
+  <rect x="13" y="23" width="35" height="27" rx="6.5" fill="url(#of-wallet-light)"/>
+  <g clip-path="url(#of-wclip-light)">
+    <!-- Green right accent zone -->
+    <path d="M34 30H48V50H34V30Z" fill="url(#of-green-light)"/>
+    <!-- Ascending bars -->
+    <rect x="18.5" y="42.5" width="4.4" height="8" rx="1.2" fill="#34D399"/>
+    <rect x="25.2" y="37.5" width="4.4" height="13" rx="1.2" fill="#10B981"/>
+    <rect x="31.9" y="32.5" width="4.4" height="18" rx="1.2" fill="#059669"/>
+  </g>
+  <!-- Upward zigzag arrow -->
+  <path d="M14.5 46L23.5 35.5L30.5 39.5L41.5 27.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.8 27.2L42.2 26.8L41.8 33.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Clasp tab + amber dot -->
+  <rect x="41.5" y="31.5" width="10.5" height="10" rx="5" fill="#1E3A8A"/>
+  <circle cx="46.8" cy="36.5" r="2.6" fill="#FBBF24"/>
+
+  <!-- Wordmark (Light Theme) -->
+  <text x="76" y="30" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.4">Operador</text>
+  <text x="76" y="50" fill="#059669" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.2">Financeiro</text>
+</svg>

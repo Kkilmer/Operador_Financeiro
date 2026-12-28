@@ -1,7 +1,12 @@
-const CACHE_NAME = "operador-financeiro-static-v1";
+const CACHE_NAME = "operador-financeiro-static-v2";
 const PRECACHE_URLS = [
   "/offline.html",
   "/manifest.webmanifest",
+  "/icons/favicon.svg",
+  "/icons/logo-light.svg",
+  "/icons/logo-dark.svg",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
   "/icons/pwa-icon.svg",
   "/icons/pwa-maskable.svg",
 ];

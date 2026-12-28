@@ -11,7 +11,7 @@ import {
   NAV_ITEMS,
   type NavItemConfig,
 } from "@/components/layout/nav-items";
-import { BrandLogoMark } from "@/components/ui/brand-logo";
+import { BrandLogo, BrandLogoMark } from "@/components/ui/brand-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { logoutAction } from "@/features/auth/actions/logout";
 import { cn } from "@/lib/utils/cn";
@@ -97,11 +97,8 @@ function NavIcon({ name }: { name: IconName }) {
 
 function BrandMark() {
   return (
-    <motion.div
-      layout
-      className="grid size-10 shrink-0 place-content-center rounded-md bg-indigo-600"
-    >
-      <BrandLogoMark className="size-7 text-zinc-50" />
+    <motion.div layout className="size-10 shrink-0">
+      <BrandLogoMark className="size-10" />
     </motion.div>
   );
 }
@@ -110,37 +107,20 @@ function TitleSection({ open, userName }: { open: boolean; userName: string }) {
   return (
     <div className="mb-3 border-b border-zinc-800 pb-3">
       <div className="flex items-center justify-between rounded-md px-1 py-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <BrandMark />
-          {open ? (
-            <motion.div
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.125 }}
-              className="min-w-0"
-            >
-              <span className="block truncate text-xs font-semibold text-zinc-100">
-                Operador Financeiro
-              </span>
-              <span className="block truncate text-xs text-zinc-500">{userName}</span>
-            </motion.div>
-          ) : null}
-        </div>
         {open ? (
-          <svg
-            stroke="currentColor"
-            fill="none"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="mr-2 size-4 shrink-0 text-zinc-500"
+          <motion.div
+            layout
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.125 }}
+            className="min-w-0"
           >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        ) : null}
+            <BrandLogo className="w-full max-w-[172px]" />
+            <span className="mt-1 block truncate pl-1 text-[11px] text-zinc-500">{userName}</span>
+          </motion.div>
+        ) : (
+          <BrandMark />
+        )}
       </div>
     </div>
   );

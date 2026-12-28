@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useActionState } from "react";
 
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { PingIcon } from "@/components/ui/ping-icon";
 import { AuthFormProvider } from "@/features/auth/components/auth-form-context";
 import { AuthFormState } from "@/features/auth/types/auth-form-state";
@@ -143,6 +144,10 @@ export function SlideInAuthShell({
               "radial-gradient(circle at 22% 18%, rgba(31, 157, 107, 0.85), transparent 42%), radial-gradient(circle at 82% 72%, rgba(79, 70, 229, 0.75), transparent 48%), radial-gradient(circle at 55% 55%, rgba(14, 165, 233, 0.35), transparent 45%), linear-gradient(150deg, #020617 0%, #0f172a 55%, #064e3b 100%)",
           }}
         />
+
+        <div className="absolute left-6 top-6 z-10">
+          <BrandLogo forceTheme="dark" className="h-10 w-auto drop-shadow-md" />
+        </div>
 
         <div className="absolute right-2 top-4 z-10">
           <svg
