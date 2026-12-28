@@ -21,7 +21,7 @@ export default async function LoginPage() {
 
   return (
     <SlideInAuthShell
-      title="Entrar"
+      title="Operador Financeiro"
       description="Acesse seu ambiente financeiro com privacidade."
       footerText="Ainda não tem conta?"
       footerHref="/cadastro"
