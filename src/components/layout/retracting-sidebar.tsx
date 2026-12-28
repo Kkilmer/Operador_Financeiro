@@ -11,6 +11,7 @@ import {
   NAV_ITEMS,
   type NavItemConfig,
 } from "@/components/layout/nav-items";
+import { BrandLogoMark } from "@/components/ui/brand-logo";
 import { logoutAction } from "@/features/auth/actions/logout";
 import { cn } from "@/lib/utils/cn";
 
@@ -99,18 +100,7 @@ function BrandMark() {
       layout
       className="grid size-10 shrink-0 place-content-center rounded-md bg-indigo-600"
     >
-      <svg
-        width="24"
-        height="19"
-        viewBox="0 0 50 39"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="fill-zinc-50"
-      >
-        <path d="M16.4992 2H37.5808L22.0816 24.9729H1L16.4992 2Z" />
-        <path d="M17.4224 27.102L11.4192 36H33.5008L49 13.0271H32.7024L23.2064 27.102H17.4224Z" />
-      </svg>
+      <BrandLogoMark className="size-7 text-zinc-50" />
     </motion.div>
   );
 }

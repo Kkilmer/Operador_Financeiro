@@ -4,8 +4,22 @@ import { PaymentMethod, PaymentMethodBehavior } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-import { Badge } from "@/components/ui/badge";
+import {
+  DeactivateIcon,
+  EditIcon,
+  StatusIcon,
+  rowActionClass,
+} from "@/components/ui/row-action-icons";
 import { inactivatePaymentMethodAction } from "@/features/configuracoes/actions/inactivate-payment-method";
+import {
+  settingsCell,
+  settingsHeadCell,
+  settingsLabel,
+  settingsTable,
+  settingsTableBody,
+  settingsTableContainer,
+  settingsTableHead,
+} from "@/features/configuracoes/components/table-styles";
 
 type PaymentMethodListItem = {
   id: string;
@@ -53,119 +67,158 @@ export function PaymentMethodList({
   return (
     <>
       <div className="grid gap-3 md:hidden">
-        {paymentMethods.map((paymentMethod) => (
-          <article key={paymentMethod.id} className="rounded-3xl border border-slate-200 bg-white p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="truncate text-base font-semibold text-slate-900">{paymentMethod.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{paymentBehaviorLabel(paymentMethod.behavior)}</p>
-              </div>
-              <Badge tone={paymentMethod.isActive ? "emerald" : "slate"}>
-                {paymentMethod.isActive ? "Ativa" : "Inativa"}
-              </Badge>
-            </div>
+        {paymentMethods.map((paymentMethod) => {
+          const statusLabel = paymentMethod.isActive ? "Ativa" : "Inativa";
 
-            <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-slate-600">
-              <div className="rounded-2xl bg-slate-50 p-3">
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Parcelamento</p>
-                <p className="mt-1 font-medium text-slate-700">
-                  {paymentMethod.requiresInstallments ? "Permite parcelas" : "Sem parcelas"}
-                </p>
+          return (
+            <article
+              key={paymentMethod.id}
+              className="rounded-3xl border border-slate-200 bg-white p-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="truncate text-base font-semibold text-slate-900">
+                    {paymentMethod.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-500">
+                    {paymentBehaviorLabel(paymentMethod.behavior)}
+                  </p>
+                </div>
+                <span
+                  title={statusLabel}
+                  aria-label={`Status: ${statusLabel}`}
+                  className={rowActionClass(
+                    paymentMethod.isActive ? "emerald" : "slate",
+                    "lg",
+                  )}
+                >
+                  <StatusIcon active={paymentMethod.isActive} />
+                </span>
               </div>
-              <div className="rounded-2xl bg-slate-50 p-3">
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Liquidação</p>
-                <p className="mt-1 font-medium text-slate-700">
-                  {paymentMethod.immediateSettlement ? "Imediata" : "Não imediata"}
-                </p>
-              </div>
-            </div>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => onEdit(paymentMethod)}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-              >
-                Editar
-              </button>
-              {paymentMethod.isActive ? (
+              <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-slate-600">
+                <div className="rounded-2xl bg-slate-50 p-3">
+                  <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Parcelamento</p>
+                  <p className="mt-1 font-medium text-slate-700">
+                    {paymentMethod.requiresInstallments ? "Permite parcelas" : "Sem parcelas"}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-slate-50 p-3">
+                  <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Liquidação</p>
+                  <p className="mt-1 font-medium text-slate-700">
+                    {paymentMethod.immediateSettlement ? "Imediata" : "Não imediata"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex gap-2">
                 <button
                   type="button"
-                  disabled={pending}
-                  onClick={() =>
-                    startTransition(async () => {
-                      await inactivatePaymentMethodAction(paymentMethod.id);
-                      router.refresh();
-                    })
-                  }
-                  className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-amber-200 px-3 py-2 text-sm font-medium text-amber-700 transition hover:bg-amber-50 disabled:opacity-60"
+                  onClick={() => onEdit(paymentMethod)}
+                  title="Editar"
+                  aria-label="Editar forma de pagamento"
+                  className={rowActionClass("neutral", "lg")}
                 >
-                  Inativar
+                  <EditIcon />
                 </button>
-              ) : null}
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="hidden max-w-full overflow-x-auto md:block">
-        <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead>
-          <tr className="text-left text-slate-500">
-            <th className="py-3 pr-4 font-medium">Nome</th>
-            <th className="py-3 pr-4 font-medium">Comportamento</th>
-            <th className="py-3 pr-4 font-medium">Parcelamento</th>
-            <th className="py-3 pr-4 font-medium">Liquidação</th>
-            <th className="py-3 pr-4 font-medium">Status</th>
-            <th className="py-3 font-medium">Ações</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {paymentMethods.map((paymentMethod) => (
-            <tr key={paymentMethod.id}>
-              <td className="py-4 pr-4 font-medium text-slate-900">{paymentMethod.name}</td>
-              <td className="py-4 pr-4 text-slate-700">{paymentBehaviorLabel(paymentMethod.behavior)}</td>
-              <td className="py-4 pr-4 text-slate-700">
-                {paymentMethod.requiresInstallments ? "Sim" : "Não"}
-              </td>
-              <td className="py-4 pr-4 text-slate-700">
-                {paymentMethod.immediateSettlement ? "Imediata" : "Não imediata"}
-              </td>
-              <td className="py-4 pr-4">
-                <Badge tone={paymentMethod.isActive ? "emerald" : "slate"}>
-                  {paymentMethod.isActive ? "Ativa" : "Inativa"}
-                </Badge>
-              </td>
-              <td className="py-4">
-                <div className="flex gap-2">
+                {paymentMethod.isActive ? (
                   <button
                     type="button"
-                    onClick={() => onEdit(paymentMethod)}
-                    className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                    disabled={pending}
+                    onClick={() =>
+                      startTransition(async () => {
+                        await inactivatePaymentMethodAction(paymentMethod.id);
+                        router.refresh();
+                      })
+                    }
+                    title="Inativar"
+                    aria-label="Inativar forma de pagamento"
+                    className={rowActionClass("amber", "lg")}
                   >
-                    Editar
+                    <DeactivateIcon />
                   </button>
-                  {paymentMethod.isActive ? (
-                    <button
-                      type="button"
-                      disabled={pending}
-                      onClick={() =>
-                        startTransition(async () => {
-                          await inactivatePaymentMethodAction(paymentMethod.id);
-                          router.refresh();
-                        })
-                      }
-                      className="rounded-full border border-amber-200 px-3 py-1.5 text-sm font-medium text-amber-700 transition hover:bg-amber-50 disabled:opacity-60"
-                    >
-                      Inativar
-                    </button>
-                  ) : null}
-                </div>
-              </td>
+                ) : null}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className={settingsTableContainer}>
+        <table className={settingsTable}>
+          <thead>
+            <tr className={settingsTableHead}>
+              <th className={settingsHeadCell}>Nome</th>
+              <th className={settingsHeadCell}>Comportamento</th>
+              <th className={settingsHeadCell}>Parcelamento</th>
+              <th className={settingsHeadCell}>Liquidação</th>
+              <th className={settingsHeadCell}>Status</th>
+              <th className={settingsHeadCell}>Ações</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className={settingsTableBody}>
+            {paymentMethods.map((paymentMethod) => {
+              const statusLabel = paymentMethod.isActive ? "Ativa" : "Inativa";
+
+              return (
+                <tr key={paymentMethod.id}>
+                  <td className={`${settingsCell} ${settingsLabel}`}>{paymentMethod.name}</td>
+                  <td className={`${settingsCell} text-slate-700`}>
+                    {paymentBehaviorLabel(paymentMethod.behavior)}
+                  </td>
+                  <td className={`${settingsCell} text-slate-700`}>
+                    {paymentMethod.requiresInstallments ? "Sim" : "Não"}
+                  </td>
+                  <td className={`${settingsCell} text-slate-700`}>
+                    {paymentMethod.immediateSettlement ? "Imediata" : "Não imediata"}
+                  </td>
+                  <td className={settingsCell}>
+                    <span
+                      title={statusLabel}
+                      aria-label={`Status: ${statusLabel}`}
+                      className={rowActionClass(
+                        paymentMethod.isActive ? "emerald" : "slate",
+                        "sm",
+                      )}
+                    >
+                      <StatusIcon active={paymentMethod.isActive} />
+                    </span>
+                  </td>
+                  <td className={settingsCell}>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onEdit(paymentMethod)}
+                        title="Editar"
+                        aria-label="Editar forma de pagamento"
+                        className={rowActionClass("neutral")}
+                      >
+                        <EditIcon />
+                      </button>
+                      {paymentMethod.isActive ? (
+                        <button
+                          type="button"
+                          disabled={pending}
+                          onClick={() =>
+                            startTransition(async () => {
+                              await inactivatePaymentMethodAction(paymentMethod.id);
+                              router.refresh();
+                            })
+                          }
+                          title="Inativar"
+                          aria-label="Inativar forma de pagamento"
+                          className={rowActionClass("amber")}
+                        >
+                          <DeactivateIcon />
+                        </button>
+                      ) : null}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </>
   );

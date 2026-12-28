@@ -1,3 +1,4 @@
+import { StatusIcon, rowActionClass } from "@/components/ui/row-action-icons";
 import { AdminUserRowActions } from "@/features/admin/components/admin-user-row-actions";
 
 type AdminUserListItem = {
@@ -49,11 +50,11 @@ export function AdminUsersTable({ users }: AdminUsersTableProps) {
                 <p className="break-words text-sm text-slate-600">{user.email}</p>
               </div>
               <span
-                className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-medium ${
-                  user.isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-700"
-                }`}
+                title={user.isActive ? "Ativo" : "Inativo"}
+                aria-label={`Status: ${user.isActive ? "Ativo" : "Inativo"}`}
+                className={rowActionClass(user.isActive ? "emerald" : "slate", "lg")}
               >
-                {user.isActive ? "Ativo" : "Inativo"}
+                <StatusIcon active={user.isActive} />
               </span>
             </div>
 
@@ -104,11 +105,11 @@ export function AdminUsersTable({ users }: AdminUsersTableProps) {
                 <td className="px-4 py-4 text-slate-600">{user.role}</td>
                 <td className="px-4 py-4">
                   <span
-                    className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
-                      user.isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-700"
-                    }`}
+                    title={user.isActive ? "Ativo" : "Inativo"}
+                    aria-label={`Status: ${user.isActive ? "Ativo" : "Inativo"}`}
+                    className={rowActionClass(user.isActive ? "emerald" : "slate", "sm")}
                   >
-                    {user.isActive ? "Ativo" : "Inativo"}
+                    <StatusIcon active={user.isActive} />
                   </span>
                 </td>
                 <td className="px-4 py-4 text-slate-600">{user.createdAtLabel}</td>

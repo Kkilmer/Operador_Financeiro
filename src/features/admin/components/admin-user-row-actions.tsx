@@ -6,6 +6,15 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
+  ActivateIcon,
+  CopiedIcon,
+  CopyLinkIcon,
+  DeactivateIcon,
+  EditIcon,
+  ResetPasswordIcon,
+  rowActionClass,
+} from "@/components/ui/row-action-icons";
+import {
   AdminUserActionState,
   toggleUserActiveAction,
 } from "@/features/admin/actions/toggle-user-active";
@@ -99,12 +108,14 @@ export function AdminUserRowActions({ userId, isActive }: AdminUserRowActionsPro
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         <Link
           href={`/admin/usuarios/${userId}/editar`}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+          title="Editar"
+          aria-label="Editar usuário"
+          className={rowActionClass("neutral", "lg")}
         >
-          Editar
+          <EditIcon />
         </Link>
 
         <form action={toggleAction}>
@@ -112,9 +123,11 @@ export function AdminUserRowActions({ userId, isActive }: AdminUserRowActionsPro
           <input type="hidden" name="nextActive" value={isActive ? "false" : "true"} />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            title={isActive ? "Desativar" : "Reativar"}
+            aria-label={isActive ? "Desativar usuário" : "Reativar usuário"}
+            className={rowActionClass(isActive ? "amber" : "emerald", "lg")}
           >
-            {isActive ? "Desativar" : "Reativar"}
+            {isActive ? <DeactivateIcon /> : <ActivateIcon />}
           </button>
         </form>
 
@@ -122,9 +135,11 @@ export function AdminUserRowActions({ userId, isActive }: AdminUserRowActionsPro
           <input type="hidden" name="userId" value={userId} />
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 transition hover:bg-amber-100"
+            title="Resetar senha"
+            aria-label="Resetar senha do usuário"
+            className={rowActionClass("amber", "lg")}
           >
-            Resetar senha
+            <ResetPasswordIcon />
           </button>
         </form>
       </div>
@@ -151,9 +166,11 @@ export function AdminUserRowActions({ userId, isActive }: AdminUserRowActionsPro
               <button
                 type="button"
                 onClick={() => handleCopyResetUrl(resetState.resetUrl ?? "")}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-white"
+                title={copied ? "Link copiado" : "Copiar link"}
+                aria-label={copied ? "Link copiado" : "Copiar link"}
+                className={rowActionClass("neutral", "lg")}
               >
-                {copied ? "Link copiado" : "Copiar link"}
+                {copied ? <CopiedIcon /> : <CopyLinkIcon />}
               </button>
               {copyMessage ? <p className="text-xs text-slate-600">{copyMessage}</p> : null}
             </div>

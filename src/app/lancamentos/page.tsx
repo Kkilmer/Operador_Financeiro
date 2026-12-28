@@ -8,6 +8,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
+import { EditIcon, rowActionClass } from "@/components/ui/row-action-icons";
 import { MonthSelectorCards } from "@/features/dashboard/components/month-selector-cards";
 import { FinancialEntriesSortTable } from "@/features/lancamentos/components/financial-entries-sort-table";
 import { FinancialEntryFilters } from "@/features/lancamentos/components/financial-entry-filters";
@@ -199,21 +200,9 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
             href={`/lancamentos/${entry.id}/editar`}
             title="Editar"
             aria-label="Editar lançamento"
-            className="inline-flex size-9 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/60 text-zinc-200 transition hover:border-indigo-400/50 hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            className={rowActionClass("neutral", "lg")}
           >
-            <svg
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="size-4"
-            >
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
+            <EditIcon />
           </Link>
           <FinancialEntryRemoveButton
             entryId={entry.id}

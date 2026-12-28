@@ -5,6 +5,7 @@ import { PropsWithChildren, useEffect, useState } from "react";
 import { RetractingSidebar } from "@/components/layout/retracting-sidebar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { logoutAction } from "@/features/auth/actions/logout";
+import { BrandLogoMark } from "@/components/ui/brand-logo";
 import { FlipCalendar } from "@/components/ui/flip-calendar";
 import { OutlineCards } from "@/components/ui/outline-cards";
 
@@ -14,20 +15,7 @@ type AppShellFrameProps = PropsWithChildren<{
 }>;
 
 function BrandMark() {
-  return (
-    <svg
-      width="32"
-      height="25"
-      viewBox="0 0 50 39"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="fill-indigo-400"
-    >
-      <path d="M16.4992 2H37.5808L22.0816 24.9729H1L16.4992 2Z" />
-      <path d="M17.4224 27.102L11.4192 36H33.5008L49 13.0271H32.7024L23.2064 27.102H17.4224Z" />
-    </svg>
-  );
+  return <BrandLogoMark className="size-8 shrink-0 text-indigo-300" />;
 }
 
 export function AppShellFrame({ children, userName, userRole }: AppShellFrameProps) {
