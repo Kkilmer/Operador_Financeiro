@@ -82,7 +82,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
       <CashAndCardSummaryCard summary={summary.cashAndCardSummary} />
 
-      <section className="grid gap-6 xl:grid-cols-[1.1fr,0.9fr]">
+      <section className="grid grid-cols-1 gap-6">
         <CategoryExpensesChart items={summary.categoryExpenses} />
         <SavedMoneyCard totalSaved={summary.totalSaved} items={summary.savedEntries} />
       </section>

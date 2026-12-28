@@ -49,7 +49,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
       {cards.map((card) => (
         <article
           key={card.id}
-          className="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-900 p-5 text-slate-50 shadow-lg"
+          className="flex flex-col justify-between rounded-2xl border border-slate-700 bg-ink-950 p-5 text-white shadow-lg"
         >
           <div>
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-indigo-300">

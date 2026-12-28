@@ -280,11 +280,11 @@ export function FlipCalendar() {
                   (current) => new Date(current.getFullYear(), current.getMonth() - 1, 1),
                 )
               }
-              className="rounded p-1 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
+              className="rounded p-1 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft />
             </button>
-            <span className="text-sm font-medium">
+            <span className="text-sm font-medium text-white">
               {MONTHS[visibleMonth.getMonth()]} {visibleMonth.getFullYear()}
             </span>
             <button
@@ -295,7 +295,7 @@ export function FlipCalendar() {
                   (current) => new Date(current.getFullYear(), current.getMonth() + 1, 1),
                 )
               }
-              className="rounded p-1 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
+              className="rounded p-1 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <ArrowRight />
             </button>
@@ -336,7 +336,7 @@ export function FlipCalendar() {
                       "inline-block w-[calc(100%_/_7)] rounded py-1 text-center text-sm transition-colors",
                       selected
                         ? "bg-indigo-500 font-semibold text-white"
-                        : "bg-transparent text-zinc-200 hover:bg-zinc-800",
+                        : "bg-transparent text-white hover:bg-white/10",
                     )}
                   >
                     {day}

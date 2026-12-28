@@ -384,8 +384,16 @@ textarea {
   color: #6d28d9;
 }
 
+[data-theme="light"] .text-emerald-200 {
+  color: #065f46;
+}
+
 [data-theme="light"] .text-emerald-300 {
   color: #047857;
+}
+
+[data-theme="light"] .text-amber-200 {
+  color: #92400e;
 }
 
 [data-theme="light"] .text-amber-300 {
@@ -458,6 +466,10 @@ textarea {
   color: #94a3b8;
 }
 
+[data-theme="light"] .bg-ink-950 .text-emerald-200 {
+  color: #a7f3d0;
+}
+
 [data-theme="light"] .bg-ink-950 .text-emerald-300 {
   color: #6ee7b7;
 }
@@ -466,8 +478,16 @@ textarea {
   color: #fda4af;
 }
 
+[data-theme="light"] .bg-ink-950 .text-amber-200 {
+  color: #fde68a;
+}
+
 [data-theme="light"] .bg-ink-950 .text-amber-300 {
   color: #fcd34d;
+}
+
+[data-theme="light"] .bg-ink-950 .text-zinc-200 {
+  color: #f1f5f9;
 }
 
 [data-theme="light"] .bg-ink-950 .text-zinc-300 {
