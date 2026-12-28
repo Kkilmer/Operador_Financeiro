@@ -10,11 +10,11 @@ export type NavItemConfig = {
 export const NAV_ITEMS: readonly NavItemConfig[] = [
   { href: "/dashboard", label: "Dashboard", match: "exact", icon: "home" },
   { href: "/lancamentos", label: "Lançamentos", match: "section", icon: "wallet" },
+  { href: "/lancamentos/novo", label: "Novo lançamento", match: "exact", icon: "plus" },
   { href: "/parcelas", label: "Parcelas", match: "exact", icon: "calendar" },
   { href: "/relatorios", label: "Relatórios", match: "exact", icon: "chart" },
   { href: "/suporte", label: "Suporte", match: "exact", icon: "support" },
   { href: "/configuracoes", label: "Configurações", match: "exact", icon: "settings" },
-  { href: "/lancamentos/novo", label: "Novo lançamento", match: "exact", icon: "plus" },
 ];
 
 export const ADMIN_NAV_ITEM: NavItemConfig = {

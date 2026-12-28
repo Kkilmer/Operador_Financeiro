@@ -105,7 +105,8 @@ export function ReportExportButtons({
           pendingLabel="Gerando CSV..."
           status={isExporting ? "loading" : (status?.tone ?? "neutral")}
           disabled={disabled}
-          variant="light"
+          variant="brand"
+          className="focus:ring-offset-ink-950"
           onClick={exportCsv}
         />
       </div>
