@@ -88,7 +88,7 @@ function FlipHalf({
   const face = (
     <div
       className={cn(
-        "relative grid h-full w-full place-content-center rounded-lg bg-zinc-900 text-5xl font-semibold tracking-tight text-white",
+        "relative grid h-full w-full place-content-center rounded-lg bg-ink-950 text-5xl font-semibold tracking-tight text-white",
         className,
       )}
     >
@@ -226,7 +226,7 @@ export function FlipCalendar() {
                 }}
                 className="absolute inset-0"
               >
-                <div className="grid h-full w-full place-content-center rounded-lg bg-zinc-900 text-5xl font-semibold tracking-tight text-white">
+                <div className="grid h-full w-full place-content-center rounded-lg bg-ink-950 text-5xl font-semibold tracking-tight text-white">
                   {flip.fromDay}
                 </div>
               </motion.div>
@@ -243,7 +243,7 @@ export function FlipCalendar() {
                 }}
                 className="absolute inset-0"
               >
-                <div className="relative grid h-full w-full place-content-center rounded-lg bg-zinc-900 text-5xl font-semibold tracking-tight text-white">
+                <div className="relative grid h-full w-full place-content-center rounded-lg bg-ink-950 text-5xl font-semibold tracking-tight text-white">
                   <span>{flip.toDay}</span>
                   <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-xs font-medium text-indigo-300">
                     {flip.year}
@@ -268,7 +268,7 @@ export function FlipCalendar() {
       {isCalendarOpen ? (
         <div
           className={cn(
-            "absolute bottom-full right-0 mb-3 w-fit rounded-lg border border-indigo-500 bg-zinc-900 p-3 text-zinc-100 shadow-2xl shadow-black/60 md:bottom-0 md:right-full md:mb-0 md:mr-3",
+            "absolute bottom-full right-0 mb-3 w-fit rounded-lg border border-indigo-500 bg-ink-950 p-3 text-zinc-100 shadow-2xl shadow-black/60 md:bottom-0 md:right-full md:mb-0 md:mr-3",
           )}
         >
           <div className="mb-2 flex items-center justify-between gap-4">

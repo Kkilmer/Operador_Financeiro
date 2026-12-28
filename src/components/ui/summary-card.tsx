@@ -58,27 +58,27 @@ export function SummaryCard({
       ? {
           border: "border-emerald-500/25",
           gradient: "from-emerald-500/25 to-transparent",
-          iconBg: "bg-emerald-500/10 text-emerald-300",
-          value: "text-emerald-300",
+          iconBg: "bg-emerald-500/15 text-emerald-300",
+          value: "text-emerald-400",
         }
       : tone === "negative"
         ? {
             border: "border-rose-500/25",
             gradient: "from-rose-500/25 to-transparent",
-            iconBg: "bg-rose-500/10 text-rose-300",
-            value: "text-rose-300",
+            iconBg: "bg-rose-500/15 text-rose-300",
+            value: "text-rose-400",
           }
         : {
             border: "border-indigo-500/20",
             gradient: "from-indigo-500/20 to-transparent",
-            iconBg: "bg-indigo-500/10 text-indigo-300",
-            value: "text-zinc-100",
+            iconBg: "bg-indigo-500/15 text-indigo-300",
+            value: "text-white",
           };
 
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-zinc-900/70 transition-colors hover:border-indigo-400/40",
+        "relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-ink-950 text-white transition-colors hover:border-indigo-400/40",
         accent.border,
         compact ? "p-4" : "p-5",
       )}
@@ -91,7 +91,7 @@ export function SummaryCard({
         )}
       />
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">{label}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-300">{label}</p>
         <span className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full", accent.iconBg)}>
           <ToneIcon tone={tone} />
         </span>

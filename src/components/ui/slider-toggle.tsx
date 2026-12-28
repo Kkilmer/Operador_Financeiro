@@ -18,12 +18,17 @@ type SliderToggleProps<T extends string> = {
   onChange: (value: T) => void;
   disabled?: boolean;
   tone?: "dark" | "light";
+  compact?: boolean;
+  hideLabels?: boolean;
   className?: string;
   "aria-label"?: string;
 };
 
 const BASE_BUTTON =
   "relative z-10 flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+
+const COMPACT_BUTTON =
+  "relative z-10 flex flex-1 items-center justify-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function SliderToggle<T extends string>({
   name,
@@ -32,6 +37,8 @@ export function SliderToggle<T extends string>({
   onChange,
   disabled = false,
   tone = "dark",
+  compact = false,
+  hideLabels = false,
   className,
   "aria-label": ariaLabel,
 }: SliderToggleProps<T>) {
@@ -44,7 +51,8 @@ export function SliderToggle<T extends string>({
       aria-label={ariaLabel}
       data-slider-toggle=""
       className={cn(
-        "relative flex min-w-full items-center rounded-full p-1",
+        "relative flex items-center rounded-full",
+        compact ? "p-0.5" : "p-1",
         isDark ? "bg-zinc-950 ring-1 ring-zinc-700 focus-visible:ring-offset-zinc-950" : "bg-slate-100 ring-1 ring-slate-300 focus-visible:ring-offset-white",
         className,
       )}
@@ -54,7 +62,8 @@ export function SliderToggle<T extends string>({
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-1 z-0 flex",
+          "pointer-events-none absolute z-0 flex",
+          compact ? "inset-0.5" : "inset-1",
           value === secondValue ? "justify-end" : "justify-start",
         )}
       >
@@ -76,8 +85,10 @@ export function SliderToggle<T extends string>({
             aria-checked={selected}
             disabled={disabled}
             onClick={() => onChange(option.value)}
+            aria-label={hideLabels ? option.label : undefined}
+            title={hideLabels ? option.label : undefined}
             className={cn(
-              BASE_BUTTON,
+              compact ? COMPACT_BUTTON : BASE_BUTTON,
               selected
                 ? "text-white"
                 : isDark
@@ -86,7 +97,7 @@ export function SliderToggle<T extends string>({
             )}
           >
             {option.icon ? <span className="relative z-10 flex items-center">{option.icon}</span> : null}
-            <span className="relative z-10">{option.label}</span>
+            {hideLabels ? null : <span className="relative z-10">{option.label}</span>}
           </button>
         );
       })}

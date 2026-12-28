@@ -443,6 +443,46 @@ textarea {
   --tw-gradient-to: #ffffff var(--tw-gradient-to-position);
 }
 
+/* Superfícies escuras fixas (bg-ink-950) preservam texto claro no tema claro */
+[data-theme="light"] .bg-ink-950 .text-indigo-200,
+[data-theme="light"] .bg-ink-950 .text-indigo-300,
+[data-theme="light"] .bg-ink-950 .text-indigo-400 {
+  color: #a5b4fc;
+}
+
+[data-theme="light"] .bg-ink-950 .text-slate-200 {
+  color: #e2e8f0;
+}
+
+[data-theme="light"] .bg-ink-950 .text-slate-400 {
+  color: #94a3b8;
+}
+
+[data-theme="light"] .bg-ink-950 .text-emerald-300 {
+  color: #6ee7b7;
+}
+
+[data-theme="light"] .bg-ink-950 .text-rose-300 {
+  color: #fda4af;
+}
+
+[data-theme="light"] .bg-ink-950 .text-amber-300 {
+  color: #fcd34d;
+}
+
+[data-theme="light"] .bg-ink-950 .text-zinc-300 {
+  color: #cbd5e1;
+}
+
+[data-theme="light"] .bg-ink-950 .text-zinc-400 {
+  color: #94a3b8;
+}
+
+[data-theme="light"] .bg-ink-950 .text-zinc-50,
+[data-theme="light"] .bg-ink-950 .text-zinc-100 {
+  color: #f8fafc;
+}
+
 [data-theme="light"] .ring-offset-zinc-950 {
   --tw-ring-offset-color: #ffffff;
 }

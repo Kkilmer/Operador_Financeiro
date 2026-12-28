@@ -85,25 +85,40 @@ export function MonthSelectorCards({
   queryParams = {},
   includeYearParam = true,
   helperText = "Toque em um mês para atualizar o resumo.",
+  tone,
   compact = false,
 }: MonthSelectorCardsProps) {
   const parsed = parseSelectedMonth(selectedMonth);
   const year = selectedYear && /^\d{4}$/.test(selectedYear) ? selectedYear : parsed.year;
   const previousYear = String(Number(year) - 1);
   const nextYear = String(Number(year) + 1);
+  const onDarkSurface = tone === "dark";
+
+  const labelClass = onDarkSurface ? "text-slate-300" : "text-zinc-400";
+  const helperClass = onDarkSurface ? "text-slate-400" : "text-zinc-400";
+  const yearClass = onDarkSurface ? "text-white" : "text-zinc-100";
+  const shellClass = onDarkSurface
+    ? "border-white/15 bg-white/10"
+    : "border-zinc-800 bg-zinc-950/60";
+  const navButtonClass = onDarkSurface
+    ? "text-slate-300 hover:bg-white/10 hover:text-white"
+    : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100";
+  const monthButtonClass = onDarkSurface
+    ? "border-white/15 bg-white/10 text-slate-300 hover:border-indigo-400/50 hover:bg-white/20 hover:text-white"
+    : "border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:border-indigo-400/40 hover:bg-zinc-800/70 hover:text-zinc-100";
 
   return (
     <div className={cn("min-w-0", compact ? "space-y-2" : "space-y-4")}>
       {compact ? null : (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400">
+            <p className={cn("text-[11px] font-semibold uppercase tracking-[0.22em]", labelClass)}>
               Mês de referência
             </p>
-            <p className="mt-1 text-sm text-zinc-400">{helperText}</p>
+            <p className={cn("mt-1 text-sm", helperClass)}>{helperText}</p>
           </div>
 
-          <div className="flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-950/60 p-1">
+          <div className={cn("flex items-center gap-1 rounded-full border p-1", shellClass)}>
             <Link
               href={buildMonthHref({
                 basePath,
@@ -113,11 +128,14 @@ export function MonthSelectorCards({
                 includeYearParam,
               })}
               aria-label={`Ver meses de ${previousYear}`}
-              className="inline-flex size-9 items-center justify-center rounded-full text-base font-medium text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className={cn(
+                "inline-flex size-9 items-center justify-center rounded-full text-base font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                navButtonClass,
+              )}
             >
               ‹
             </Link>
-            <span className="min-w-14 text-center text-sm font-semibold tabular-nums text-zinc-100">
+            <span className={cn("min-w-14 text-center text-sm font-semibold tabular-nums", yearClass)}>
               {year}
             </span>
             <Link
@@ -129,7 +147,10 @@ export function MonthSelectorCards({
                 includeYearParam,
               })}
               aria-label={`Ver meses de ${nextYear}`}
-              className="inline-flex size-9 items-center justify-center rounded-full text-base font-medium text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className={cn(
+                "inline-flex size-9 items-center justify-center rounded-full text-base font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                navButtonClass,
+              )}
             >
               ›
             </Link>
@@ -145,7 +166,7 @@ export function MonthSelectorCards({
           )}
         >
           {compact ? (
-            <div className="flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-950/60 p-1">
+            <div className={cn("flex items-center gap-1 rounded-full border p-1", shellClass)}>
               <Link
                 href={buildMonthHref({
                   basePath,
@@ -155,11 +176,14 @@ export function MonthSelectorCards({
                   includeYearParam,
                 })}
                 aria-label={`Ver meses de ${previousYear}`}
-                className="inline-flex size-8 items-center justify-center rounded-full text-base text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+                className={cn(
+                  "inline-flex size-8 items-center justify-center rounded-full text-base transition",
+                  navButtonClass,
+                )}
               >
                 ‹
               </Link>
-              <span className="px-1.5 text-xs font-semibold tabular-nums text-zinc-400">{year}</span>
+              <span className={cn("px-1.5 text-xs font-semibold tabular-nums", labelClass)}>{year}</span>
               <Link
                 href={buildMonthHref({
                   basePath,
@@ -169,7 +193,10 @@ export function MonthSelectorCards({
                   includeYearParam,
                 })}
                 aria-label={`Ver meses de ${nextYear}`}
-                className="inline-flex size-8 items-center justify-center rounded-full text-base text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+                className={cn(
+                  "inline-flex size-8 items-center justify-center rounded-full text-base transition",
+                  navButtonClass,
+                )}
               >
                 ›
               </Link>
@@ -198,7 +225,7 @@ export function MonthSelectorCards({
                     : "min-h-12 min-w-16 rounded-2xl text-sm lg:min-w-0 lg:px-2",
                   active
                     ? "border-indigo-400/40 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-indigo-950/40"
-                    : "border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:border-indigo-400/40 hover:bg-zinc-800/70 hover:text-zinc-100",
+                    : monthButtonClass,
                 )}
               >
                 {month.label}

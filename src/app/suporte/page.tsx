@@ -30,10 +30,10 @@ export default async function SupportPage() {
 
   return (
     <main className="space-y-6">
-      <div className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 px-5 py-6 shadow-panel sm:px-7">
+      <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-6 text-white shadow-panel sm:px-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-indigo-500/10 blur-3xl"
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-indigo-500/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -43,8 +43,8 @@ export default async function SupportPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-300">
             Suporte
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-50">Solicitações</h1>
-          <p className="max-w-3xl text-sm leading-6 text-zinc-400">
+          <h1 className="text-3xl font-semibold tracking-tight text-white">Solicitações</h1>
+          <p className="max-w-3xl text-sm leading-6 text-slate-300">
             Registre melhorias, bugs ou uma conversa direta com o administrador. Você acompanha apenas o que enviou.
           </p>
         </div>

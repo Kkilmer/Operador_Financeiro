@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { SliderToggle } from "@/components/ui/slider-toggle";
 import { cn } from "@/lib/utils/cn";
 
 export const THEME_STORAGE_KEY = "of-theme";
@@ -17,7 +18,7 @@ function SunIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-5 shrink-0"
+      className="size-4 shrink-0"
     >
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2" />
@@ -42,12 +43,17 @@ function MoonIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className="size-5 shrink-0"
+      className="size-4 shrink-0"
     >
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
     </svg>
   );
 }
+
+const themeOptions = [
+  { value: "dark", label: "Escuro", icon: <MoonIcon /> },
+  { value: "light", label: "Claro", icon: <SunIcon /> },
+] as const;
 
 export function ThemeToggle({
   className,
@@ -64,8 +70,7 @@ export function ThemeToggle({
     setTheme(current);
   }, []);
 
-  function toggleTheme() {
-    const next: AppTheme = theme === "dark" ? "light" : "dark";
+  function changeTheme(next: AppTheme) {
     setTheme(next);
     document.documentElement.dataset.theme = next;
 
@@ -76,23 +81,17 @@ export function ThemeToggle({
     }
   }
 
-  const isLight = theme === "light";
-
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      title={isLight ? "Ativar tema escuro" : "Ativar tema claro"}
-      aria-label={isLight ? "Ativar tema escuro" : "Ativar tema claro"}
-      aria-pressed={isLight}
-      className={cn(
-        "inline-flex items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/60 text-zinc-300 transition hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
-        showLabel ? "h-10 gap-2 px-2 text-xs font-medium" : "size-9 shrink-0",
-        className,
-      )}
-    >
-      {isLight ? <MoonIcon /> : <SunIcon />}
-      {showLabel ? <span>{isLight ? "Tema escuro" : "Tema claro"}</span> : null}
-    </button>
+    <SliderToggle
+      name="app-theme"
+      aria-label="Tema do aplicativo"
+      options={themeOptions}
+      value={theme}
+      onChange={changeTheme}
+      tone={theme === "light" ? "light" : "dark"}
+      compact
+      hideLabels={!showLabel}
+      className={cn(showLabel ? "w-full" : "w-fit", className)}
+    />
   );
 }

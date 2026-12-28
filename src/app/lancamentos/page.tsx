@@ -216,10 +216,10 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
 
   return (
     <main className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 px-5 py-6 shadow-panel sm:px-7">
+      <section className="relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-6 text-white shadow-panel sm:px-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-indigo-500/10 blur-3xl"
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-indigo-500/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -230,10 +230,10 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-300">
               Lançamentos
             </p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
               {formatMonthYear(referenceDate)}
             </h1>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-slate-300">
               Veja entradas, saídas, valores guardados e parcelas do mês selecionado.
             </p>
           </div>

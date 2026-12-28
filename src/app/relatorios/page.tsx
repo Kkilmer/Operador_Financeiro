@@ -28,10 +28,10 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
 
   return (
     <main className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 p-6 shadow-panel sm:p-7">
+      <section className="relative overflow-hidden rounded-3xl bg-ink-950 p-6 text-white shadow-panel sm:p-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/10 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -42,20 +42,20 @@ export default async function ReportsPage({ searchParams }: ReportsPageProps) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-indigo-300">
               Relatórios
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-50">
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white">
               Relatório financeiro
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
               Analise entradas, saídas, parcelas, rankings e evolução financeira com segurança por usuário.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs text-zinc-300">
-              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+            <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200">
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1">
                 Período: {report.period.label}
               </span>
-              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1">
                 Escopo: {report.scope.label}
               </span>
-              <span className="rounded-full border border-zinc-700/80 bg-zinc-900/70 px-3 py-1">
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1">
                 Gerado em {formatReportDateTime(report.generatedAt)}
               </span>
             </div>

@@ -4,6 +4,10 @@ import { useState } from "react";
 
 import { ChipTabs, ChipTabOption } from "@/components/ui/chip-tabs";
 import { AccountSettingsSection } from "@/features/configuracoes/components/account-settings-section";
+import {
+  AnnualAccountBalanceCard,
+  type AnnualAccountBalanceGroup,
+} from "@/features/configuracoes/components/annual-account-balance-card";
 import { CategorySettingsSection } from "@/features/configuracoes/components/category-settings-section";
 import { DictionaryPanel } from "@/features/configuracoes/components/dictionary-panel";
 import { MaintenancePanel } from "@/features/configuracoes/components/maintenance-panel";
@@ -16,6 +20,7 @@ type SettingsPageProps = {
   paymentMethods: Awaited<
     ReturnType<typeof import("@/features/configuracoes/services/list-payment-method-options").listPaymentMethodOptions>
   >;
+  annualBalances: AnnualAccountBalanceGroup[];
 };
 
 type SettingsTab = "accounts" | "categories" | "payment-methods" | "maintenance" | "dictionary";
@@ -28,7 +33,13 @@ const tabOptions: readonly ChipTabOption<SettingsTab>[] = [
   { value: "dictionary", label: "Dicionário" },
 ];
 
-export function SettingsPage({ accounts, categories, people, paymentMethods }: SettingsPageProps) {
+export function SettingsPage({
+  accounts,
+  categories,
+  people,
+  paymentMethods,
+  annualBalances,
+}: SettingsPageProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("accounts");
 
   return (
@@ -57,7 +68,10 @@ export function SettingsPage({ accounts, categories, people, paymentMethods }: S
 
       <div className="min-w-0">
         {activeTab === "accounts" ? (
-          <AccountSettingsSection accounts={accounts} people={people} />
+          <div className="space-y-6">
+            <AccountSettingsSection accounts={accounts} people={people} />
+            <AnnualAccountBalanceCard groups={annualBalances} />
+          </div>
         ) : null}
         {activeTab === "categories" ? (
           <CategorySettingsSection categories={categories} />

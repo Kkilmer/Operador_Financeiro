@@ -38,10 +38,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         </section>
       ) : null}
 
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-950 px-5 py-6 shadow-panel sm:px-7 sm:py-7">
+      <section className="relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-6 text-white shadow-panel sm:px-7 sm:py-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/10 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-indigo-500/20 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -50,15 +50,19 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <div className="relative space-y-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">Home</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Resumo do mês
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
               Veja rapidamente saldo disponível, entradas, saídas, dinheiro guardado, parcelas do mês e os últimos lançamentos.
             </p>
           </div>
 
-          <MonthSelectorCards selectedMonth={summary.referenceMonth} selectedYear={params?.year} />
+          <MonthSelectorCards
+            selectedMonth={summary.referenceMonth}
+            selectedYear={params?.year}
+            tone="dark"
+          />
         </div>
       </section>
 
