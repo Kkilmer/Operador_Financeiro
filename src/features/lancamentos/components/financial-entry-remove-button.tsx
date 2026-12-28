@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom";
 
 import { removeFinancialEntryAction } from "@/features/lancamentos/actions/remove-financial-entry";
 import { CreateFinancialEntryActionState } from "@/features/lancamentos/types/financial-entry-form.types";
+import { cn } from "@/lib/utils/cn";
 
 type FinancialEntryRemoveButtonProps = {
   entryId: string;
@@ -15,6 +16,27 @@ const initialState: CreateFinancialEntryActionState = {
   success: false,
 };
 
+function RemoveIcon() {
+  return (
+    <svg
+      stroke="currentColor"
+      fill="none"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-4"
+    >
+      <polyline points="3 6 5 6 21 6" />
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    </svg>
+  );
+}
+
 function RemoveButtonLabel() {
   const { pending } = useFormStatus();
 
@@ -22,9 +44,14 @@ function RemoveButtonLabel() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-full border border-zinc-700 bg-zinc-950/60 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+      title="Remover"
+      aria-label="Remover lançamento"
+      className={cn(
+        "inline-flex size-9 items-center justify-center rounded-full border border-zinc-700 bg-zinc-950/60 text-rose-300 transition hover:border-rose-500/40 hover:bg-rose-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-60",
+        pending && "animate-pulse",
+      )}
     >
-      {pending ? "Removendo..." : "Remover"}
+      <RemoveIcon />
     </button>
   );
 }
