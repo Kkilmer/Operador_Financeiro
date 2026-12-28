@@ -65,40 +65,40 @@ export function EntryStatusCell({
     type === EntryType.EXPENSE && settlementStatus === SettlementStatus.PENDING;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span
-        title={status.label}
-        aria-label={`Status: ${status.label}`}
-        className={rowActionClass(status.tone, "sm")}
-      >
-        <StatusIcon icon={status.icon} />
-      </span>
-
-      {canMarkAsPaid ? (
-        <button
-          type="button"
-          disabled={pending}
-          title="Marcar como pago"
-          aria-label="Marcar como pago"
-          onClick={() =>
-            startTransition(async () => {
-              const result = await markFinancialEntryAsPaidAction(entryId);
-              setFeedback(result.message);
-
-              if (result.success) {
-                router.refresh();
-              }
-            })
-          }
-          className={rowActionClass("emerald", "sm")}
+    <div className="space-y-1">
+      <div className="flex flex-nowrap items-center gap-1.5">
+        <span
+          title={status.label}
+          aria-label={`Status: ${status.label}`}
+          className={rowActionClass(status.tone, "sm")}
         >
-          <MarkAsPaidIcon />
-        </button>
-      ) : null}
+          <StatusIcon icon={status.icon} />
+        </span>
 
-      {feedback ? (
-        <p className="w-full max-w-[220px] text-xs text-zinc-400">{feedback}</p>
-      ) : null}
+        {canMarkAsPaid ? (
+          <button
+            type="button"
+            disabled={pending}
+            title="Marcar como pago"
+            aria-label="Marcar como pago"
+            onClick={() =>
+              startTransition(async () => {
+                const result = await markFinancialEntryAsPaidAction(entryId);
+                setFeedback(result.message);
+
+                if (result.success) {
+                  router.refresh();
+                }
+              })
+            }
+            className={rowActionClass("emerald", "sm")}
+          >
+            <MarkAsPaidIcon />
+          </button>
+        ) : null}
+      </div>
+
+      {feedback ? <p className="max-w-[220px] text-xs text-zinc-400">{feedback}</p> : null}
     </div>
   );
 }

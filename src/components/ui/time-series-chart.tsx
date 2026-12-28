@@ -313,7 +313,7 @@ export function KonnixTimeSeriesChart({
                 y1={tick.y}
                 x2={PAD_LEFT + CHART_W}
                 y2={tick.y}
-                stroke="#3f3f46"
+                stroke="var(--ts-grid)"
                 strokeDasharray={tick.value === chart.yTicks[2]?.value ? "none" : "3 3"}
                 strokeWidth="1"
                 opacity="0.65"
@@ -381,7 +381,7 @@ export function KonnixTimeSeriesChart({
                     cx={coord.x}
                     cy={coord.y}
                     r={isHovered ? baseR + 2 : baseR}
-                    fill="#18181b"
+                    fill="var(--ts-tooltip-bg)"
                     stroke={item.color}
                     strokeWidth={isHovered ? 2.5 : 2}
                     className="timeseries-dot"

@@ -33,13 +33,18 @@ export const viewport: Viewport = {
   themeColor: "#0f172a",
 };
 
+const themeInitScript = `(function(){try{var t=window.localStorage.getItem('of-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <PwaRegister />
         <AppShell>{children}</AppShell>

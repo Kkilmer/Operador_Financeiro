@@ -12,6 +12,7 @@ import {
   type NavItemConfig,
 } from "@/components/layout/nav-items";
 import { BrandLogoMark } from "@/components/ui/brand-logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { logoutAction } from "@/features/auth/actions/logout";
 import { cn } from "@/lib/utils/cn";
 
@@ -258,7 +259,10 @@ export function RetractingSidebar({ userName, userRole }: RetractingSidebarProps
         ))}
       </div>
 
-      <div className="absolute bottom-12 left-0 right-0 border-t border-zinc-800 px-2 py-2">
+      <div className="absolute bottom-12 left-0 right-0 space-y-1 border-t border-zinc-800 px-2 py-2">
+        <div className={cn("flex", open ? "justify-start" : "justify-center")}>
+          <ThemeToggle showLabel={open} className="w-full" />
+        </div>
         <form action={logoutAction}>
           <motion.button
             layout

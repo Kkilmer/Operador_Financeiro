@@ -108,7 +108,7 @@ export function AdminUserRowActions({ userId, isActive }: AdminUserRowActionsPro
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-nowrap items-center gap-1.5">
         <Link
           href={`/admin/usuarios/${userId}/editar`}
           title="Editar"

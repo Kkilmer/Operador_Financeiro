@@ -123,8 +123,10 @@ export function StatusIcon({
 export function PendingStatusIcon(props: IconProps) {
   return (
     <ActionSvg {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <polyline points="12 7 12 12 15 14" />
+      <path d="M10.3 4.5a1 1 0 0 1 .94-.65h1.52a1 1 0 0 1 .94.65L18.4 16H5.6L10.3 4.5Z" />
+      <line x1="7.6" y1="11.2" x2="16.4" y2="11.2" />
+      <line x1="6.4" y1="13.7" x2="17.6" y2="13.7" />
+      <path d="M3.5 19.5h17l-1.5-3.5H5l-1.5 3.5Z" />
     </ActionSvg>
   );
 }

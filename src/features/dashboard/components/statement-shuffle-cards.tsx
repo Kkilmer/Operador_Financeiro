@@ -49,7 +49,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
       {cards.map((card) => (
         <article
           key={card.id}
-          className="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-800/40 p-5 text-slate-50 shadow-lg"
+          className="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-900 p-5 text-slate-50 shadow-lg"
         >
           <div>
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-indigo-300">
@@ -69,7 +69,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
               Lançamentos da fatura
             </p>
             {card.items.length === 0 ? (
-              <p className="rounded-xl border border-slate-700 bg-slate-900/60 px-3 py-2 text-xs text-slate-400">
+              <p className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs text-slate-300">
                 Nenhum lançamento detalhado.
               </p>
             ) : (
@@ -77,7 +77,7 @@ export function StatementShuffleCards({ cards }: StatementShuffleCardsProps) {
                 {card.items.slice(0, 3).map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs"
                   >
                     <span className="truncate text-slate-200">{item.description}</span>
                     <span className="shrink-0 font-medium text-indigo-300">

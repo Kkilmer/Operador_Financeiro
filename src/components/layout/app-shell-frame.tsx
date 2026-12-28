@@ -8,6 +8,7 @@ import { logoutAction } from "@/features/auth/actions/logout";
 import { BrandLogoMark } from "@/components/ui/brand-logo";
 import { FlipCalendar } from "@/components/ui/flip-calendar";
 import { OutlineCards } from "@/components/ui/outline-cards";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 type AppShellFrameProps = PropsWithChildren<{
   userName: string;
@@ -55,14 +56,17 @@ export function AppShellFrame({ children, userName, userRole }: AppShellFramePro
               Operador Financeiro
             </span>
           </div>
-          <button
-            type="button"
-            aria-label="Abrir menu"
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-zinc-700 text-zinc-300 transition hover:bg-zinc-800"
-          >
-            ☰
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label="Abrir menu"
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-zinc-700 text-zinc-300 transition hover:bg-zinc-800"
+            >
+              ☰
+            </button>
+          </div>
         </header>
 
         {isMobileMenuOpen ? (
@@ -79,14 +83,17 @@ export function AppShellFrame({ children, userName, userRole }: AppShellFramePro
                   <BrandMark />
                   <span className="text-sm font-semibold text-zinc-100">Operador Financeiro</span>
                 </div>
-                <button
-                  type="button"
-                  aria-label="Fechar menu"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-zinc-700 text-zinc-300 transition hover:bg-zinc-800"
-                >
-                  ✕
-                </button>
+                <div className="flex items-center gap-2">
+                  <ThemeToggle />
+                  <button
+                    type="button"
+                    aria-label="Fechar menu"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="inline-flex size-9 items-center justify-center rounded-full border border-zinc-700 text-zinc-300 transition hover:bg-zinc-800"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
               <SidebarNav
                 mobile

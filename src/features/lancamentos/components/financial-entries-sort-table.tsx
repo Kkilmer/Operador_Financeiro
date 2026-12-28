@@ -11,7 +11,6 @@ export type SortableEntryRow = {
   description: ReactNode;
   date: string;
   time: string;
-  person: string;
   account: string;
   category: string;
   type: ReactNode;
@@ -104,7 +103,6 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
               <th className="w-10 py-3 pl-3 pr-1 font-medium" aria-label="Ordenar linhas" />
               <th className="py-3 pr-4 font-medium">Descrição</th>
               <th className="py-3 pr-4 font-medium">Data/Hora</th>
-              <th className="py-3 pr-4 font-medium">Pessoa</th>
               <th className="py-3 pr-4 font-medium">Conta</th>
               <th className="py-3 pr-4 font-medium">Categoria</th>
               <th className="py-3 pr-4 font-medium">Tipo</th>
@@ -148,7 +146,6 @@ export function FinancialEntriesSortTable({ rows }: FinancialEntriesSortTablePro
                   <p className="font-medium text-zinc-200">{row.date}</p>
                   <p className="text-xs text-zinc-500">{row.time}</p>
                 </td>
-                <td className="py-4 pr-4 text-zinc-300">{row.person}</td>
                 <td className="py-4 pr-4 text-zinc-300">{row.account}</td>
                 <td className="py-4 pr-4 text-zinc-300">{row.category}</td>
                 <td className="py-4 pr-4">{row.type}</td>

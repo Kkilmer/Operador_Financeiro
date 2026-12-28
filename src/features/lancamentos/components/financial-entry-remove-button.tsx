@@ -41,7 +41,7 @@ export function FinancialEntryRemoveButton({
   return (
     <form
       action={formAction}
-      className="contents"
+      className="relative inline-flex shrink-0"
       onSubmit={(event) => {
         const confirmed = window.confirm(
           isInstallment
@@ -56,7 +56,11 @@ export function FinancialEntryRemoveButton({
     >
       <input type="hidden" name="id" value={entryId} />
       <RemoveButtonLabel />
-      {state.message ? <p className="w-full text-xs text-rose-300">{state.message}</p> : null}
+      {state.message ? (
+        <p className="absolute left-0 top-full z-10 mt-1 w-56 rounded-xl border border-rose-500/30 bg-zinc-900 px-3 py-2 text-xs text-rose-300 shadow-lg">
+          {state.message}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -183,7 +183,6 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
       ),
       date: formatEntryDate(entry.eventDate),
       time: formatEntryTime(entry.createdAt),
-      person: entry.person.name,
       account: entry.account.name,
       category: entry.category?.name ?? "Sem categoria",
       type: <Badge tone={presentation.tone}>{presentation.label}</Badge>,
@@ -195,7 +194,7 @@ export default async function FinancialEntriesPage({ searchParams }: FinancialEn
         />
       ),
       actions: (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap items-center gap-1.5">
           <Link
             href={`/lancamentos/${entry.id}/editar`}
             title="Editar"
