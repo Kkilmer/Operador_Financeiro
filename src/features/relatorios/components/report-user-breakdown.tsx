@@ -1,7 +1,9 @@
 import { SectionCard } from "@/components/ui/section-card";
 import {
   reportCell,
+  reportHeadCell,
   reportLabel,
+  reportNumericCell,
   reportRow,
   reportTable,
   reportTableBody,
@@ -26,12 +28,12 @@ export function ReportUserBreakdown({ rows }: { rows: ReportUserBreakdownRow[] }
         <table className={reportTable}>
           <thead>
             <tr className={reportTableHead}>
-              <th className={reportCell}>Usuário</th>
-              <th className={`${reportCell} text-right`}>Entradas</th>
-              <th className={`${reportCell} text-right`}>Saídas</th>
-              <th className={`${reportCell} text-right`}>Guardado</th>
-              <th className={`${reportCell} text-right`}>Resultado</th>
-              <th className="py-3.5 pl-4 text-right">Qtd.</th>
+              <th className={reportHeadCell}>Usuário</th>
+              <th className={reportNumericCell}>Entradas</th>
+              <th className={reportNumericCell}>Saídas</th>
+              <th className={reportNumericCell}>Guardado</th>
+              <th className={reportNumericCell}>Resultado</th>
+              <th className={reportNumericCell}>Qtd.</th>
             </tr>
           </thead>
           <tbody className={reportTableBody}>
@@ -39,21 +41,21 @@ export function ReportUserBreakdown({ rows }: { rows: ReportUserBreakdownRow[] }
               <tr key={row.userId} className={reportRow}>
                 <td className={reportCell}>
                   <p className={reportLabel}>{row.userName}</p>
-                  <p className="text-xs text-zinc-500">{row.userEmail}</p>
+                  <p className="mt-1 text-xs text-zinc-500">{row.userEmail}</p>
                 </td>
-                <td className={`${reportCell} text-right text-emerald-300 tabular-nums`}>
+                <td className={`${reportNumericCell} text-emerald-300 tabular-nums`}>
                   {formatCurrency(row.income)}
                 </td>
-                <td className={`${reportCell} text-right text-rose-300 tabular-nums`}>
+                <td className={`${reportNumericCell} text-rose-300 tabular-nums`}>
                   {formatCurrency(row.expense)}
                 </td>
-                <td className={`${reportCell} text-right text-sky-300 tabular-nums`}>
+                <td className={`${reportNumericCell} text-sky-300 tabular-nums`}>
                   {formatCurrency(row.saved)}
                 </td>
-                <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                <td className={`${reportNumericCell} font-semibold ${reportValue}`}>
                   {formatCurrency(row.netResult)}
                 </td>
-                <td className="py-3.5 pl-4 text-right text-zinc-400 tabular-nums">
+                <td className={`${reportNumericCell} text-zinc-400 tabular-nums`}>
                   {row.entryCount}
                 </td>
               </tr>

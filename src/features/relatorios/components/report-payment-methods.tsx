@@ -1,7 +1,10 @@
 import { SectionCard } from "@/components/ui/section-card";
 import {
   reportCell,
+  reportHeadCell,
   reportLabel,
+  reportNumericCell,
+  reportProgress,
   reportRow,
   reportTable,
   reportTableBody,
@@ -22,10 +25,10 @@ export function ReportPaymentMethods({ rows }: { rows: ReportPaymentMethodRow[] 
         <table className={reportTable}>
           <thead>
             <tr className={reportTableHead}>
-              <th className={reportCell}>Forma</th>
-              <th className={`${reportCell} text-right`}>Valor</th>
-              <th className={`${reportCell} text-right`}>Qtd.</th>
-              <th className="py-3.5 pl-4 text-right">Percentual</th>
+              <th className={reportHeadCell}>Forma</th>
+              <th className={reportNumericCell}>Valor</th>
+              <th className={reportNumericCell}>Qtd.</th>
+              <th className={reportNumericCell}>Percentual</th>
             </tr>
           </thead>
           <tbody className={reportTableBody}>
@@ -33,18 +36,18 @@ export function ReportPaymentMethods({ rows }: { rows: ReportPaymentMethodRow[] 
               <tr key={row.paymentMethod} className={reportRow}>
                 <td className={reportCell}>
                   <p className={reportLabel}>{row.label}</p>
-                  <div className="mt-2 h-1 w-full max-w-32 overflow-hidden rounded-full bg-zinc-800">
+                  <div className={reportProgress}>
                     <div
                       className="h-full rounded-full bg-sky-400/80"
                       style={{ width: `${Math.min(Math.max(row.percentage, 0), 100)}%` }}
                     />
                   </div>
                 </td>
-                <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                <td className={`${reportNumericCell} font-semibold ${reportValue}`}>
                   {formatCurrency(row.total)}
                 </td>
-                <td className={`${reportCell} text-right ${reportValue}`}>{row.count}</td>
-                <td className="py-3.5 pl-4 text-right text-zinc-300 tabular-nums">
+                <td className={`${reportNumericCell} ${reportValue}`}>{row.count}</td>
+                <td className={`${reportNumericCell} text-zinc-300 tabular-nums`}>
                   {row.percentage.toFixed(1)}%
                 </td>
               </tr>

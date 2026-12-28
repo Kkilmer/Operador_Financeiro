@@ -2,7 +2,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
 import {
   reportCell,
+  reportHeadCell,
   reportLabel,
+  reportNumericCell,
   reportRow,
   reportTable,
   reportTableBody,
@@ -56,12 +58,12 @@ export function ReportInstallments({ installments }: { installments: FinancialRe
           <table className={reportTable}>
             <thead>
               <tr className={reportTableHead}>
-                <th className={reportCell}>Compra</th>
-                <th className={reportCell}>Conta</th>
-                <th className={reportCell}>Categoria</th>
-                <th className={`${reportCell} text-right`}>Parcelas no período</th>
-                <th className={`${reportCell} text-right`}>Valor</th>
-                <th className="py-3.5 pl-4 text-right">Pendente</th>
+                <th className={reportHeadCell}>Compra</th>
+                <th className={reportHeadCell}>Conta</th>
+                <th className={reportHeadCell}>Categoria</th>
+                <th className={reportNumericCell}>Parcelas no período</th>
+                <th className={reportNumericCell}>Valor</th>
+                <th className={reportNumericCell}>Pendente</th>
               </tr>
             </thead>
             <tbody className={reportTableBody}>
@@ -70,13 +72,13 @@ export function ReportInstallments({ installments }: { installments: FinancialRe
                   <td className={`${reportCell} ${reportLabel}`}>{purchase.description}</td>
                   <td className={`${reportCell} ${reportValue}`}>{purchase.accountName}</td>
                   <td className={`${reportCell} ${reportValue}`}>{purchase.categoryName}</td>
-                  <td className={`${reportCell} text-right ${reportValue}`}>
+                  <td className={`${reportNumericCell} ${reportValue}`}>
                     {purchase.installmentsInPeriod}/{purchase.installmentCount}
                   </td>
-                  <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                  <td className={`${reportNumericCell} font-semibold ${reportValue}`}>
                     {formatCurrency(purchase.amountInPeriod)}
                   </td>
-                  <td className="py-3.5 pl-4 text-right text-amber-300 font-medium tabular-nums">
+                  <td className={`${reportNumericCell} font-medium text-amber-300 tabular-nums`}>
                     {formatCurrency(purchase.pendingAmount)}
                   </td>
                 </tr>

@@ -2,7 +2,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
 import {
   reportCell,
+  reportHeadCell,
   reportLabel,
+  reportNumericCell,
   reportRow,
   reportTable,
   reportTableBody,
@@ -29,21 +31,21 @@ export function ReportAccounts({ rows }: { rows: ReportAccountRow[] }) {
           <table className={reportTable}>
             <thead>
               <tr className={reportTableHead}>
-                <th className={reportCell}>Conta/Cartão</th>
+                <th className={reportHeadCell}>Conta/Cartão</th>
                 <th className={`${reportCell} text-right`}>Valor movimentado</th>
-                <th className={`${reportCell} text-right`}>Qtd.</th>
-                <th className="py-3.5 pl-4 text-right">Total em parcelas</th>
+                <th className={reportNumericCell}>Qtd.</th>
+                <th className={`${reportCell} text-right`}>Total em parcelas</th>
               </tr>
             </thead>
             <tbody className={reportTableBody}>
               {rows.map((row) => (
                 <tr key={row.id} className={reportRow}>
                   <td className={`${reportCell} ${reportLabel}`}>{row.label}</td>
-                  <td className={`${reportCell} text-right font-semibold ${reportValue}`}>
+                  <td className={`${reportNumericCell} font-semibold ${reportValue}`}>
                     {formatCurrency(row.total)}
                   </td>
-                  <td className={`${reportCell} text-right ${reportValue}`}>{row.count}</td>
-                  <td className="py-3.5 pl-4 text-right text-zinc-400 tabular-nums">
+                  <td className={`${reportNumericCell} ${reportValue}`}>{row.count}</td>
+                  <td className={`${reportNumericCell} text-zinc-400 tabular-nums`}>
                     {formatCurrency(row.installmentTotal)}
                   </td>
                 </tr>
