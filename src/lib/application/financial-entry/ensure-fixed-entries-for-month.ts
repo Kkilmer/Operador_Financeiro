@@ -5,6 +5,10 @@ import {
   SettlementStatus,
 } from "@prisma/client";
 
+import {
+  calculateCreditCardBillingDate,
+  isCreditCardPaymentMethod,
+} from "@/lib/application/financial-entry/credit-card-billing";
 import { requireCurrentUserId } from "@/lib/auth/session";
 import {
   getStrictFixedEntryKey,
@@ -52,6 +56,51 @@ function shiftDateToMonth(sourceDate: Date, targetMonthStart: Date) {
   );
 }
 
+function resolveRecurringDates(
+  template: {
+    eventDate: Date;
+    competenceDate: Date;
+    paymentMethod: Parameters<typeof isCreditCardPaymentMethod>[0];
+    account?: {
+      closingDay: number | null;
+      dueDay: number | null;
+    } | null;
+  },
+  targetInvoiceStart: Date,
+) {
+  if (
+    isCreditCardPaymentMethod(template.paymentMethod) &&
+    template.account?.closingDay != null &&
+    template.account?.dueDay != null
+  ) {
+    const rawOffset =
+      (template.competenceDate.getFullYear() - template.eventDate.getFullYear()) * 12 +
+      (template.competenceDate.getMonth() - template.eventDate.getMonth());
+    const clampedOffset = Math.min(Math.max(rawOffset, 0), 2);
+    const eventMonthTarget = new Date(
+      targetInvoiceStart.getFullYear(),
+      targetInvoiceStart.getMonth() - clampedOffset,
+      1,
+    );
+    const eventDate = shiftDateToMonth(template.eventDate, eventMonthTarget);
+    const billing = calculateCreditCardBillingDate({
+      purchaseDate: eventDate,
+      closingDay: template.account.closingDay,
+      dueDay: template.account.dueDay,
+    });
+
+    return {
+      eventDate,
+      competenceDate: billing.competenceDate,
+    };
+  }
+
+  return {
+    eventDate: shiftDateToMonth(template.eventDate, targetInvoiceStart),
+    competenceDate: targetInvoiceStart,
+  };
+}
+
 export async function ensureFixedEntriesForMonth(referenceMonth?: string) {
   const userId = await requireCurrentUserId();
   const { start, end, previousStart, previousEnd } = getMonthBounds(referenceMonth);
@@ -78,6 +127,12 @@ export async function ensureFixedEntriesForMonth(referenceMonth?: string) {
       categoryId: true,
       paymentMethod: true,
       notes: true,
+      account: {
+        select: {
+          closingDay: true,
+          dueDay: true,
+        },
+      },
     },
   });
 
@@ -146,10 +201,11 @@ export async function ensureFixedEntriesForMonth(referenceMonth?: string) {
   }
 
   for (const template of previousMonthFixedEntries) {
+    const { eventDate, competenceDate } = resolveRecurringDates(template, start);
     const strictKey = getStrictFixedEntryKey({
       ...template,
       type: EntryType.EXPENSE,
-      competenceDate: start,
+      competenceDate,
     });
 
     if (targetStrictKeys.has(strictKey)) {
@@ -159,19 +215,57 @@ export async function ensureFixedEntriesForMonth(referenceMonth?: string) {
     const structuralKey = getStructuralFixedEntryKey({
       ...template,
       type: EntryType.EXPENSE,
-      competenceDate: start,
+      competenceDate,
     });
 
     if ((targetStructuralCounts.get(structuralKey) ?? 0) === 1) {
       continue;
     }
 
+    if (competenceDate.getTime() !== start.getTime()) {
+      const monthEnd = new Date(competenceDate.getFullYear(), competenceDate.getMonth() + 1, 1);
+      const existingInBillingMonth = await prisma.financialEntry.findMany({
+        where: {
+          userId,
+          type: EntryType.EXPENSE,
+          frequencyProfile: EntryFrequencyProfile.FIXED,
+          isInstallment: false,
+          accountId: template.accountId,
+          personId: template.personId,
+          competenceDate: {
+            gte: competenceDate,
+            lt: monthEnd,
+          },
+        },
+        select: {
+          description: true,
+          personId: true,
+          accountId: true,
+          categoryId: true,
+          paymentMethod: true,
+          type: true,
+          competenceDate: true,
+        },
+      });
+      const alreadyExists = existingInBillingMonth.some(
+        (entry) =>
+          getStrictFixedEntryKey(entry) === strictKey ||
+          getStructuralFixedEntryKey(entry) === structuralKey,
+      );
+
+      if (alreadyExists) {
+        targetStrictKeys.add(strictKey);
+        targetStructuralCounts.set(structuralKey, 1);
+        continue;
+      }
+    }
+
     await prisma.financialEntry.create({
       data: {
         description: template.description,
         amount: template.amount,
-        eventDate: shiftDateToMonth(template.eventDate, start),
-        competenceDate: start,
+        eventDate,
+        competenceDate,
         type: EntryType.EXPENSE,
         userId,
         personId: template.personId,

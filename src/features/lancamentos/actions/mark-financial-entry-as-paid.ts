@@ -63,22 +63,24 @@ export async function markFinancialEntryAsPaidAction(
   }
 
   try {
-    await prisma.financialEntry.update({
-      where: { id: financialEntryId },
-      data: {
-        settlementStatus: SettlementStatus.SETTLED,
-        origin: entry.origin === EntryOrigin.RECURRING_GENERATED ? EntryOrigin.MANUAL : entry.origin,
-      },
-    });
-
-    if (entry.installment?.id) {
-      await prisma.installment.update({
-        where: { id: entry.installment.id },
+    await prisma.$transaction(async (tx) => {
+      await tx.financialEntry.update({
+        where: { id: financialEntryId },
         data: {
-          status: InstallmentStatus.SETTLED,
+          settlementStatus: SettlementStatus.SETTLED,
+          origin: entry.origin === EntryOrigin.RECURRING_GENERATED ? EntryOrigin.MANUAL : entry.origin,
         },
       });
-    }
+
+      if (entry.installment?.id) {
+        await tx.installment.update({
+          where: { id: entry.installment.id },
+          data: {
+            status: InstallmentStatus.SETTLED,
+          },
+        });
+      }
+    });
   } catch (error) {
     logServerError("entries.mark-as-paid", error, { financialEntryId });
     return errorResult(
@@ -90,6 +92,7 @@ export async function markFinancialEntryAsPaidAction(
   revalidatePath("/lancamentos");
   revalidatePath("/dashboard");
   revalidatePath("/parcelas");
+  revalidatePath("/relatorios");
 
   return successResult("Pronto! O lançamento foi marcado como pago.");
 }

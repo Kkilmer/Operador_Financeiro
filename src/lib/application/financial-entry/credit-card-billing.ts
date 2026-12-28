@@ -42,6 +42,20 @@ export function requireCreditCardBillingConfig(account: { closingDay: number | n
   };
 }
 
+export function calculateInvoiceDueDate(competenceDate: Date, dueDay: number | null) {
+  if (dueDay == null) {
+    return null;
+  }
+
+  assertValidBillingDay(dueDay, "Dia de vencimento");
+
+  return new Date(
+    competenceDate.getFullYear(),
+    competenceDate.getMonth(),
+    Math.min(dueDay, lastDayOfMonth(competenceDate.getFullYear(), competenceDate.getMonth())),
+  );
+}
+
 export function calculateCreditCardBillingDate({
   purchaseDate,
   closingDay,
@@ -67,11 +81,7 @@ export function calculateCreditCardBillingDate({
     purchaseMonth + monthsToFirstInvoice + installmentOffset,
     1,
   );
-  const dueDate = new Date(
-    competenceDate.getFullYear(),
-    competenceDate.getMonth(),
-    Math.min(dueDay, lastDayOfMonth(competenceDate.getFullYear(), competenceDate.getMonth())),
-  );
+  const dueDate = calculateInvoiceDueDate(competenceDate, dueDay)!;
 
   return {
     billingMonth: formatBillingMonth(competenceDate),

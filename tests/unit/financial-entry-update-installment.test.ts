@@ -440,4 +440,56 @@ describe("updateFinancialEntryUseCase for installments", () => {
     expect(finalNumberUpdates.at(1)).toEqual({ id: "installment-4", number: 6 });
     expect(finalNumberUpdates.at(-1)).toEqual({ id: "installment-10", number: 12 });
   });
+
+  it("persiste accountId e personId ao trocar cartão/titular de uma parcela", async () => {
+    findAccount.mockResolvedValueOnce({
+      id: "card-mlivre",
+      isActive: true,
+      type: AccountType.CREDIT_CARD,
+      closingDay: 30,
+      dueDay: 2,
+    });
+    const { updateFinancialEntryUseCase } = await import(
+      "@/lib/application/financial-entry/update-financial-entry.use-case"
+    );
+
+    await updateFinancialEntryUseCase({
+      id: "entry-4",
+      description: "Parcela movida de cartão",
+      amount: 100,
+      eventDate: "2026-05-30",
+      type: EntryType.EXPENSE,
+      personId: "person-2",
+      accountId: "card-mlivre",
+      categoryId: "category-1",
+      paymentMethod: PaymentMethod.CREDIT_INSTALLMENT,
+      notes: "",
+      settlementStatus: SettlementStatus.PENDING,
+      frequencyProfile: EntryFrequencyProfile.VARIABLE,
+      isInstallment: false,
+      installmentCount: 0,
+      isInstallmentEntry: true,
+      adjustInstallmentPurchase: false,
+    });
+
+    expect(txEntryUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: "entry-4" },
+        data: expect.objectContaining({
+          personId: "person-2",
+          accountId: "card-mlivre",
+          competenceDate: new Date(2026, 8, 1),
+        }),
+      }),
+    );
+    expect(txInstallmentUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { financialEntryId: "entry-4" },
+        data: expect.objectContaining({
+          competenceDate: new Date(2026, 8, 1),
+          dueDate: new Date(2026, 8, 2),
+        }),
+      }),
+    );
+  });
 });

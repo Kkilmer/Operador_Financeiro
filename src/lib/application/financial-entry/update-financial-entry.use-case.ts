@@ -149,6 +149,8 @@ export async function updateFinancialEntryUseCase(input: UpdateFinancialEntryInp
           amount: input.amount,
           eventDate,
           competenceDate,
+          personId: input.personId,
+          accountId: input.accountId,
           settlementStatus,
           notes: input.notes || null,
           categoryId: input.categoryId,

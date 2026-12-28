@@ -1,5 +1,6 @@
 import { EntryFrequencyProfile, EntryType, PaymentMethod, Prisma, SettlementStatus } from "@prisma/client";
 
+import { calculateInvoiceDueDate } from "@/lib/application/financial-entry/credit-card-billing";
 import { ensureFixedEntriesForMonth } from "@/lib/application/financial-entry/ensure-fixed-entries-for-month";
 import { requireCurrentUserId } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma/client";
@@ -65,18 +66,6 @@ function formatEntryDate(date: Date) {
     month: "2-digit",
     year: "numeric",
   }).format(date);
-}
-
-function getInvoiceDueDate(competenceDate: Date, dueDay: number | null) {
-  if (!dueDay) {
-    return null;
-  }
-
-  return new Date(
-    competenceDate.getFullYear(),
-    competenceDate.getMonth(),
-    Math.min(dueDay, new Date(competenceDate.getFullYear(), competenceDate.getMonth() + 1, 0).getDate()),
-  );
 }
 
 export async function getDashboardSummary(referenceMonth?: string, requestedYear?: string): Promise<DashboardSummary> {
@@ -426,7 +415,7 @@ export async function getDashboardSummary(referenceMonth?: string, requestedYear
       cardId: entry.account.id,
       cardName: entry.account.name,
       competenceDate: entry.competenceDate,
-      dueDate: entry.installment?.dueDate ?? getInvoiceDueDate(entry.competenceDate, entry.account.dueDay),
+      dueDate: entry.installment?.dueDate ?? calculateInvoiceDueDate(entry.competenceDate, entry.account.dueDay),
       amount: Number(entry.amount),
       installment: entry.installment
         ? {

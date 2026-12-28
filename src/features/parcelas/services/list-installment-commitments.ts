@@ -136,9 +136,9 @@ export async function listInstallmentCommitments(filters: InstallmentCommitmentF
       id: installment.id,
       financialEntryId: installment.financialEntryId,
       description: installment.financialEntry.description || installment.installmentPurchase.description,
-      personId: installment.installmentPurchase.person.id,
-      personName: installment.installmentPurchase.person.name,
-      accountName: installment.installmentPurchase.account.name,
+      personId: installment.financialEntry.person.id ?? installment.installmentPurchase.person.id,
+      personName: installment.financialEntry.person.name ?? installment.installmentPurchase.person.name,
+      accountName: installment.financialEntry.account.name ?? installment.installmentPurchase.account.name,
       categoryName:
         installment.financialEntry.category?.name ??
         installment.installmentPurchase.category.name ??

@@ -1,5 +1,7 @@
 import { EntryType, PaymentMethod, SettlementStatus } from "@prisma/client";
 
+import { isCreditCardPaymentMethod } from "@/lib/application/financial-entry/credit-card-billing";
+
 type CashSummaryEntry = {
   type: EntryType;
   amount: number;
@@ -41,10 +43,6 @@ type AvailableCashBreakdownGroup = {
   saved: number;
   net: number;
 };
-
-function isCreditCardPaymentMethod(paymentMethod: PaymentMethod) {
-  return paymentMethod === PaymentMethod.CREDIT_SINGLE || paymentMethod === PaymentMethod.CREDIT_INSTALLMENT;
-}
 
 function formatDateLabel(date: Date) {
   return new Intl.DateTimeFormat("pt-BR", {
