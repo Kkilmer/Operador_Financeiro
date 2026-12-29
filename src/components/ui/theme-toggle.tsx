@@ -58,9 +58,11 @@ const themeOptions = [
 export function ThemeToggle({
   className,
   showLabel = false,
+  collapsed = false,
 }: {
   className?: string;
   showLabel?: boolean;
+  collapsed?: boolean;
 }) {
   const [theme, setTheme] = useState<AppTheme>("dark");
 
@@ -79,6 +81,26 @@ export function ThemeToggle({
     } catch {
       // Ignora ambientes sem storage disponível.
     }
+  }
+
+  if (collapsed) {
+    const nextTheme: AppTheme = theme === "dark" ? "light" : "dark";
+    const label = theme === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro";
+
+    return (
+      <button
+        type="button"
+        onClick={() => changeTheme(nextTheme)}
+        aria-label={label}
+        title={label}
+        className={cn(
+          "grid size-10 shrink-0 place-content-center rounded-md border border-zinc-800 bg-zinc-900/70 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+          className,
+        )}
+      >
+        {theme === "dark" ? <MoonIcon /> : <SunIcon />}
+      </button>
+    );
   }
 
   return (

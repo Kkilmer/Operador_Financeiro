@@ -241,7 +241,7 @@ export function RetractingSidebar({ userName, userRole }: RetractingSidebarProps
 
       <div className="absolute bottom-12 left-0 right-0 space-y-1 border-t border-zinc-800 px-2 py-2">
         <div className={cn("flex", open ? "justify-start" : "justify-center")}>
-          <ThemeToggle showLabel={open} className="w-full" />
+          <ThemeToggle showLabel={open} collapsed={!open} className={open ? "w-full" : undefined} />
         </div>
         <form action={logoutAction}>
           <motion.button
