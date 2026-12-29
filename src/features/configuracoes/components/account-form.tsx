@@ -3,6 +3,7 @@
 import { AccountType } from "@prisma/client";
 import { useActionState, useEffect } from "react";
 
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { createAccountAction } from "@/features/configuracoes/actions/create-account";
 import { updateAccountAction } from "@/features/configuracoes/actions/update-account";
 import {
@@ -137,38 +138,36 @@ export function AccountForm({ people, initialValues, onCancel }: AccountFormProp
           <FieldError message={state.fieldErrors?.institutionName?.[0]} />
         </label>
 
-        <label className="space-y-2">
+        <div className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Titular</span>
-          <select
+          <StaggeredDropdown
             name="ownerPersonId"
+            ariaLabel="Titular"
             defaultValue={initialValues?.ownerPersonId ?? ""}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
-          >
-            <option value="">Selecione</option>
-            {people.map((person) => (
-              <option key={person.id} value={person.id}>
-                {person.name}
-              </option>
-            ))}
-          </select>
+            placeholder="Selecione"
+            compact
+            options={[
+              { value: "", label: "Selecione" },
+              ...people.map((person) => ({ value: person.id, label: person.name })),
+            ]}
+          />
           <FieldError message={state.fieldErrors?.ownerPersonId?.[0]} />
-        </label>
+        </div>
 
-        <label className="space-y-2">
+        <div className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Tipo</span>
-          <select
+          <StaggeredDropdown
             name="type"
+            ariaLabel="Tipo"
             defaultValue={initialValues?.type ?? AccountType.CHECKING}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
-          >
-            {Object.values(AccountType).map((type) => (
-              <option key={type} value={type}>
-                {accountTypeLabel(type)}
-              </option>
-            ))}
-          </select>
+            compact
+            options={Object.values(AccountType).map((type) => ({
+              value: type,
+              label: accountTypeLabel(type),
+            }))}
+          />
           <FieldError message={state.fieldErrors?.type?.[0]} />
-        </label>
+        </div>
 
         <label className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Saldo inicial</span>

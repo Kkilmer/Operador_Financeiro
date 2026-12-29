@@ -6,6 +6,10 @@ import {
 } from "@prisma/client";
 import Link from "next/link";
 
+import {
+  StaggeredDropdown,
+  type StaggeredDropdownOption,
+} from "@/components/ui/staggered-dropdown";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 import { FinancialEntryListFilters } from "@/features/lancamentos/services/list-financial-entries";
 import { getPaymentMethodLabel } from "@/features/lancamentos/utils/financial-entry-presentations";
@@ -28,31 +32,31 @@ type FinancialEntryFiltersProps = {
   paymentMethods: PaymentMethodFilterOption[];
 };
 
-function SelectField({
+function DropdownField({
   label,
   name,
   defaultValue,
-  children,
+  options,
 }: {
   label: string;
   name: string;
   defaultValue?: string;
-  children: React.ReactNode;
+  options: StaggeredDropdownOption[];
 }) {
   return (
-    <label className="flex min-w-0 flex-1 flex-col gap-1 basis-36 sm:flex-none">
+    <div className="flex min-w-0 flex-1 flex-col gap-1 basis-36 sm:flex-none">
       <span className="px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
         {label}
       </span>
-      <select
+      <StaggeredDropdown
         name={name}
-        aria-label={label}
+        ariaLabel={label}
         defaultValue={defaultValue ?? ""}
-        className="h-9 w-full min-w-0 rounded-xl border border-zinc-800 bg-zinc-950/70 px-3 text-xs font-medium text-zinc-200 outline-none transition hover:border-zinc-700 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
-      >
-        {children}
-      </select>
-    </label>
+        options={options}
+        placeholder="Todos"
+        compact
+      />
+    </div>
   );
 }
 
@@ -72,34 +76,41 @@ export function FinancialEntryFilters({
       <input type="hidden" name="month" value={selectedMonth} />
 
       <div className="flex flex-wrap items-end gap-2">
-        <SelectField
+        <DropdownField
           label="Status"
           name="entryStatus"
           defaultValue={filters.settlementStatus}
-        >
-          <option value="">Todos</option>
-          <option value={SettlementStatus.SETTLED}>Pago/Recebido</option>
-          <option value={SettlementStatus.PENDING}>Pendente</option>
-        </SelectField>
+          options={[
+            { value: "", label: "Todos" },
+            { value: SettlementStatus.SETTLED, label: "Pago/Recebido" },
+            { value: SettlementStatus.PENDING, label: "Pendente" },
+          ]}
+        />
 
-        <SelectField label="Tipo" name="type" defaultValue={filters.type}>
-          <option value="">Todos</option>
-          <option value={EntryType.INCOME}>Entrada</option>
-          <option value={EntryType.EXPENSE}>Saída</option>
-          <option value={EntryType.SAVED}>Guardado/Poupança</option>
-        </SelectField>
+        <DropdownField
+          label="Tipo"
+          name="type"
+          defaultValue={filters.type}
+          options={[
+            { value: "", label: "Todos" },
+            { value: EntryType.INCOME, label: "Entrada" },
+            { value: EntryType.EXPENSE, label: "Saída" },
+            { value: EntryType.SAVED, label: "Guardado/Poupança" },
+          ]}
+        />
 
-        <SelectField
+        <DropdownField
           label="Recorrência"
           name="recurrence"
           defaultValue={filters.recurrence}
-        >
-          <option value="">Todos</option>
-          <option value={EntryFrequencyProfile.FIXED}>Fixos</option>
-          <option value={EntryFrequencyProfile.VARIABLE}>Variáveis/Pontuais</option>
-        </SelectField>
+          options={[
+            { value: "", label: "Todos" },
+            { value: EntryFrequencyProfile.FIXED, label: "Fixos" },
+            { value: EntryFrequencyProfile.VARIABLE, label: "Variáveis/Pontuais" },
+          ]}
+        />
 
-        <SelectField
+        <DropdownField
           label="Parcelamento"
           name="installment"
           defaultValue={
@@ -109,51 +120,55 @@ export function FinancialEntryFilters({
                 : "nao-parcelados"
               : ""
           }
-        >
-          <option value="">Todos</option>
-          <option value="parcelados">Parcelados</option>
-          <option value="nao-parcelados">Não parcelados</option>
-        </SelectField>
+          options={[
+            { value: "", label: "Todos" },
+            { value: "parcelados", label: "Parcelados" },
+            { value: "nao-parcelados", label: "Não parcelados" },
+          ]}
+        />
 
-        <SelectField label="Conta/Cartão" name="accountId" defaultValue={filters.accountId}>
-          <option value="">Todos</option>
-          {accounts.map((account) => (
-            <option key={account.id} value={account.id}>
-              {account.label}
-            </option>
-          ))}
-        </SelectField>
+        <DropdownField
+          label="Conta/Cartão"
+          name="accountId"
+          defaultValue={filters.accountId}
+          options={[
+            { value: "", label: "Todos" },
+            ...accounts.map((account) => ({ value: account.id, label: account.label })),
+          ]}
+        />
 
-        <SelectField
+        <DropdownField
           label="Pagamento"
           name="paymentMethod"
           defaultValue={filters.paymentMethod}
-        >
-          <option value="">Todos</option>
-          {paymentMethods.map((paymentMethod) => (
-            <option key={paymentMethod.id} value={paymentMethod.paymentMethod}>
-              {paymentMethod.label || getPaymentMethodLabel(paymentMethod.paymentMethod)}
-            </option>
-          ))}
-        </SelectField>
+          options={[
+            { value: "", label: "Todos" },
+            ...paymentMethods.map((paymentMethod) => ({
+              value: paymentMethod.paymentMethod,
+              label: paymentMethod.label || getPaymentMethodLabel(paymentMethod.paymentMethod),
+            })),
+          ]}
+        />
 
-        <SelectField label="Categoria" name="categoryId" defaultValue={filters.categoryId}>
-          <option value="">Todos</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.label}
-            </option>
-          ))}
-        </SelectField>
+        <DropdownField
+          label="Categoria"
+          name="categoryId"
+          defaultValue={filters.categoryId}
+          options={[
+            { value: "", label: "Todos" },
+            ...categories.map((category) => ({ value: category.id, label: category.label })),
+          ]}
+        />
 
-        <SelectField label="Pessoa" name="personId" defaultValue={filters.personId}>
-          <option value="">Todos</option>
-          {people.map((person) => (
-            <option key={person.id} value={person.id}>
-              {person.label}
-            </option>
-          ))}
-        </SelectField>
+        <DropdownField
+          label="Pessoa"
+          name="personId"
+          defaultValue={filters.personId}
+          options={[
+            { value: "", label: "Todos" },
+            ...people.map((person) => ({ value: person.id, label: person.label })),
+          ]}
+        />
 
         <div className="ml-auto flex items-center gap-2 pt-4">
           <SubmitButton

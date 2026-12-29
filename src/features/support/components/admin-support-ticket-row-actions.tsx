@@ -8,6 +8,7 @@ import {
   updateSupportTicketAction,
 } from "@/features/support/actions/update-support-ticket";
 import { supportTicketStatusOptions } from "@/features/support/constants";
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 
 const initialState: UpdateSupportTicketState = {
@@ -38,17 +39,16 @@ export function AdminSupportTicketRowActions({
     <form action={formAction} className="space-y-3">
       <input type="hidden" name="ticketId" value={ticketId} />
 
-      <select
+      <StaggeredDropdown
         name="status"
+        ariaLabel="Status da solicitação"
         defaultValue={status}
-        className="min-h-11 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-700"
-      >
-        {supportTicketStatusOptions.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+        compact
+        options={supportTicketStatusOptions.map((option) => ({
+          value: option.value,
+          label: option.label,
+        }))}
+      />
 
       <textarea
         name="adminResponse"

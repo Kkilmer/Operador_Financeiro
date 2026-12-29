@@ -3,6 +3,7 @@ import { EntryType, SettlementStatus } from "@prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SectionCard } from "@/components/ui/section-card";
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { EntryStatusCell } from "@/features/lancamentos/components/entry-status-cell";
 import { listInstallmentCommitments } from "@/features/parcelas/services/list-installment-commitments";
 import { requireCurrentUserId } from "@/lib/auth/session";
@@ -63,34 +64,35 @@ export default async function InstallmentsPage({ searchParams }: InstallmentsPag
             />
           </label>
 
-          <label className="flex min-w-0 flex-col gap-2 text-sm">
+          <div className="flex min-w-0 flex-col gap-2 text-sm">
             <span className="font-medium text-slate-600">Pessoa</span>
-            <select
+            <StaggeredDropdown
               name="personId"
+              ariaLabel="Pessoa"
               defaultValue={commitments.filters.personId}
-              className="min-h-11 w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700"
-            >
-              <option value="">Todas</option>
-              {people.map((person) => (
-                <option key={person.id} value={person.id}>
-                  {person.name}
-                </option>
-              ))}
-            </select>
-          </label>
+              placeholder="Todas"
+              buttonClassName="min-h-11 rounded-full"
+              options={[
+                { value: "", label: "Todas" },
+                ...people.map((person) => ({ value: person.id, label: person.name })),
+              ]}
+            />
+          </div>
 
-          <label className="flex min-w-0 flex-col gap-2 text-sm">
+          <div className="flex min-w-0 flex-col gap-2 text-sm">
             <span className="font-medium text-slate-600">Status</span>
-            <select
+            <StaggeredDropdown
               name="status"
+              ariaLabel="Status"
               defaultValue={commitments.filters.status}
-              className="min-h-11 w-full min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700"
-            >
-              <option value="all">Todos</option>
-              <option value="pending">Pendentes</option>
-              <option value="paid">Pagos</option>
-            </select>
-          </label>
+              buttonClassName="min-h-11 rounded-full"
+              options={[
+                { value: "all", label: "Todos" },
+                { value: "pending", label: "Pendentes" },
+                { value: "paid", label: "Pagos" },
+              ]}
+            />
+          </div>
 
           <div className="flex items-end">
             <button

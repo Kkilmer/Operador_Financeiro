@@ -6,6 +6,7 @@ import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { ChipTabs } from "@/components/ui/chip-tabs";
 import { MorphSteppedProgress } from "@/components/ui/morph-stepped-progress";
 import { SliderToggle } from "@/components/ui/slider-toggle";
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { createFinancialEntryAction } from "@/features/lancamentos/actions/create-financial-entry";
 import { CreateFinancialEntryActionState } from "@/features/lancamentos/types/financial-entry-form.types";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -297,49 +298,45 @@ export function FinancialEntryForm({
         </Field>
 
         <Field>
-        <label className="block min-w-0 space-y-2">
+        <div className="block min-w-0 space-y-2">
           <span className="text-sm font-medium text-slate-700">Quem fez?</span>
-          <select
+          <StaggeredDropdown
             name="personId"
-            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-            onChange={(e) => setProgress((p) => ({ ...p, person: e.target.value.length > 0 }))}
-          >
-            <option value="">Selecione</option>
-            {people.map((person) => (
-              <option key={person.id} value={person.id}>
-                {person.label}
-              </option>
-            ))}
-          </select>
+            ariaLabel="Quem fez?"
+            placeholder="Selecione"
+            options={[
+              { value: "", label: "Selecione" },
+              ...people.map((person) => ({ value: person.id, label: person.label })),
+            ]}
+            onChange={(val) => setProgress((p) => ({ ...p, person: val.length > 0 }))}
+          />
           <ErrorText message={state.fieldErrors?.personId?.[0]} />
-        </label>
+        </div>
         </Field>
 
         <Field>
-        <label className="block min-w-0 space-y-2">
+        <div className="block min-w-0 space-y-2">
           <span className="text-sm font-medium text-slate-700">
             {isSaved ? "De onde saiu esse dinheiro?" : "De onde saiu ou entrou o dinheiro?"}
           </span>
-          <select
+          <StaggeredDropdown
             name="accountId"
-            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-            onChange={(e) => setProgress((p) => ({ ...p, account: e.target.value.length > 0 }))}
-          >
-            <option value="">Selecione</option>
-            {accounts.map((account) => (
-              <option key={account.id} value={account.id}>
-                {account.label}
-              </option>
-            ))}
-          </select>
+            ariaLabel={isSaved ? "De onde saiu esse dinheiro?" : "De onde saiu ou entrou o dinheiro?"}
+            placeholder="Selecione"
+            options={[
+              { value: "", label: "Selecione" },
+              ...accounts.map((account) => ({ value: account.id, label: account.label })),
+            ]}
+            onChange={(val) => setProgress((p) => ({ ...p, account: val.length > 0 }))}
+          />
           <ErrorText message={state.fieldErrors?.accountId?.[0]} />
-        </label>
+        </div>
         </Field>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field>
-        <label className="block min-w-0 space-y-2">
+        <div className="block min-w-0 space-y-2">
           <span className="text-sm font-medium text-slate-700">
             {isIncome
               ? "Categoria da entrada"
@@ -347,19 +344,23 @@ export function FinancialEntryForm({
                 ? "Onde você guardou esse dinheiro?"
                 : "Categoria da saída"}
           </span>
-          <select
+          <StaggeredDropdown
             name="categoryId"
+            ariaLabel={
+              isIncome
+                ? "Categoria da entrada"
+                : isSaved
+                  ? "Onde você guardou esse dinheiro?"
+                  : "Categoria da saída"
+            }
+            placeholder="Selecione"
             value={selectedCategoryId}
-            onChange={(event) => setSelectedCategoryId(event.target.value)}
-            className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-          >
-            <option value="">Selecione</option>
-            {visibleCategories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.label}
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedCategoryId}
+            options={[
+              { value: "", label: "Selecione" },
+              ...visibleCategories.map((category) => ({ value: category.id, label: category.label })),
+            ]}
+          />
           <p className="text-xs text-slate-500">
             {isIncome
               ? "Escolha a categoria que melhor representa essa entrada."
@@ -368,7 +369,7 @@ export function FinancialEntryForm({
                 : "Escolha a categoria que melhor representa esse gasto."}
           </p>
           <ErrorText message={state.fieldErrors?.categoryId?.[0]} />
-        </label>
+        </div>
         </Field>
 
         {!isExpense ? <div className="hidden md:block" aria-hidden="true" /> : null}
@@ -380,12 +381,13 @@ export function FinancialEntryForm({
           className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
         >
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Como você pagou?</span>
-              <select
+              <StaggeredDropdown
+                ariaLabel="Como você pagou?"
                 value={selectedPaymentMethod}
-                onChange={(event) => {
-                  const method = event.target.value as PaymentMethod;
+                onChange={(val) => {
+                  const method = val as PaymentMethod;
                   setSelectedPaymentMethod(method);
                   if (
                     method === PaymentMethod.PIX ||
@@ -395,16 +397,13 @@ export function FinancialEntryForm({
                     setSelectedSettlementStatus(SettlementStatus.SETTLED);
                   }
                 }}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-              >
-                {paymentMethods.map((paymentMethodOption) => (
-                  <option key={paymentMethodOption.id} value={paymentMethodOption.paymentMethod}>
-                    {paymentMethodOption.label}
-                  </option>
-                ))}
-              </select>
+                options={paymentMethods.map((paymentMethodOption) => ({
+                  value: paymentMethodOption.paymentMethod,
+                  label: paymentMethodOption.label,
+                }))}
+              />
               <ErrorText message={state.fieldErrors?.paymentMethod?.[0]} />
-            </label>
+            </div>
           </Field>
 
           <Field>

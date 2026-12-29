@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Children, isValidElement, useState } from "react";
+
+import { StaggeredDropdown, type StaggeredDropdownOption } from "@/components/ui/staggered-dropdown";
 
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
 import {
@@ -50,6 +52,24 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
+function extractOptionsFromChildren(children: React.ReactNode): StaggeredDropdownOption[] {
+  const result: StaggeredDropdownOption[] = [];
+  Children.forEach(children, (child) => {
+    if (!isValidElement<{ value?: string | number; children?: React.ReactNode }>(child)) {
+      return;
+    }
+    if (child.type === "option") {
+      result.push({
+        value: String(child.props.value ?? ""),
+        label: String(child.props.children ?? ""),
+      });
+    } else if (child.props.children) {
+      result.push(...extractOptionsFromChildren(child.props.children));
+    }
+  });
+  return result;
+}
+
 function Select({
   name,
   value,
@@ -63,16 +83,21 @@ function Select({
   onChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
   children: React.ReactNode;
 }) {
+  const options = extractOptionsFromChildren(children);
   return (
-    <select
+    <StaggeredDropdown
       name={name}
+      ariaLabel={name}
       value={value}
       defaultValue={defaultValue}
-      onChange={onChange}
-      className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 text-sm text-zinc-200 outline-none transition hover:border-zinc-700 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
-    >
-      {children}
-    </select>
+      options={options}
+      buttonClassName="h-11 rounded-xl"
+      onChange={(nextValue) => {
+        if (onChange) {
+          onChange({ target: { value: nextValue, name } } as React.ChangeEvent<HTMLSelectElement>);
+        }
+      }}
+    />
   );
 }
 

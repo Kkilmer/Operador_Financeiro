@@ -11,6 +11,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 
 import { ChipTabs } from "@/components/ui/chip-tabs";
 import { SliderToggle } from "@/components/ui/slider-toggle";
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { cn } from "@/lib/utils/cn";
 import { updateFinancialEntryAction } from "@/features/lancamentos/actions/update-financial-entry";
 import { SubmitButton } from "@/features/lancamentos/components/submit-button";
@@ -425,49 +426,39 @@ export function FinancialEntryEditForm({
         </Field>
 
         <Field>
-          <label className="block min-w-0 space-y-2">
+          <div className="block min-w-0 space-y-2">
             <span className="text-sm font-medium text-slate-700">Quem fez?</span>
-            <select
+            <StaggeredDropdown
               name="personId"
+              ariaLabel="Quem fez?"
               defaultValue={initialValues.personId}
               disabled={isInstallmentEntry}
-              className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 disabled:bg-slate-50"
-            >
-              {people.map((person) => (
-                <option key={person.id} value={person.id}>
-                  {person.label}
-                </option>
-              ))}
-            </select>
+              options={people.map((person) => ({ value: person.id, label: person.label }))}
+            />
             <ErrorText message={state.fieldErrors?.personId?.[0]} />
-          </label>
+          </div>
         </Field>
 
         <Field>
-          <label className="block min-w-0 space-y-2">
+          <div className="block min-w-0 space-y-2">
             <span className="text-sm font-medium text-slate-700">
               {isSaved ? "De onde saiu esse dinheiro?" : "Conta ou cartão"}
             </span>
-            <select
+            <StaggeredDropdown
               name="accountId"
+              ariaLabel={isSaved ? "De onde saiu esse dinheiro?" : "Conta ou cartão"}
               defaultValue={initialValues.accountId}
               disabled={isInstallmentEntry}
-              className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 disabled:bg-slate-50"
-            >
-              {accounts.map((account) => (
-                <option key={account.id} value={account.id}>
-                  {account.label}
-                </option>
-              ))}
-            </select>
+              options={accounts.map((account) => ({ value: account.id, label: account.label }))}
+            />
             <ErrorText message={state.fieldErrors?.accountId?.[0]} />
-          </label>
+          </div>
         </Field>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field>
-          <label className="block min-w-0 space-y-2">
+          <div className="block min-w-0 space-y-2">
             <span className="text-sm font-medium text-slate-700">
               {isIncome
                 ? "Categoria da entrada"
@@ -475,41 +466,43 @@ export function FinancialEntryEditForm({
                   ? "Onde você guardou esse dinheiro?"
                   : "Categoria da saída"}
             </span>
-            <select
+            <StaggeredDropdown
               name="categoryId"
+              ariaLabel={
+                isIncome
+                  ? "Categoria da entrada"
+                  : isSaved
+                    ? "Onde você guardou esse dinheiro?"
+                    : "Categoria da saída"
+              }
+              placeholder="Selecione"
               value={selectedCategoryId}
-              onChange={(event) => setSelectedCategoryId(event.target.value)}
-              className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3"
-            >
-              <option value="">Selecione</option>
-              {visibleCategories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.label}
-                </option>
-              ))}
-            </select>
+              onChange={setSelectedCategoryId}
+              options={[
+                { value: "", label: "Selecione" },
+                ...visibleCategories.map((category) => ({ value: category.id, label: category.label })),
+              ]}
+            />
             <ErrorText message={state.fieldErrors?.categoryId?.[0]} />
-          </label>
+          </div>
         </Field>
 
         {isExpense ? (
           <Field>
-            <label className="block min-w-0 space-y-2">
+            <div className="block min-w-0 space-y-2">
               <span className="text-sm font-medium text-slate-700">Como você pagou?</span>
-              <select
+              <StaggeredDropdown
+                ariaLabel="Como você pagou?"
                 value={selectedPaymentMethod}
-                onChange={(event) => setSelectedPaymentMethod(event.target.value as PaymentMethod)}
+                onChange={(val) => setSelectedPaymentMethod(val as PaymentMethod)}
                 disabled={isInstallmentEntry}
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 disabled:bg-slate-50"
-              >
-                {paymentMethods.map((paymentMethod) => (
-                  <option key={paymentMethod.id} value={paymentMethod.paymentMethod}>
-                    {paymentMethod.label}
-                  </option>
-                ))}
-              </select>
+                options={paymentMethods.map((paymentMethod) => ({
+                  value: paymentMethod.paymentMethod,
+                  label: paymentMethod.label,
+                }))}
+              />
               <ErrorText message={state.fieldErrors?.paymentMethod?.[0]} />
-            </label>
+            </div>
           </Field>
         ) : null}
       </div>

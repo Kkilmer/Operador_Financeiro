@@ -2,6 +2,8 @@
 
 import { useMemo } from "react";
 
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
+
 import {
   KonnixTimeSeriesChart,
   TimeSeriesPoint,
@@ -57,18 +59,17 @@ export function MonthlyFlowChart({
       action={
         <form method="get" className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="month" value={selectedMonth} />
-          <select
+          <StaggeredDropdown
             name="year"
+            ariaLabel="Ano do gráfico"
             defaultValue={String(chartYear)}
-            aria-label="Ano do gráfico"
-            className="timeseries-period-select"
-          >
-            {availableYears.map((year) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
+            compact
+            className="w-24"
+            options={availableYears.map((year) => ({
+              value: String(year),
+              label: String(year),
+            }))}
+          />
           <button
             type="submit"
             className="timeseries-period-select font-semibold"

@@ -3,6 +3,7 @@
 import { PaymentMethod, PaymentMethodBehavior } from "@prisma/client";
 import { useActionState, useEffect } from "react";
 
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { createPaymentMethodAction } from "@/features/configuracoes/actions/create-payment-method";
 import { updatePaymentMethodAction } from "@/features/configuracoes/actions/update-payment-method";
 import {
@@ -139,37 +140,35 @@ export function PaymentMethodForm({
           <FieldError message={state.fieldErrors?.name?.[0]} />
         </label>
 
-        <label className="space-y-2">
+        <div className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Comportamento</span>
-          <select
+          <StaggeredDropdown
             name="behavior"
+            ariaLabel="Comportamento"
             defaultValue={initialValues?.behavior ?? PaymentMethodBehavior.PIX}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
-          >
-            {Object.values(PaymentMethodBehavior).map((behavior) => (
-              <option key={behavior} value={behavior}>
-                {paymentBehaviorLabel(behavior)}
-              </option>
-            ))}
-          </select>
+            compact
+            options={Object.values(PaymentMethodBehavior).map((behavior) => ({
+              value: behavior,
+              label: paymentBehaviorLabel(behavior),
+            }))}
+          />
           <FieldError message={state.fieldErrors?.behavior?.[0]} />
-        </label>
+        </div>
 
-        <label className="space-y-2">
+        <div className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Tipo interno</span>
-          <select
+          <StaggeredDropdown
             name="paymentMethod"
+            ariaLabel="Tipo interno"
             defaultValue={initialValues?.paymentMethod ?? PaymentMethod.PIX}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2"
-          >
-            {Object.values(PaymentMethod).map((paymentMethod) => (
-              <option key={paymentMethod} value={paymentMethod}>
-                {paymentMethodLabel(paymentMethod)}
-              </option>
-            ))}
-          </select>
+            compact
+            options={Object.values(PaymentMethod).map((paymentMethod) => ({
+              value: paymentMethod,
+              label: paymentMethodLabel(paymentMethod),
+            }))}
+          />
           <FieldError message={state.fieldErrors?.paymentMethod?.[0]} />
-        </label>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-4">

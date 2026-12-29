@@ -3,6 +3,7 @@
 import { CategoryType } from "@prisma/client";
 import { useActionState, useEffect } from "react";
 
+import { StaggeredDropdown } from "@/components/ui/staggered-dropdown";
 import { ColorPicker } from "@/features/configuracoes/components/color-picker";
 import { createCategoryAction } from "@/features/configuracoes/actions/create-category";
 import { IconPicker } from "@/features/configuracoes/components/icon-picker";
@@ -95,20 +96,21 @@ export function CategoryForm({ initialValues, onCancel }: CategoryFormProps) {
           <FieldError message={state.fieldErrors?.name?.[0]} />
         </label>
 
-        <label className="space-y-2">
+        <div className="space-y-2">
           <span className="text-sm font-medium text-slate-700">Tipo</span>
-          <select
+          <StaggeredDropdown
             name="type"
+            ariaLabel="Tipo"
             defaultValue={initialValues?.type ?? CategoryType.EXPENSE}
-            className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3"
-          >
-            <option value={CategoryType.INCOME}>Entrada</option>
-            <option value={CategoryType.EXPENSE}>Saída</option>
-            <option value={CategoryType.BOTH}>Ambos</option>
-            <option value={CategoryType.INVESTMENT}>Guardado / Reserva</option>
-          </select>
+            options={[
+              { value: CategoryType.INCOME, label: "Entrada" },
+              { value: CategoryType.EXPENSE, label: "Saída" },
+              { value: CategoryType.BOTH, label: "Ambos" },
+              { value: CategoryType.INVESTMENT, label: "Guardado / Reserva" },
+            ]}
+          />
           <FieldError message={state.fieldErrors?.type?.[0]} />
-        </label>
+        </div>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)]">
